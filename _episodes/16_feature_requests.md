@@ -20,34 +20,43 @@ Once you begin using the OTN Nodebooks, you will likely discover tools that are 
 If there is a feature that you'd like to see, you can bring this to OTN's attention in this way:
 
 1. Ask in our Slack channels to see if there is a tool that already exists that will fit your needs. Discuss your ideal feature with OTN developers to help them understand what you need.
-2. Once the new feature is properly scoped, create a new GitLab Issue here [https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/issues](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/issues), using the `new_feature` template. You should assign to one of the OTN developers, who can begin to work on the request.
+2. Once the new feature is properly scoped, create a new GitLab Issue here [https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/issues](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/issues), using the `new_feature` template. You should assign to Shannon Landovskis, who will assign it appropriately. 
 
-Here is the "new_feature" template, for your information:
+Here is the "new_feature" template, for reference:
 
 ~~~
-            Note that this template is **ONLY** used for tracking new features. Bugs should be filed separately using the Bug template.
+Note that this template is **ONLY** used for tracking new features. Bugs should be filed separately using the Bug template.
 
-            The new feature should be proposed, scoped, and approved **before** you fill out this template.
+The new feature should be proposed, scoped, and approved **before** you fill out this template.
 
-            ## Summary
-            **Provide a general summary of the feature to be built.**
+## Summary
+**Provide a general summary of the feature to be built. Include some sense of the possible scope of the solution.**
 
-            ## Rationale
-            **Why do we want this?**
+## Minimum viable product
+**What subset of the above functionality is necessary before the feature is considered finished?**
 
-            ## End Users
-            **Who is expected to use this functionality most?**
+## Rationale
+**Why do we want this?**
 
-            ## Scope
-            **What are the expected qualities and functionality of this new feature? One per line.**
+## Timeline
+**Give an estimate on when you would want this done.**
 
-            ## Minimum viable product
-            **What subset of the above functionality is necessary before the feature is considered finished?**
+## Programmer's Proposed Solution
+**To be filled out by programmers when work begins on the ticket and modified as new information becomes available. Include all possible detail in case someone new has to pick up the ticket.**
 
-            ## Timeline
-            **Give a brief, ballpark estimate on when you would want this done.**
+## Additional Files
+**If you have data files that will help development, add them to the ticket. An example is a file that, when provided to the notebooks, demonstrates the lack of the desired functionality.**
+
+## Review Steps
+**These checkmarks are to be filled out when the feature dev is completed and the code is in review. Remember to add the 'In Code Review' label to the ticket and re-assign if necessary. "Test" refers to making sure the code runs properly and without error, "Review" refers to making sure the functionality addresses the ask in the ticket.**
+
+[ ] **NAME** has tested the new feature to their satisfaction.
+[ ] **NAME** has reviewed the new feature and determined its fitness for purpose.
+
 ~~~
 {: .language-plaintext .example}
+
+While none of the fields are strictly mandatory, more detail and more robust answers will allow our developers to complete your request with greater speed and accuracy. Better, clearer scoping not only cuts down on the time developers need to spend preparing to work on the feature, it also ensures that the ticket can be picked up easily in the event that there is a delay between when we receive your ticket and when we start working on it. 
 
 ## Bug fixes
 
@@ -55,31 +64,33 @@ If you encounter an error in your Nodebooks, its possible there is an issue with
 
 To identify a bug, here are the steps to take:
 1. Ask in our Slack channels to see if the error is caused by your dataset. This can include posting an error message, or just describing the output from the Nodebook, and why it is not as expected.
-2. If OTN developers identify that the problem is not your dataset, the next step will be to create a GitLab Work item [here](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/work_items), using the `bug` template. You should assign to one of the OTN developers, and use the label `bugfix`.
+
+2. If OTN developers identify that the problem is not your dataset, the next step will be to create a GitLab Issue [here](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/issues), using the `bug` template. You should assign to Shannon Landovskis, and use the label `bugfix`.
 
 Here is the "bug" template, for your information:
 
 ~~~
-            Note that this template is **ONLY** used for reporting bugs. New features must be vetted and filed separately using the New Feature template.
+Note that this template is **ONLY** used for reporting bugs. New features must be vetted and filed separately using the New Feature template.
 
-            As such, before you continue, ask yourself:
-            **Does this ticket concern existing functionality that is broken? Or is it a deficiency in the system as-designed that needs net new work to complete?**
-            If it's the former, then use this template, otherwise, use the New Feature template.
+As such, before you continue, ask yourself:
+**Does this ticket concern existing functionality that is broken? Or is it a deficiency in the system as-designed that needs net new work to complete?**
+If it's the former, then use this template, otherwise, use the New Feature template.
 
-            ## Summary
-            **Provide a general summary of the problem.**
+## Summary
+**Provide a general summary of the problem.**
 
-            ## Expected Behavior
-            **What should be happening?**
+## Expected Behavior
+**What should be happening?**
 
-            ## Current Behavior
-            **What is actually happening?**
+## Current Behavior
+**What is actually happening?**
 
-            ## Steps to Reproduce
-            **How can I see this bug happening? Where does it happen? Provide links to specific pages where the bug is visible, along with steps to reproduce it.**
+## Steps to Reproduce
+**How can I see this bug happening? Where does it happen? Provide links to specific pages where the bug is visible, along with steps to reproduce it.**
 
-            ## Priority
-            **On a scale from 1 to 5, approximate the severity of the issue. Be honest.**
+## Test File
+**If you have a file that triggers the bug in question, add it to the ticket to facilitate quicker debugging.**
+
 ~~~
 {: .language-plaintext .example}
 
@@ -112,10 +123,10 @@ git pull
 ~~~
 {: .language-bash}
 
-Resolve python libraries by using the mamba command:
+Resolve python libraries by using the `uv sync` command:
 
 ~~~
-mamba env update -n nodebook -f environment.yml
+uv sync --active --upgrade
 ~~~
 {: .language-bash}
 
