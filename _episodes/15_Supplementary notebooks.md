@@ -32,7 +32,7 @@ This Nodebook is used to load manufacturer specifications for tags or receivers 
  
 ## [convert - Fathom (vdat) Export - VRL to CSV](https://ocean-tracking-network.github.io/node-manager-training/08_Detections/index.html#convertToCSV)
  
-This Nodebook will donvert VRLs or VDATs into CSV files using command-line Fathom software. Can also be done using the Fathom app.  
+This Nodebook will convert VRLs or VDATs into CSV files using command-line Fathom software. Can also be done using the Fathom app.  
 
 ## Load Health Report 
 
@@ -53,17 +53,3 @@ This Nodebook queries the database to produce metadata files reflecting our most
 ## Generate Project Data Archive
 
 This Nodebook is in the NCEI & FRDR Archive Generation folder. When run, it will produce for a given project an archive suitable for submission to NCEI (FRDR compatibility is forthcoming). The archive contains a full detection extract and best available tag and receiver metadata as appropriate (generated with the Nodebook above), as well as a Frictionless Data Package-compatible schema.json file and an eml.xml file compatible with OBIS and other institutions that use Environmental Markup Language (EML). Requirements imposed by NCEI like the manifest.xml file are handled automatically by the Nodebook. 
-
-# Outdated / old workflows:
-
-## Active Tracking
- 
-Handles active tracking data - detections collected by using a VR100 hydrophone (or similar) during "mobile" tracking activities. **(Superseded by Movers workflow)**
-
-## Slocum Telemetry Notebook 
-
-This Nodebook will process and load detection data collected by a `slocum` glider mission. Information required includes `glider telemetry`, `glider metadata`, and `detection files`. **(Superceded by Movers workflow)**  
-
-## Telemetry Processing for Wave Gliders and Animals 
-
-This Nodebook will process and load detection data collected by a `WaveGlider` mission. Information required includes `glider telemetry`, `glider metadata`, and `detection files`. **(Superseded by Movers workflow)**
