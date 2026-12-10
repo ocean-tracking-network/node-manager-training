@@ -4,8 +4,8 @@ teaching: 120
 exercises: 0
 questions:
 
-- "Use cases for NRT and DM satellite QC Process"
-- "What are the pre-requisite for OTN projects"
+- "Use cases for NRT and DM satellite QC processes"
+- "What are the pre-requisite for NRT and DM QC processes"
 - "How to receive metadata & data access from a researcher to set up satellite data harvesting"
 - "How to use the metadata to create a config file"
 - "How to push that config file somewhere so it can be processed regularly by the RT process"
@@ -16,15 +16,20 @@ questions:
 
 ### Near Real Time (NRT): an active project which satellite data for animal locations are steamed to vendor's portal in near real-time
 
-- The satellite data will be QCed and uploaded to the OTN satellite database via the nightly NRT pipeline.
-- If permitted by PI daily updates will be published to OBIS.
+- The OTN satellite NRT pipeline download data, run QC and upload to the OTN satellite database.
+- If permitted by PI, daily updated animal tracks will be published to OBIS.
 
 ### Delayed Mode (DM): satellite data are submitted offline (from a completed project or no access to vendor portal)
 
-- 
+- The QCed data uploaded to the OTN satellite database. 
+- If permitted by PI, the QCed animal tracks will be published to OBIS.
 
 
-## What are the pre-requisite for OTN projects
+## What are the pre-requisite for NRT and DM 
+
+- The project and satellite tag metadata have been loaded into an OTN Node
+- NRT Mode requires PI to share login to SMRU portal with OTN
+- DM requries PI download satellite data from vendor portal and submit an OTN node
 
 
 ## How to receive metadata & access to satellite data from a researcher for SMRU tags
