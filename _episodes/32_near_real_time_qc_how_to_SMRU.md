@@ -1,5 +1,5 @@
 ---
-title: "Near Real Time (NRT) Animal Tagging Location Data Quality Control (QC) Process: SMRU"
+title: "Near Real Time (NRT) and Delayed Mode (DM) Animal Tagging Location Data Quality Control (QC) Process: SMRU"
 teaching: 120
 exercises: 0
 questions:
@@ -28,7 +28,7 @@ Ensure you have the researcher's username and password to access the data on the
 Once you have the researcher's username and password, these can be entered in the config file `harvest` block.
 
 ## How to use the metadata to create a config file
-All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project_Config.ipynb)
+All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
 
 ## How to push that config file somewhere so it can be processed regularly by the RT process
 Details on how to do this are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project_Config.ipynb)
