@@ -19,20 +19,22 @@ questions:
 - The OTN satellite NRT pipeline download data, run QC and upload to the OTN satellite database.
 - If permitted by PI, daily updated animal tracks will be published to OBIS.
 
+Note: A NRT project should moved to DM if no updates for 7 days on vendor's portal. This will avoid to waiting time and resource to process inactive datasets.
+
 ### Delayed Mode (DM): satellite data are submitted offline (from a completed project or no access to vendor portal)
 
-- The QCed data uploaded to the OTN satellite database. 
+- Only run QC one time and upload animal tracks to the OTN satellite database. 
 - If permitted by PI, the QCed animal tracks will be published to OBIS.
 
 
 ## What are the pre-requisite for NRT and DM 
 
 - The project and satellite tag metadata have been loaded into an OTN Node
-- NRT Mode requires PI to share login to SMRU portal with OTN
-- DM requries PI download satellite data from vendor portal and submit an OTN node
+- **NRT Mode** requires PI to share login to SMRU portal with OTN
+- **DM** requries PI download satellite data from vendor portal and submit an OTN node
 
 
-## How to receive metadata & access to satellite data from a researcher for SMRU tags
+## How to receive metadata & access to satellite data from PI
 ### Metadata
 The minimum metadata required by the QC process is: 
 
