@@ -238,6 +238,23 @@ X/X
 ~~~
 {: .language-plaintext .example}
 
+####  `Reduce Detections by HR Receivers (if any)` - please run this cell for all detection loading tickets
+
+This cell to identifies and reduces excessive detections by Innovasea HR (High Residency) receivers:
+
+- `Detection count by HR receiver - before reduction` report: a summary report **(before reduction)** of total detection count by each HR receiver and datetime range is displayed.
+
+- `Select a detection resolution`: default to one detection per animal tag per minute. 
+
+- Click the `Reduce` button
+
+  - Round 1 reduce: indentify internal/test transmitters and keep one detection per hour.
+  - Round 2 reduce: animal transmitters keep one detection per <specified resolution> in previous step.
+
+- `Detection count by HR receiver - after reduction`: a summary report **after reduction** of total detection count by each HR receiver and datetime range is displayed.
+
+  * If after reduced to one detection per minute, the total detection count is still excessive (e.g., > 10 million), **get approval from PI and run the cell again with a coarser resolution**.
+    
 
 #### Task list checkpoint
 
@@ -246,6 +263,7 @@ In GitLab, this task can be completed at this stage:
 `- [ ] - NAME load raw detections and events ('detections-1' notebook and 'events-1' notebook **OR** 'Batch Fathom Export' notebook and 'detections-1' notebook) **(put table names here)**`
 
 Ensure you paste the table name (ex: c_detections_YYYY_mm) into the indicated section before you check the box.
+
 
 ### Verify Raw Detection Table
 
