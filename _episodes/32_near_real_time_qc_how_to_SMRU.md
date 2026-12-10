@@ -12,6 +12,20 @@ questions:
 - "How to process a dataset that is no longer real-time - delayed-mode"
 ---
 
+## Use cases for NRT and DM satellite QC Process
+
+### Near Real Time (NRT): an active project which satellite data for animal locations are steamed to vendor's portal in near real-time
+
+- The satellite data will be QCed and uploaded to the OTN satellite database via the nightly NRT pipeline.
+- If permitted by PI daily updates will be published to OBIS.
+
+### Delayed Mode (DM): satellite data are submitted offline (from a completed project or no access to vendor portal)
+
+- 
+
+
+## What are the pre-requisite for OTN projects
+
 
 ## How to receive metadata & access to satellite data from a researcher for SMRU tags
 ### Metadata
