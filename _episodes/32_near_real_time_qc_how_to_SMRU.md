@@ -6,7 +6,7 @@ questions:
 
 - "Use cases for NRT and DM satellite QC processes"
 - "What are the pre-requisite for NRT and DM QC processes"
-- "How to receive metadata & data access from a researcher to set up satellite data harvesting"
+- "How to receive metadata & data access from PI to set up satellite data harvesting"
 - "How to use the metadata to create a config file"
 - "How to push that config file somewhere so it can be processed regularly by the RT process"
 - "How to process a dataset that is no longer real-time - delayed-mode"
@@ -36,7 +36,7 @@ Note: A NRT project should moved to DM if no updates for 7 days on vendor's port
 
 ## How to receive metadata & access to satellite data from PI
 ### Metadata
-The minimum metadata required by the QC process is: 
+The minimum metadata required by the QC process are: 
 
 1. species common name. 
 2. species scientific name. 
