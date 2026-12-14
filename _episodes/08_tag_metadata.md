@@ -137,7 +137,7 @@ Once you have added your filepath, you can run the cell.
 
 #### Loading file and checking for dual tags
 
-First, you must choose which *sheet* you would like to quality control. Generally, it will be named `Tag Metadata` but is often customized by researchers. Once you have selected the sheet name, **do not** re-run the cell. Once the correct sheet has been selected using the radio buttons,simply move on to the next cell.
+First, you must choose which *sheet* you would like to quality control. Generally, it will be named `Tag Metadata` but is often customized by researchers. Once you have selected the sheet name, **do not** re-run the cell. Once the correct sheet has been selected using the radio buttons, simply move on to the next cell.
 
 The `Process Animals with Multiple Tags` cell will alter the metadata sheet if multi-tagged animals are present. In this case you will have to backtrack a little to re-select the correct metadata sheet.
 
@@ -151,7 +151,7 @@ The `Process Animals with Multiple Tags` cell will alter the metadata sheet if m
 The output will have useful information:
 - Is the sheet formatted correctly? Correct column names, datatypes in each column etc.
 - Are either the `animal_id` or `tag_serial_number` columns completed?
-- Are there any `harvest_date` values in the metadata? Are they all after the `utc_release_date_time`? **Note: In our metadata we use the harvest_date column to indicate when the tag was removed from the fist animal before being re-used.**
+- Are there any `harvest_date` values in the metadata? Are they all after the `utc_release_date_time`? **Note: In our metadata we use the harvest_date column to indicate when the tag was removed from the first animal before being re-used.**
 - Is the information about the animal formatted according to the Data Dictionary?
 - Are there any tags which are used twice in the same sheet?
 - Are there potential transcription errors in the `tag_code_space`? Ex: drag-and-drop/autofill errors from Excel
@@ -246,11 +246,6 @@ True
 
 `schema.c_tag_meta_yyyy_mm` will include all the OTN compulsory columns for tag metadata as well as the ones the researcher includes. Only OTN compulsory columns are QCed.
 
-Cache Tables (`schema.animalcache_YYYY_MM  ` & `schema.tagcache_YYYY_MM`)
-
-- These are the intermediate tables in the tag process
-- These two types of tables grab the necessary information from the raw table and splits it into two intermediate tables: `animalcache` contains all the information related to the tagged animals in this project on YYYY_MM. `tagcache` shows information related to the tags themselves. Both tables contain release locations, release date, project code, institution, etc.
-
 #### Task list checkpoint
 
 In GitLab, this task can be completed at this stage:
@@ -311,7 +306,7 @@ Run the `Process tag records into categories` cell. This will sort records into 
 1. True duplicates
 1. Possible updates
 
-Then, run the `Possible Updates` cell. This will create an interactive rtable showing records where some columns match a record in the database, but some have changed. Each column will have a matched one called `column_equal` (e.g., `est_tag_life_equal`, `length_equal`, etc.) that shows either a green checkmark or a red X. Scroll through this table and review each row. If you would like to update a record, click the checkbox on the left side of this table.
+Then, run the `Possible Updates` cell. This will create an interactive table showing records where some columns match a record in the database, but some have changed. Each column will have a matched one called `column_equal` (e.g., `est_tag_life_equal`, `length_equal`, etc.) that shows either a green checkmark or a red X. Scroll through this table and review each row. If you would like to update a record, click the checkbox on the left side of this table.
 
 ~~~
 Note: Not all changes require updates. For example, numbers may have been rounded but are otherwise the same. If the difference is that a value has been removed (i.e., it is now a blank), you most likely do not want to update that record. Use your discretion.
@@ -396,6 +391,11 @@ In GitLab, this task can be completed at this stage:
 `- [ ] - NAME verify raw table ("tag-2" notebook)`
 
 ### Loading to Cache Tables
+
+Cache Tables (`schema.animalcache_YYYY_MM  ` & `schema.tagcache_YYYY_MM`)
+
+- These are the intermediate tables in the tag process
+- These two types of tables grab the necessary information from the raw table and splits it into two intermediate tables: `animalcache` contains all the information related to the tagged animals in this project on YYYY_MM. `tagcache` shows information related to the tags themselves. Both tables contain release locations, release date, project code, institution, etc.
 
 The first cell will create the cache tables, with the following success messaging:
 
