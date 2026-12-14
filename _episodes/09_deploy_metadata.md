@@ -41,10 +41,13 @@ Recall that there are multiple levels of data-tables in the database for deploym
 Immediately upon receipt of the metadata, create a new GitLab ticket. Please use the `Receiver_metadata` Work item checklist template found in the drop down menu under the 'Description'.
 
 Here is the Work item checklist, for reference:
-<!-- Still factual? MG to PERSON Y/N -->
+
 ~~~
-Receiver Metadata
-- [ ] - NAME add label *'loading records'*
+# Receiver Metadata
+
+**Receiver metadata filepath**: 
+
+- [ ] - NAME add label *'Loading Records'*
 - [ ] - NAME load raw receiver metadata (`deploy` notebook) **:fish: put_table_name_in_ticket**
 - [ ] - NAME [OTN only] check for *new* lost indicator in recovery column, list receiver serial numbers for OTN inventory updating, tag OTN daq personnel (only for current deployments/recoveries, not historical)
 - [ ] - NAME check that station locations have not changed station "NAMES" since last submission (manual check)
@@ -61,9 +64,6 @@ Receiver Metadata
 - [ ] - NAME label work item with *'Verify'*
 - [ ] - NAME reassign work item to OTN data analyst for final verification
 - [ ] - NAME check for double reporting (verification_notebooks/`Deployment Verification` notebook)
-
-
-**receiver deployment files/path:**
 ~~~
 {: .language-plaintext .example}
 
