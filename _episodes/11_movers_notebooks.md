@@ -18,7 +18,7 @@ keypoints:
 Here is the Work item checklist in the OTN Gitlab `Moving Platforms` template, for reference:
 
 ~~~
-Moving platform 
+# Moving Platforms
 
 metadata: **(put metadata plone link here)**
 
@@ -64,19 +64,18 @@ telemetry: **(put telemetry plone link here)**
 - [ ] - NAME overwrite sentinel tags with animal tags (`detections-4b` notebook)
 - [ ] - NAME do sensor tag processing (`detections-5` notebook)
 
-
 ~~~
 
 # Loading Mission Metadata
 
-Moving platform mission metadata should be reported to the Node in the template provided here: [Moving Platforms Metadata](https://members.oceantrack.org/data/data-collection). 
-This spreadsheet file will contain one or more missions (rows) of the moving platform: identifiers, instruments used, and deployment/recovery times.
+Moving platform mission metadata should be reported to the Node in the template provided here: [Moving Platforms Metadata](https://members.oceantrack.org/data/data-collection). This spreadsheet file will contain one or more missions (rows) of the moving platform: identifiers, instruments used, and deployment/recovery times.
 
-1. Quality control the `MOVING PLATFORMS METADATA` spreadsheet. If any modification save revised version as `_QCed.xlsx`
+Always begin by inspecting the `MOVING PLATFORMS METADATA` spreadsheet, whether or not you were the one to fill it in. If you need to make any modifications, we recommend you save a revised version with the suffix `_QCed.xlsx`.
    
-1.1 Visually check for any missing information and inconsistant or formatting issues in the **essential** columns (in dark-green backgroup color)? Column names and example data are shown as below:
+Check for any missing or inconsistent information or formatting issues in the **essential** columns. As in other metadata files, essential columns are those with a dark green column header. The names of essential columns and some example data are shown below:
+
  * PLATFORM_ID: e.g. `OTN-Gl-1`.
- * OTN_MISSION_ID: e.g. `OTN-Gl-1-20231003T1456` (Note: otn_mission_id is an internal unique identifier which can be constructed as `platform_id + deploy_date_time`). Recommend this format to comply with OTN and also match the `Dataset ID` of [IOOS US Glider DAC ERDDAP Datasets](https://gliders.ioos.us/erddap/info/index.html?page=1&itemsPerPage=1000)
+ * OTN_MISSION_ID: e.g. `OTN-Gl-1-20231003T1456` (Note: otn_mission_id is an internal unique identifier which can be constructed as `platform_id + deploy_date_time`). Recommend this format to comply with OTN and also match the `Dataset ID` of [IOOS US Glider DAC ERDDAP Datasets](https://gliders.ioos.us/erddap/info/index.html?page=1&itemsPerPage=1000).
  * INS_MODEL_NO: e.g. `VMT`
  * INS_SERIAL_NO: e.g. `130000`
  * DEPLOY_DATE_TIME: e.g. `2023-10-03T14:56:00`
@@ -90,30 +89,27 @@ This spreadsheet file will contain one or more missions (rows) of the moving pla
  * DOWNLOAD_DATE_TIME: e.g. `2024-06-11T00:00:00`
  * FILENAME: e.g. `VMT_130000_20240616_133100.vrl` (Note: prefer original downloads).
 
-1.2 Optional but nice to have columns:  
-* TRANSMITTER and TRANSMIT_MODEL to reduce self-detections.
+Note also that while the TRANSMITTER and TRANSMIT_MODEL columns are not strictly essential, having them filled out will help reduce self-detections.
 
    
-2. Run through the `movers - 1 - Load Mission Metadata` Nodebook to load the spreadsheet into the `mission_table`. See steps here:
+When your data is ready, begin by using the `movers - 1 - Load Mission Metadata` Nodebook to load the spreadsheet into the appropriate `mission_table`, following the steps below.
 
 
 ### User Input
-Cell three requires input from you. This information will be used to get the raw mission CSV and to be able to create a new raw mission table in the database.
+Cell three of the notebook requires input from you. This information will be used to load the raw mission CSV and to create a new raw mission table in the database.
 
-1. `schema`:  'collectioncode'
-    * Please edit to include the relevant project code, in lowercase, between the quotes.
+1. `schema`: The project collectioncode. Include the relevant project code, in lowercase, between the quotes.
       
-1. `table_suffix`: e.g. `2024_03` - should be the same as in the `movers - 1 - Load Mission Metadata` Nodebook.
-	* Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar, to indicate the most-recently downloaded instrument.
+1. `table_suffix`: Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar, to indicate the most-recently downloaded instrument, e.g. `2024_03`. 
      
-1. `mission_file`: '/path/to/mission_file'
-    * paste a filepath to the relevant XLSX file. The filepath will be added between the provided quotation marks.
+1. `mission_file`: The path to your filled-out mission metadata XLSX. Ensure the filepath is enclosed in quotation marks.
 
 
 ![image](https://github.com/user-attachments/assets/6cd37388-f012-4a7c-9bb6-7976af5cc1f1)
 
+Once you have added your input and run the first three cells, you may begin running the cells under the 'Verify Mission Metadata' heading. You will be asked to select the appropriate worksheet within the Excel file, which is whichever sheet contains the data you wish to load. The subsequent cells will verify that the data is ready to load, and then create the mission table and load the metadata into it. 
 
-3. Check off the step and record the `mission_table` name in the Gitlab ticket.
+Once you have run all of the cells, you can check off the appropriate step and record the `mission_table` name in the Gitlab ticket.
 
 `- [ ] - NAME load raw metadata file (movers-1 notebook)**(:fish: table name: c_moving_platform_missions_yyyy)**`
 
