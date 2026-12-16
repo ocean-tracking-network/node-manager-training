@@ -387,7 +387,11 @@ In GitLab, this task can be completed at this stage:
     - Note: In `schema.rcvr_locations` table, you may see the same station has different coordinates. But the notebook will show errors if the same receiver's overlapping deployments. Here we can look and this table for information we need to change and use corresponding DB fix tool.
     - An example query:`select * from schema.rcvr_locations rl where rl.rcv_serial_no = 'XXXXX'`
 
-![OTN Database - path of data through the system](../fig/deployment_overlapping_edit.png)
+<img src="../fig/deployment_overlap1.png" alt="Overlapping receiver deployments plotted over time" width="900"/>
+
+This information is also available as a Pandas DataFrame. This can be manipulated and exported to review or send directly to researchers.
+
+<img src="../fig/deployment_overlap_df.png" alt="Overlapping receiver deployments as a Pandas DataFrame" width="900"/>
 
 ### Load Transmitter Records to Moorings
 
@@ -447,7 +451,7 @@ If there are any errors with records that have already been promoted to the `moo
     - `schema.moorings` contains all receiver, transmitter, event information from this project. Note: the notebook will show errors if the same transmitter_ID has been used in different receivers. We can check this table to check more information on transmitter_ID and may need to use the corresponding DB fix tool to change transmitter_ID.
     - An example query: `select * from schema.moorings where basisofrecord = 'TRANSMITTER' and relationshiptype = 'STATION'`
 
-![OTN Database - path of data through the system](../fig/ovelapping_transceivers_edit.png)
+<img src = '../fig/ovelapping_transceivers_edit.png' alt='A DataFrame showing overlapping transmitters' width=900/>
 
 
 #### Task List Checkpoint
