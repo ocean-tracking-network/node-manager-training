@@ -20,9 +20,21 @@ keypoints:
 Now that we have explored and set up some of the tools needed to work as a Node Manager, we can begin preparing our Nodebook connection files. To enhance security, OTN uses encrypted, password-protected `.kdbx` files to store login credentials for your database. To create these, we have developed an interactive `AUTH - Create and Update` Nodebook.
 
 1. Open the OTN Nodebooks
-	* Open your terminal, and navigate to your ipython-utilities directory, using `cd /path/to/ipython-utilities.` Then, run the commands:
-        * `conda activate nodebook` to activate the nodebook python environment
-        * `jupyter notebook --config="nb_config.py" "0. Home.ipynb"` to open the Nodebooks in a browser window.
+	* Open your terminal, and navigate to your ipython-utilities directory, using `cd /path/to/ipython-utilities.` Then, run the commands to activate the nodebook python environment :
+	  - Mamba
+        ```bash
+		conda activate nodebook
+		```
+		
+	  - UV
+		```powershell
+		& "$HOME\envs\nodebook\Scripts\activate.ps1"
+		```
+
+    * Open the Nodebooks in a browser window:
+		```bash
+		jupyter notebook --config="nb_config.py" "0. Home.ipynb"
+		``` 
 2. Your Nodebooks should open in a new browser window, showing the `Home` page.
 3. Open the `AUTH - Create and Update` Nodebook
 
@@ -50,7 +62,7 @@ Run this cell. You will be prompted to create a password for the file (if it is 
 Run this cell. This section will have an editable form. If it is a new file, all fields will be blank. If it is an existing file, the previously-entered information will display. You may now edit the information, pressing the blue button when you are finished to save your results.
 
 - Conn Name: this is customizable - what is the name of this connection? We recommend choosing something like "OTN Database" to help you remember.
-- Host: this will be something like `matos.asascience.com` for your DB, but for training purposes we will use the IP of our Node Training DB: `129.173.48.161`.
+- Host: this will be something like `address.database.com` for your DB.
 - Port: this is specified in your `.auth` file and will be four digits. Use `5432` for Node Training.
 - DB Name: this will be your database name, something like `pathnode`. For training, it will be `nodetraining`.
 - Username/Password: your personal username and password. For training, your username will be your first initial plus last name (ex: `jsmith`). Your password will be this username backwards.
@@ -64,7 +76,7 @@ Run this cell. This section will have an editable form. If it is a new file, all
 Please contact OTN if you need any of the following information:
 
 - Conn Name: this is customizable - what is the name of this connection? Something like `fact-link-to-migramar` is informative.
-- Host: this will be something like `matos.asascience.com` for the DB you are trying to connect to (i.e. not your own Node db host).
+- Host: this will be something like `address.database.com` for the DB you are trying to connect to (i.e. not your own Node db host).
 - Port: this will be the port required to connect to the remote DB (not your Node db).
 - DB Name: this will be the name of the database you are trying to connect to (not your Node db), something like `otnunit`.
 - User/Password: the username and password of the DBLink user for your database. Not your own node admin's connection information.
