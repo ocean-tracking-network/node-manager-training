@@ -462,6 +462,16 @@ In GitLab, this task can be completed at this stage:
 
 # Final Steps
 
+### Reporting changes to GitLab
+
+This optional section will compare the original metadata sheet submitted by the researcher to the QC'd one loaded to create the `c_shortform_yyyy_mm` raw table. There are 2 values in the first cell that must be set. One for the GitLab ticket url and one for the original metadata sheet. The path to the QC'd sheet from the top of the notebook will be used unless otherwise specified.
+
+The next cell has additional values that can be changed if the sheet does not use the default sheet name or OTN header (i.e., the row number where the column names reside). Only change these if needed.
+
+Running this cell will check your `.kdbx` file for a GitLab key (which can be added when the `.kdbx` is made). If found, it will prompt you to automatically add a comment to the ticket that describes row-by-row what edits were made. If you do not have a GitLab key, or did not specify a GitLab ticket url, it will print this report. You can then copy and paste it as a comment.
+
+### Verification
+
 The remaining steps in the GitLab Checklist are completed outside the Nodebooks.
 
 First: you should access the Repository folder in your browser and add the cleaned Deployment Metadata `.xlsx` file into the "Data and Metadata" folder.
