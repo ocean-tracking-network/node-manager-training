@@ -15,6 +15,8 @@ keypoints:
 - "`mission metadata`, `telemetry data` and `detection data` should be submitted prior to the Moving platform data loading process."
 ---
 
+In most cases, loading Moving Platform (or just 'Movers') data is much the same as loading any other metadata. It is complicated, however, by the need for two additional files: a metadata file representing the platforms' mission metadata, and a telemetry file representing its position through space and time. Although you will need both of these files, we are able to fill some gaps regarding the telemetry. If you have both of those, though, the loading process will otherwise be very familiar. 
+
 Here is the Work item checklist in the OTN Gitlab `Moving Platforms` template, for reference:
 
 ~~~
@@ -113,16 +115,35 @@ Once you have run all of the cells, you can check off the appropriate step and r
 
 `- [ ] - NAME load raw metadata file (movers-1 notebook)**(:fish: table name: c_moving_platform_missions_yyyy)**`
 
+You can now proceed to `movers - 2 - Load Telemetry`.
+
 # Loading Telemetry Data
 
-1. Visually check if there is any missing information or inconsistent formatting in the four **essential** columns in each submitted telemetry file. Column names and example data are shown as below:
- * Timestamp: e.g. `2023-12-13T13:10:12` (Note: the column name may be different)
- * lat: e.g. `28.33517` (Note: the column name may be different)
- * lon: e.g. `-80.33734833` (Note: the column name may be different)
- * PLATFORM_ID: e.g. `OTN-GL-1` (Note: the column name may be different. Ensure the values match the `mission_table`.`platform_id` in the **Loading Mission Metadata** step)
- * OTN_MISSION_ID: e.g. `OTN-GL-1-20231003T1456` (Note: this column needs to be added in a spreadsheet application. And populate the values to match the values in the `mission_table`.`otn_mission_id` in the **Loading Mission Metadata** step)
+Telemetry is contained in a separate file from mover metadata, so make sure to inspect it prior to loading as well. 
 
-2. Launch the `movers - 2 - Load telemetry` Nodebook
+Telemetry differs from most other types of metadata in that while certain **kinds** of data are required, there is not necessarily a standard set of **names** for the columns. This is not a problem- although the OTN code operates on the assumption of certain column names, the notebook will give you the opportunity to specify which columns in your telemetry file map to which terms. Regardless of their names, the following kinds of data must be present:
+
+ * A column representing the timestamp of the telemetry event.
+ * A column representing the latitude of the telemetry event. 
+ * A column representing the longitude of the telemetry event.
+
+ You will also need the following, but if your file does not have them, the notebook will give you the opportunity to add them. 
+
+ * A column representing the platform_id of the moving platform on which the telemetry event took place.
+ * A column representing the mission_id of the misson in which the platform participated. 
+
+We can fix, verify, and load the telemetry data through the `movers - 2 - Load telemetry` Nodebook. There are two steps listed as "optional" in the notebook, and you may need to run them before your telemetry is loaded. We will explain these now; make sure you know whether or not you need them in a given scenario. Both, however, require as input a folder containing only the file(s) on which you want to operate, so it can be useful to set these up ahead of time.
+
+### Optional Step One: Extract Telemetry from Exported VDAT CSV Files
+
+In certain circumstances- most commonly active tracking- you may have a CSV file exported by VDAT but no bespoke telemetry file. Since you need a telemetry file to properly follow the Movers process, we have provided a parser that will process your exported CSV and produce a telemetry file out of the data within. Note that we are only rearranging the data in the metadata file, not interpolating positions, so any gaps in the CSV will be reflected in the manufactured telemetry. 
+
+The following parameters are required: 
+* The input folder, a folder containing only the file you want processed. 
+* The output folder, where you will save the output file.
+* The output filename, under which the file will be saved. By default, it will save in the output folder under the name 'output.csv'; it is recommended you change the 'output.csv' part of the path only. 
+
+
 
 ### User Input
 Cell three requires input from you. This information will be used to get the telemetry CSV and to be able to create a new raw telemetry table in the database.
