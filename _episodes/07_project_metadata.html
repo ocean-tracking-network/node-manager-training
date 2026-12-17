@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Project Metadata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="07_project_metadata_files/libs/clipboard/clipboard.min.js"></script>
+<script src="07_project_metadata_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="07_project_metadata_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="07_project_metadata_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="07_project_metadata_files/libs/quarto-html/popper.min.js"></script>
+<script src="07_project_metadata_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="07_project_metadata_files/libs/quarto-html/anchor.min.js"></script>
+<link href="07_project_metadata_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="07_project_metadata_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="07_project_metadata_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="07_project_metadata_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="07_project_metadata_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Project Metadata</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="process-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="process-workflow">Process workflow</h2>
+<!-- Check flowchart text 'Create Gitlab Work item' looks good MG to PERSON Y/N -->
+<p>The process workflow for project metadata is as follows:</p>
+<pre class="mermaid">flowchart LR
+    proj_start(( )) --&gt; get_meta(Receive <br>project metadata <br>from researchers)
+    style proj_start fill:#00FF00,stroke:#00FF00,stroke-width:4px
+    get_meta --&gt; gitlab(Create <br>Gitlab <br>Work item)
+    gitlab --&gt; inspect(Visually <br>inspect)
+    inspect --&gt; nodebook(QC with <br>nodebooks)
+    nodebook --&gt; plone(Verify repository <br>folder <br>is correct)
+    plone --&gt; email(Email project <br>contacts <br>onboarding information)
+    email --&gt; otn(Pass to <br>OTN)
+    otn --&gt; end2(( ))
+    style end2 fill:#FF0000,stroke:#FF0000
+</pre>
+<p>The <strong>first</strong> step when you are contacted by a researcher who wants to register their project with the database is to request Project Metadata. For most Nodes, this is in the form of a plaintext <code>.txt</code> file, using the template provided <a href="https://members.oceantrack.org/data/data-collection">here</a>. This file allows the researcher to provide information on the core attributes of the project, including the scientific abstract, associated investigators, geospatial details, temporal and taxonomic range.</p>
+</section>
+<section id="project-metadata-gitlab-ticket-formatting" class="level2">
+<h2 class="anchored" data-anchor-id="project-metadata-gitlab-ticket-formatting">Project metadata Gitlab ticket formatting</h2>
+<p>Immediately upon receipt of the metadata, you must create a new Gitlab Ticket (aka Work Item). Please use the <code>Project Metadata</code> work item checklist template found in the drop down menu under the ‘Description’.</p>
+<p>Here is the Work item checklist, for reference:</p>
+<pre><code>Project Metadata
+- [ ] - NAME add label *'loading records'*
+- [ ] - NAME define type of project  **select one: Data, Deployment, Tracker**
+- [ ] - NAME create schema and project records (`Creating and Updating project metadata` notebook)
+- [ ] - NAME add project contact information (`Creating and Updating project metadata` notebook)
+- [ ] - NAME add scientificnames (`Creating and Updating project metadata` notebook)
+- [ ] - NAME [OTN only] manually identify if this is a loan, if so add record to obis.loan_tracking (`Creating and Updating project metadata` notebook)
+- [ ] - NAME verify all of above (`Creating and Updating project metadata` notebook)
+- [ ] - NAME [OTN only] create new project repo users (`Create Plone Folders and Add Users` notebook)
+- [ ] - NAME [OTN only] create project repo folder (`Create Plone Folders and Add Users` notebook)
+- [ ] - NAME [OTN only] add project repo users to folder (`Create Plone Folders and Add Users` notebook)
+- [ ] - NAME [OTN only] access project repo double-check project repository creation and user access - **post repository URL HERE**
+- [ ] - NAME add project metadata file to project folder (OTN members.oceantrack.org, FACT RW etc)
+- [ ] - NAME email notification of updated metadata file to PI and individual who submitted
+- [ ] - NAME send onboarding email to PIs using https://gitlab.oceantrack.org/otndc/otn-data-acquisition/-/snippets/203
+- [ ] - NAME [OTN only] if this is a loan, update links for PMO
+- [ ] - NAME [OTN only] check inbox for any email asking for an embargo on this project
+
+_If there is an embargo request:_
+- [ ] - NAME if there is an embargo request: create a new ticket using the correct task list (either 'Embargo_request_two_year' or 'Embargo_request_extended') and then skip down to the **Verification** steps. **Paste link to new ticket here**
+
+_If there is **no** embargo request:_
+- [ ] - NAME update the 'Publication of Tag Data' section with the embargo date as current date and select the *PI Approval* box (`Publication Control Table Update` notebook)
+- [ ] - NAME update the 'Publication of Detection Data' section with the embargo date as current date and select the *PI Approval* box (`Publication Control Table Update` notebook)
+- [ ] - NAME select **yes** for publish to OBIS, unless otherwise specified (`Publication Control Table Update` notebook)
+- [ ] - NAME select **yes** for publish to ERDDAP, unless otherwise specified (`Publication Control Table Update` notebook)
+- [ ] - NAME add signed data policy to the Background folder of the project folder **Paste link to file**
+- [ ] - NAME email PIs about making the Plone repo public as well _(do not need to wait on a response, pass ticket on to verification once email has been sent)_
+
+**Verification**
+- [ ] - NAME label work item with *'Verify'*
+- [ ] - NAME reassign work item to OTN data analyst for final verification
+- [ ] - NAME verify project in database
+- [ ] - NAME verify obis.publication_control updates
+
+**project metadata txt file**</code></pre>
+<p>{: .language-plaintext .example}</p>
+<section id="visual-inspection-of-project-metadata" class="level3">
+<h3 class="anchored" data-anchor-id="visual-inspection-of-project-metadata">Visual Inspection of Project Metadata</h3>
+<p>Once the researcher provides the completed file, the Data Manager should complete a visual check for formatting and accuracy.</p>
+<p>Please make sure of the following:</p>
+<ol type="1">
+<li>Is the PI-provided collection code unique/appropriate? Do you need to create one yourself? Existing schemas/collection codes can be seen and checked for prexistence in the database.</li>
+<li>Are there typos in the title or abstract?</li>
+<li>Are the contacts formatted correctly?</li>
+<li>Are the species formatted correctly?</li>
+<li>Does the location make sense based on the abstract, and is it formatted correctly (one per line)?</li>
+</ol>
+<p>Often, the <code>Contacts</code> section has been improperly formatted. Pay close attention here.</p>
+<p>Below is an example of a properly completed metadata form, for your reference.</p>
+<pre><code>===FORM START===
+0. Intended/preferred project code, if known? (May be altered by OTNDC)
+format: XXXX (3-6 uppercase letters that do not already have a representation in the OTN DB. Will be assigned if left blank)
+
+NSBS
+
+1. Title-style description of the project?
+format:  &lt; 70 words in 'paper title' form
+
+OTN NS Blue Shark Tracking
+
+2. Brief abstract of the project?
+format: &lt; 500 words in 'abstract' form
+
+In the Northwest Atlantic, the Ocean Tracking Network (OTN), in collaboration with Dalhousie University, is using an acoustic telemetry infrastructure to monitor the habitat use, movements, and survival of juvenile blue sharks (Prionace glauca). This infrastructure includes state-of-the-art acoustic receivers and oceanographic monitoring equipment, and autonomous marine vehicles carrying oceanographic sensors and mobile acoustic receivers. Long-life acoustic tags (n=40) implanted in the experimental animals will provide long-term spatial resolution of shark movements and distribution, trans-boundary migrations, site fidelity, and the species’ response to a changing ocean. This study will facilitate interspecific comparisons, documentation of intra- and interspecific interactions, and permit long-term monitoring of this understudied predator in the Northwest Atlantic. The study will also provide basic and necessary information to better inform fisheries managers and policy makers. This is pertinent given the recent formulation of the Canadian Plan of Action for Shark Conservation.
+
+3. Names, affiliations, email addresses, and ORCID (if available) of researchers involved in the project and their role.
+
+The accepted Project Roles are defined as:
+Principal Investigator: PI or Co-PI. The person(s) responsible for the overall planning, direction and management of the project.
+Technician: Person(s) responsible for preparation, operation and/or maintenance of shipboard, laboratory or deployed scientific instrumentation, but has no invested interest in the data returned by that instrumentation.
+Researcher: Person(s) who may use/analyse the data to answer research questions, but is not the project lead. Can be a student if their involvement spans past the completion of an academic degree.
+Student: Person(s) researching as part of a project as part of their work towards an academic degree.
+Collaborator: A provider of input/support to a project without formal involvement in the project.
+
+Please add 'Point of Contact' to the contact(s) who will be responsible for communicating with OTN.
+
+format: Firstname Lastname, Employer OR Affiliation, Project Role (choose from above list), email.address@url.com, point of contact (if relevant), ORCID
+
+Fred Whoriskey, OTN, principal investigator, fwhoriskey@dal.ca, 0000-0001-7024-3284
+Sara Iverson, OTN, principal investigator, sara.iverson@dal.ca
+Caitlin Bate, Dal, researcher, caitlin.bate@dal.ca, point of contact
+
+
+4. Project URL - can be left blank
+format: http[s]://yoursite.com
+
+https://members.oceantrack.org/
+
+5. Species being studied?  
+format: Common name (scientific name)
+
+blue shark (Prionace glauca)
+sunfish (Mola mola)
+
+6. Location of the project?
+format: (city, state/province OR nearby landmark OR lat/long points in decimal degree), one per line
+
+Halifax, NS
+44.19939/-63.24085
+
+7. Start and end dates of the project, if known?
+format: YYYY-MM-DD to YYYY-MM-DD ('ongoing' is an acceptable end date)
+
+2013-08-21 to ongoing
+
+8. Citation to use when referencing this project:
+format: Lastname, I., Lastname, I. YYYY. [Title from question 1 or suitable alternative] Will be assigned if left blank.
+
+
+===FORM END===</code></pre>
+<p>{: .language-example}</p>
+</section>
+</section>
+<section id="project-metadata-quality-control-process-using-create-and-update-projects-nodebook" class="level2">
+<h2 class="anchored" data-anchor-id="project-metadata-quality-control-process-using-create-and-update-projects-nodebook">Project metadata quality control process using Create and Update Projects Nodebook</h2>
+<p>Each step in the Work item checklist will be discussed here, along with other important notes required to use the Nodebooks.</p>
+<section id="imports-cell" class="level3">
+<h3 class="anchored" data-anchor-id="imports-cell">Imports Cell</h3>
+<p>This section will be common for most Nodebooks: it is a cell at the top of the notebook where you will import any required packages and functions to use throughout the notebook. It must be run first, every time.</p>
+<p>You will have to edit one section: <code>engine = get_engine()</code> - Within the open brackets you need to paste the path to your database <code>.kdbx</code> file which contains your login credentials. Ensure that the path is enclosed in quotation marks. - On MacOS computers, you can usually find and copy the path to your database <code>.kdbx</code> file by right-clicking on the file and holding down the “option” key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like <code>engine = get_engine('C:/Users/username/Desktop/Auth files/database_connection.kdbx')</code>.</p>
+<p>Note: If you are updating a project, skip to the Extension and Updating section. Note: For verifiying new projects skip to the verification section.</p>
+</section>
+<section id="project-metadata-parser" class="level3">
+<h3 class="anchored" data-anchor-id="project-metadata-parser">Project Metadata Parser</h3>
+<p>This cell is where you input the information contained in the Project Metadata <code>.txt</code> file. There are two ways to do this:</p>
+<ol type="1">
+<li>You can paste in the filepath to the saved <code>.txt</code>. You should ensure the formatting follows this example: <code>project_template_path = r'/path/to/project_metadata.txt'</code></li>
+<li>You can paste the entire contents of the file, from <code>===FORM START=== to ===FORM END===</code> inclusive, into the provided triple quotation marks.</li>
+</ol>
+<p>Note that each of the above options is contained in its own cell in the notebook, and <strong>you only need to do one of the two.</strong></p>
+<p>Once either option is selected, you can run the cell to complete the quality control checks.</p>
+<p>The output will have useful information: - Are there strange characters in the collection code, project title, or abstract? - Were the names and affiliations of each contact successfully parsed? Are there any affiliated institutions which are not found? Are there any contacts which were not found that you expected to be? - Is the project URL formatted correctly? - Are all the species studied found in WoRMS? Are any of them non-accepted taxonomy (entries with accepted taxonomies will have a success message of the format <code>INFO: Genus species is an accepted taxon, and has Aphia ID XXXXXX.</code>, followed by a URL)? Which ones have common names that do <strong>not</strong> match the WoRMS records (look at bottom of each species record for success: <code>OK: Animal name is an acceptable vernacular name for Genus species</code>)? <strong>NOTE: any mismatches with common name can be fixed at a later stage, make a note in the Ticket for your records</strong> - Is the suggested Bounding Box appropriate based on the abstract? <strong>NOTE: any issues with the scale of the bounding box can be fixed at a later stage, make a note in the Ticket for your records</strong> - Are the start and end dates formatted correctly?</p>
+<p>Generally, most of the error messages arise from the <strong>Contacts</strong> and <strong>Species</strong> sections.</p>
+<p>If any information does not parse correctly, you should fix it in the source file and re-run the cell until you are happy with the output.</p>
+</section>
+<section id="manual-fields---dropdown-menu" class="level3">
+<h3 class="anchored" data-anchor-id="manual-fields---dropdown-menu">Manual Fields - Dropdown Menu</h3>
+<p>There are some fields which need to be set up by the Data Manager, rather than the researcher. These are in the next cell.</p>
+<p>Run the cell to generate a fillable form with these fields:</p>
+<ol type="1">
+<li>Node: select your node</li>
+<li>Collaboration Type: make an assessment based on the abstract, are they deploying only tags (<code>Tracker</code> project), only receivers (<code>Deployment</code> project) or both tags and receivers (<code>Data</code> project)?</li>
+<li>Ocean: choose the most appropriate ocean region based on the abstract.</li>
+<li>Shortname: usually a summarised version of the project title, which will be used as the name of the Data Portal folder. ex: <code>OTN Blue Sharks</code>.</li>
+<li>Longname: use the Title provided by the researcher, or something else, which is in “scientific-paper” style. ex: <code>Understanding the movements of Blue sharks through Nova Scotia waters, using acoustic telemetry.</code></li>
+<li>Series Code: this will generally be the name of your node. Compare to values found in the database <code>obis.otn_resources</code> if you’re unsure.</li>
+<li>Institution Code: The main institution responsible for maintaining the project. Compare to values found in the database <code>obis.institution_codes</code> and <code>obis.otn_resources</code> if you’re unsure. <strong>If this is a new Institution, please make a note in the Ticket, so you can add it later on</strong></li>
+<li>Country: based upon the abstract. Multiple countries can be listed as such: <code>CANADA, USA, EGYPT</code> etc.</li>
+<li>State: based upon the abstract. Multiple states can be listed as such: <code>NOVA SCOTIA, NEWFOUNDLAND</code> etc.</li>
+<li>Local Area: based upon the abstract. Location information. ex: <code>Halifax</code></li>
+<li>Locality: based upon the abstract. Finest-scale of location. ex: <code>Shubenacadie River</code></li>
+<li>Status: is the project completed, ongoing or something else?</li>
+</ol>
+<p>To save and parse your inputted values <strong>DO NOT</strong> re-run the cell - this will clear all your input. Instead, the next cell is the one which needs to be run to parse the information.</p>
+<p>Verify the output from the parser cell, looking for several things: 1. Are all the fields marked with a green <code>OK</code>? 1. Is the following feedback included in the institution code section: <code>Found institution record for XXX in your database:</code> followed by a small, embedded table?</p>
+<p>If anything is wrong, please begin again from the Manual Field input cell.</p>
+<p>If the institution code <strong>IS NOT</strong> found - compare to values found in the database <code>obis.institution_codes</code> and <code>obis.otn_resources</code>. <strong>If this is a new Institution, please make a note in the Ticket, so you can add it later on</strong></p>
+<section id="task-list-checkpoint" class="level4">
+<h4 class="anchored" data-anchor-id="task-list-checkpoint">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME define type of project  **select here one of Data, Deployment, Tracker**</code></p>
+<p>Please edit to include the selected project type, in harmony with the selected field in the Nodebook.</p>
+</section>
+</section>
+<section id="verifying-correct-information" class="level3">
+<h3 class="anchored" data-anchor-id="verifying-correct-information">Verifying Correct Information</h3>
+<p>At this stage, we have parsed all the information that we need in order to register the project in the database. There is now a cell that will print out every saved value for your review.</p>
+<p>You are looking for: - Typos - Strange characters - Correct information based on abstract</p>
+<p>If this information is satisfactory, you can proceed.</p>
+<section id="adjust-bounding-box" class="level4">
+<h4 class="anchored" data-anchor-id="adjust-bounding-box">Adjust Bounding Box</h4>
+<p>The cell titled <code>Verify the new project details before writing to the DB</code> is the final step for verification before the values are written to the database. At this stage, a map will appear with the proposed Bounding Box for the project.</p>
+<p>Based on the abstract, you can use the <code>Square Draw Tool</code> to re-draw the bounding box until you are happy with it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../fig/proj_meta_bounds.JPG" class="img-fluid figure-img"></p>
+<figcaption>Proj 1</figcaption>
+</figure>
+</div>
+<p>Once you are happy, you can run the <em>next</em> cell in order to save your bounding adjustments. The success output should be formatted like this:</p>
+<pre><code>--- Midpoint ---
+Latitude:
+Longitude:</code></pre>
+<p>{: .lanaguage-example}</p>
+</section>
+</section>
+<section id="create-new-institution" class="level3">
+<h3 class="anchored" data-anchor-id="create-new-institution">Create New Institution</h3>
+<p><strong>STOP</strong> - confirm there is no Push currently ongoing. If a Push is ongoing, you must wait for it to be completed before processing beyond this point.</p>
+<p>Remember above, where we noted whether the provided institution was new or existed on <code>obis.institution_codes</code>? This cell is our opportunity to add any new institutions. If all institutions (for each contact, plus for the project as a whole) exist, then you can skip this cell.</p>
+<p>To run the cell, you will need to complete: 1. Institution Code: a short-code for the institution (ex: DAL) 1. Institution Name: the full institution name (ex: Dalhousie University) 1. Institution Website: the institution’s website (ex: https://www.dal.ca/). You can confirm the URL is valid with the <code>Check URL</code> button. 1. Organization ID: Press the <code>Search Org ID</code> button. A list of potential WikiData, GRID, ROR, EDMO and NERC results for the institution will appear. Choose the best match, and paste that URL into the blank Organization ID cell. 1. Institution Country: the country where the institution is headquartered 1. Institution State: the state where the institution is headquartered 1. Institution Sector: one of Unknown, Government/Other Public, University/College/Research Hospital, Private, or Non-profit.</p>
+<p>Once all values are completed, press <code>Create Institution</code> and confirm the following output:</p>
+<pre><code>Institution record 'DAL' created.</code></pre>
+<p>{: .language-plaintext .example}</p>
+<p>You can re-run this cell as many times as you need, to add each missing institution.</p>
+</section>
+<section id="write-project-to-the-database" class="level3">
+<h3 class="anchored" data-anchor-id="write-project-to-the-database">Write Project to the Database</h3>
+<p><strong>STOP</strong> - confirm there is no Push currently ongoing. If a Push is ongoing, you must wait for it to be completed before processing beyond this point.</p>
+<p>Finally, it is time to write the project records to the database and create the new project!</p>
+<p>First, you should run this cell with <code>printSQL = True</code>. This will run the code, but print the SQL query instead of running it against the database. This enables you to do a dry run and make sure everything is in order before you register your project. If there are no errors, you can edit the cell to read <code>printSQL = False</code> and run again. This will register the project!</p>
+<p>You will see some output - confirm each line is accompanied by a green <code>OK</code>.</p>
+<section id="task-list-checkpoint-1" class="level4">
+<h4 class="anchored" data-anchor-id="task-list-checkpoint-1">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME create schema and project records ("Creating and Updating project metadata" notebook)</code></p>
+</section>
+</section>
+<section id="save-contact-information" class="level3">
+<h3 class="anchored" data-anchor-id="save-contact-information">Save Contact Information</h3>
+<p>At this stage, the next step is to add contact information for all identified collaborators.</p>
+<p>This cell will gather and print out all contacts and their information. Review for errors. If none exist, move to the next cell.</p>
+<p>The next cell writes to the database: <strong>STOP</strong> - confirm there is no Push currently ongoing. This cell will add each contact to the database, into the <code>obis.contacts</code> and <code>obis.contacts_projects</code> tables, as needed.</p>
+<p>Valid output will be of this format:</p>
+<pre><code>Valid contact:  Fred Whoriskey OTN principalInvestigator fwhoriskey@dal.ca
+Created contact Fred Whoriskey</code></pre>
+<p>{: .language-example}</p>
+<section id="task-list-checkpoint-2" class="level4">
+<h4 class="anchored" data-anchor-id="task-list-checkpoint-2">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME add project contact information ("Creating and Updating project metadata" notebook)</code></p>
+</section>
+</section>
+<section id="add-species-information" class="level3">
+<h3 class="anchored" data-anchor-id="add-species-information">Add Species Information</h3>
+<p>The following section will allow you to add the required information into the <code>obis.scientific_names</code> table.</p>
+<p>The first cell imports the required function.</p>
+<p>The second cell, when run, will create an editable input form for each animal.</p>
+<p>You should review to confirm the following: 1. the scientific name matches an accepted WoRMS taxon. There should be a URL provided and no error messages. 1. the common name is acceptable. If it is not, you can choose a value from the dropdown menu (taken directly from WoRMS’ <code>vernacular</code> list) <strong>OR</strong> you can enter a custom value to match the common name provided by the researcher.</p>
+<p>Once you are sure that both the scientific and common names are correct, based on the information provided by both the project and the notebook, you may click the <code>Submit values to database</code> button for each animal record you’d like to insert.</p>
+<p>There will be a confirmation display in the notebook to demonstrate if the insertion was successful.</p>
+<section id="task-list-checkpoint-3" class="level4">
+<h4 class="anchored">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME add scientificnames ("Creating and Updating project metadata" notebook)</code></p>
+<blockquote class="blockquote">
+<h3 id="optional-add-project-loan-information" class="anchored" data-anchor-id="task-list-checkpoint-3">OPTIONAL: Add Project Loan Information</h3>
+</blockquote>
+<blockquote class="blockquote">
+<p>The following section is used by OTN staff to track projects which are recipients of OTN-equipment loans. This section is not within the scope of this Node Manager Training, because it requires a login file for the <code>otnunit</code> database.</p>
+</blockquote>
+</section>
+</section>
+<section id="skip-to-verification" class="level3">
+<h3 class="anchored" data-anchor-id="skip-to-verification">Skip to Verification</h3>
+<p>Once you scroll past the <code>Project Loan Information</code> section, you will see a yellow star and the words <strong>Skip to the new project Verification</strong>. You should click the button provided, which will help you scroll to the bottom of the notebook, where the <code>Verify</code> section is located.</p>
+<p>This is a chance to visually review all the fields you just entered. You should run these cells and review all output to ensure the database values align with the intended insertions.</p>
+<section id="task-list-checkpoint-4" class="level4">
+<h4 class="anchored" data-anchor-id="task-list-checkpoint-4">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME verify all of above ("Creating and Updating project metadata" notebook)</code></p>
+</section>
+</section>
+<section id="other-features-of-this-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="other-features-of-this-notebook">Other Features of this Notebook</h3>
+<p>There are more features in the <code>Create and Update Projects</code> Nodebook than those covered above.</p>
+<section id="schema-extension" class="level4">
+<h4 class="anchored" data-anchor-id="schema-extension">Schema Extension</h4>
+<p>This section is to be used when you have a project which is either <code>Tracker</code> or <code>Deployment</code> and is expanding to become a <code>Data</code> project. Ex: a project which was only tagging has begun deploying receivers.</p>
+<p>You can use this Nodebook to create the missing tables for the schema. Ex: if a tagging project begins deploying receivers, the schema would now need <code>stations</code>, <code>rcvr_locations</code>, and <code>moorings</code> tables created.</p>
+</section>
+<section id="schema-updating" class="level4">
+<h4 class="anchored">Schema Updating</h4>
+<p>This section is to be used to change the values contained in <code>obis.otn_resources</code>. The first cell will open an editable form with the existing database values. You can change the required fields (ex: abstract).</p>
+<p>To save and parse your inputted values <strong>DO NOT</strong> re-run the cell - this will clear all your input. Instead, the next cell is the one which needs to be run to parse the information.</p>
+<p>Review the output of the parser cell and check for typos.</p>
+<p>The next cell will show the changes that will be made to the project data. You can copy this output and paste it into the relevant Gitlab Issue for tracking.</p>
+<p>The final cell will make the desired changes in the database. Ensure <code>printSQL = False</code> if you want the cell to execute directly.</p>
+<p>Successful output will be of this format:</p>
+<pre><code>'Resource record for HFX has been updated.'</code></pre>
+<p>{: .language-example}</p>
+<p><strong>The following highlighted section is relevant only to Nodes who use <code>Plone</code> for their document management system</strong></p>
+<blockquote class="blockquote">
+<h3 id="quality-control---create-plone-users-and-access" class="anchored" data-anchor-id="schema-updating">Quality Control - Create Plone Users and Access</h3>
+<p>If you are part of a Node that uses Plone as your document repository, then the following will be relevant for you.</p>
+<h3 id="imports-cell-1" class="anchored">Imports Cell</h3>
+<p>This section will be common for most Nodebooks: it is a cell at the top of the notebook where you will import any required packages and functions to use throughout the notebook. It must be run first, every time.</p>
+<p>You will have to edit one section: <code>engine = get_engine()</code> - Within the open brackets you need to open quotations and paste the path to your database <code>.kdbx</code> file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database <code>.kdbx</code> file by right-clicking on the file and holding down the “option” key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like <code>engine = get_engine(‘C:/Users/username/Desktop/Auth files/database_connection.kdbx’)</code>.</p>
+<h3 id="plone-login" class="anchored">Plone Login</h3>
+<p>The first cell is another import step.</p>
+<p>The second cell requires input:</p>
+<ul>
+<li>Proper Plone log-in information must be written in the <code>plone_auth = get_plone_auth('./plonetools/plone_auth.json')</code> file.</li>
+<li>In order to do this, click on the <code>Jupyter</code> icon in the top left corner of the page.</li>
+<li>This will bring you to a list of folders and notebooks. Select the <code>plonetools</code> folder. From there, select the <code>plone_auth.json</code> file and input your Plone base URL, username, and password. <strong>Please ensure</strong> the base_url in your json file ends in a slash, like <code>https://members.oceantrack.org/</code>!</li>
+<li>You can now successfully log into Plone.</li>
+</ul>
+<p>Now, when you run the cell, you should get the following output:</p>
+<pre><code>Auth Loaded:
+------------------------------------------------------------------------------
+base_url: https://members.oceantrack.org/
+user_name: user
+verify ssl: False</code></pre>
+<p>{: .language-plaintext .example}</p>
+<p>Finally, the third cell in this section will allow you to login. You should see this message:</p>
+<pre><code>Login Successful!</code></pre>
+<p>{: .language-plaintext .example}</p>
+<h3 id="access-project-information" class="anchored">Access Project Information</h3>
+<p>Some information is needed in order to create the project Plone folders.</p>
+<p>There are three ways to enter this information:</p>
+<ol type="1">
+<li>Access Project Information from Database</li>
+<li>Manual Project Information Form - Parse Contacts</li>
+<li>Manual Project Information Form - Insert Contacts into Textfields</li>
+</ol>
+<p>The first option is generally the easiest, if the project has already been successfully written to the database using the <code>Create and Update Projects</code> Nodebook. To do this, you enter the <code>collectioncode</code> of your project, and run the cell. If there are no errors, you can click the <code>SKIP</code> button which will take you down the Nodebook to the next section.</p>
+<h3 id="create-missing-users" class="anchored">Create Missing Users</h3>
+<p>This section will use the registered project contacts and compare against existing Plone users. It will compare by email, fullname, and lastname.</p>
+<p>If a user is found, you will <strong>not</strong> need to create a new account for them.</p>
+<p>If a user is not found, you <strong>will</strong> have to create an account for them. To do this, you can use the editable form in the next cell.</p>
+<p>The editable cell will allow you to choose each contact that you’d like to register, and will autofill the information (including a suggested username). <strong>The password should be left blank</strong>. Once you are happy with the form, click <code>Add User</code>. An email will be sent to the new user, prompting them to set a password. Then you can repeat by selecting the next contact, etc.</p>
+<p>Once all contacts have Plone accounts (new or otherwise) you are finished.</p>
+<h4 id="task-list-checkpoint-5" class="anchored">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME create new project repository users ("Create Plone Folders and Add Users" notebook)</code></p>
+<h3 id="create-project-repository" class="anchored">Create Project Repository</h3>
+<p>To create the project folder you must first enter the relevant Node information: - otnunit: <code>node = None</code> - safnode, migramar, nepunit:<code>node = "node"</code> - lowercase with quotation marks, fill in the value based on the path in Plone. - all other nodes (not hosted by OTN): <code>node = None</code></p>
+<p>Running this cell will print out an example of the URL, for your confirmation. Ensure the <code>collectioncode</code> and <code>Node</code> are correct.</p>
+<p>The expected format:</p>
+<p><code>https://members.oceantrack.org/data/repository/node_name/collectioncode</code> (node name is for SAF, MigraMar, and NEP only)</p>
+<p>If you are confident the folder path is correct, you can run the next cell and confirm the following success message:</p>
+<pre><code>Creating collection folder 'collectioncode'. Done!
+https://members.oceantrack.org/data/repository/node_name/collectioncode</code></pre>
+<p>{: .language-plaintext .example}</p>
+<h4 id="task-list-checkpoint-6" class="anchored">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME create project repository folder ("Create Plone Folders and Add Users" notebook)</code></p>
+<h3 id="add-users-to-repository" class="anchored">Add Users to Repository</h3>
+<p>Now that the users AND folder have been created, the users must be given access to the new folder.</p>
+<p>Using the final cell in the <code>Plone repository folder creation</code> section, you will be provided with an editable search-bar.</p>
+<p>Type in the Plone username of each contact (new and existing). Search results will appear: 1. Select the User who you would like to add 1. Choose their permissions 1. Click “Change repo permissions” to add them to the folder.</p>
+<p>Review for the following success message:</p>
+<pre><code>Changed https://members.oceantrack.org/data/repository/node_name/collectioncode sharing for username:
+  Contributor=True Reviewer=True Editor=True Reader=True</code></pre>
+<p>{: .language-plaintext .example}</p>
+<p>Then you may choose <code>Add another user</code> and begin again.</p>
+</blockquote>
+<p>Upon creation of a project or in cases of adding a new person to your project, you are asked to specify their role on the project. This role relates to the level of authority they have with regards to the repository itself and the data contained therein.</p>
+<p>The actions a person can perform in the data repository are as follows:</p>
+<p>Can add: A user can access the repository and share data files to be uploaded to the repository. Can edit: A user can access the repository and can add files, edit files, remove files and make folders. Can view: A user can access the repository and view files. Can Review: A user can access the repository and has final say on data sharing.</p>
+<p>The acceptable folder permissions may vary depending on the project role of the contact. Here are some guidelines: • Principal Investigator: all permissions • Researcher: all permissions except Reviewer • Student: all permissions except Reviewer • Technician: only Contributor and Reader • Collaborator: only Contributor and Reader</p>
+<p>Roles and abilities in the OTN Data repository: Reader: Can view but cannot make changes. Contributor: Can view the repository, can edit and can add. Reviewer: Can do all of above and also has role of authority on what happens to the data in respect to sharing.</p>
+<blockquote class="blockquote">
+<p>This is very fluid and can be edited at any time. These are guidelines only!</p>
+<h4 id="task-list-checkpoint-7" class="anchored">Task List Checkpoint</h4>
+<p>In Gitlab, this task can be completed at this stage:</p>
+<p><code>- [ ] - NAME add project repository users to folder ("Create Plone Folders and Add Users" notebook)</code></p>
+<h3 id="optional-add-project-loan-information-1" class="anchored">OPTIONAL: Add Project Loan Information</h3>
+<p>The following section is used by OTN staff to track projects which are recipients of OTN-equipment loans. This section is not within the scope of this Node Manager Training, because it requires a login-file for the <code>otnunit</code> database.</p>
+</blockquote>
+</section>
+</section>
+</section>
+<section id="final-steps" class="level1">
+<h1>Final Steps</h1>
+<p>The remaining steps in the Gitlab Checklist are completed outside the Nodebooks.</p>
+<p>First: you should access the created Repository folder in your browser and confirm if the title and sharing information is correct. If so, add the project metadata <code>.txt</code> file into the “Data and Metadata” folder to archive.</p>
+<p>Next, you should send an email to the project contacts letting them know their project code and other onboarding information. Please note that OTN has a template we use for our onboarding emails. It is recommended that you create a template for your Node which includes relevant reporting instructions.</p>
+<p>Finally, the GitLab ticket can be assigned to an OTN analyst for final verification in the database.</p>
+<p>{% include links.md %}</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
