@@ -10,9 +10,7 @@ questions:
 
 The OTN database contains some schemas and tables outside of the project-level schema/table structures. These contain useful information, and below is a selection of useful aggregate tables and schemas for your reference.
 
-**1. Vendor Schema**
-
-
+### 1. Vendor Schema
 
 The OTN Node database maintains a "vendor" schema holding instrument-side, manufacturer-provided tag and receiver information. Each table is formatted to hold tag or receiver specifications for a certain manufacturer. These tables are referenced by the Nodebooks during verification processes and are a useful resource for Node Managers to do further investigations, from missing tag metadata to receiver configurations.
 
@@ -48,6 +46,7 @@ When we identify conflicting data issues, like different tag IDs or tag life exp
 ![OTN Database - path of data through the system](../fig/Tag_life_check_edit.png)
 
 Key information in the `vendor.c_vemco_tags` table:
+
 - column `tag_fam` represents tag model type (V7, V9, V16...)
 - column `vue_id` represents ping code. Note some tags (the same serials) may have several matching ping codes, e.g. if they support multiple ping codes.
 - column `est_tag_life` represents a tag's expected battery life as configured, as provided from the manufacturer
@@ -74,7 +73,7 @@ Details about `vendor.c_vemco_receivers` table:
 - `model` represents receiver models (VR2AR, VR2Tx, VR4...)
 - `tag_id` represents transmitter ID.
 
-**2. The `obis` Schema**
+### 2. `obis` Schema
 
 The OTN Node database format aggregates project tables from across all project schemas into a centralized schema called `obis`. Key tables in this schema are representing all the collected data across the local node's project schemas.
 
@@ -102,7 +101,7 @@ Some important tables:
 
     `select * from obis.institution_codes;`
 
-- obis.contacts: a collection of individual contacts, using email address as a unique identifier. Often contains individual research ID codes, especially ORCIDs: 
+- obis.contacts: a collection of individual contacts, using email address as a unique identifier. Often contains individual research ID codes, especially ORCIDs:
 
     `select * from obis.contacts;`
 
@@ -118,7 +117,6 @@ Some important tables:
 
     `select * from obis.moorings;`
 
-
 - obis.detection_extracts_list: Maintained by the nodebook workflows, this table tracks changes to project data, and is a collection of all required detection extracts for all data pushes, with associated Gitlab issues creating the changes:
 
     `select * from obis.detection_extracts_list where push_date = 'YYYY-MM-DD';`
@@ -131,17 +129,17 @@ Some important tables:
 
     `select * from obis.loan_tracking;`
 
-
-**3. `discovery` Schema**
+### 3. `discovery` Schema
 
 The OTN Node database format includes a `discovery` schema which contains many aggregations and summaries of the data contained in the OTN database. This schema can be extended by individual nodes to include new data products derived from their database, to be refreshed after each Data Push.
 
 Key default tables in this schema include:
-- discovery.all_animals: The animal biology information, scientific names, and release locations and times: 
+
+- discovery.all_animals: The animal biology information, scientific names, and release locations and times:
 
     `select * from discovery.all_animals;`
 
-- discovery.detection_pre_summary: summarized information about detections and their matches grouped by week: 
+- discovery.detection_pre_summary: summarized information about detections and their matches grouped by week:
 
     `select * from discovery.detection_pre_summary`.
 
@@ -154,6 +152,6 @@ Key default tables in this schema include:
         - `rcvrcatnumber` represents the unique identifier of the receiver
         - `detection_count` represents how many times this fish has been detected during that week (`min_detect_date` to `max_detect_date`)
 
-These tables create efficient-to-query summaries of the larger holdings of the OTN database, and could be leveraged for many applications, especially creating public-facing summaries and data reports. OTN harvest and aggregates select project, contact, receiver, and tag tables from all Node `discovery` schemas to display on its Global Discovery Portal ( https://members.oceantrack.org/ ). Nodes wanting to reserve tag or receiver deployment histories can choose to leave certain `discovery` tables un-populated.
+These tables create efficient-to-query summaries of the larger holdings of the OTN database, and could be leveraged for many applications, especially creating public-facing summaries and data reports. OTN harvest and aggregates select project, contact, receiver, and tag tables from all Node `discovery` schemas to display on its [Global Discovery Portal]( https://members.oceantrack.org/ ). Nodes wanting to reserve tag or receiver deployment histories can choose to leave certain `discovery` tables un-populated.
 
 Many of the tables in the `discovery` schema are also replicated and publicly exposed via the `geoserver` and `erddap` schemas. Private, custom-designed tables can exist in the `discovery` schema of any Node, but coordination with the OTNDC team will ensure that these tables do not get harvested in the global aggregation.
