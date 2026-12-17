@@ -298,7 +298,10 @@ Reset(s): XX
 
 ### Database Connection
 
-You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -409,7 +412,10 @@ This Nodebook takes the raw detection data from detections-1 and moves it into t
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -650,7 +656,10 @@ In GitLab, this task can be completed at this stage:
 
 After running the above cells you will then verify the time drift corrections on the `detections_yyyy` and `sensor_match_yyyy` tables.
 
-The output will have useful information: - Are there any erroneous timedrift values? - Did the time correction cause detections to need moving to another `yyyy` table? If so, select the "move detections" button. - Are the receiver models formatted correctly?
+The output will have useful information: 
+- Are there any erroneous timedrift values? 
+- Did the time correction cause detections to need moving to another `yyyy` table? If so, select the "move detections" button. 
+- Are the receiver models formatted correctly?
 
 The Nodebook will indicate the sheet had passed quality control by adding a ✔️**green checkmark** beside each section.
 
@@ -670,7 +679,10 @@ The `detections - 3` Nodebook moves the detections from `detections_yyyy` and `s
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -741,7 +753,12 @@ In GitLab, this task can be completed at this stage:
 
 After running your needed cells you will then verify `otn_detections_yyyy` detections.
 
-The output will have useful information: - Are all the sensors loaded to the `sensor_match` tables? Compare the counts between `detections_yyyy` and `sensor_match_yyyy` provided. - Are all the detections loaded from `detections_yyyy` to `otn_detections_yyyy`? Compare the counts provided. If there is a mismatch, we will get more details in the `detections-3b` Nodebook. - Is the formatting for the dates correct? - Is the formatting for the_geom correct? - Are there detections without receivers? If so, we will get more details in the `detections-3b` Nodebook. - Are there receivers without detections? If so, we will get more details in the `detections-3c` Nodebook.
+The output will have useful information: - Are all the sensors loaded to the `sensor_match` tables? Compare the counts between `detections_yyyy` and `sensor_match_yyyy` provided. 
+- Are all the detections loaded from `detections_yyyy` to `otn_detections_yyyy`? Compare the counts provided. If there is a mismatch, we will get more details in the `detections-3b` Nodebook. 
+- Is the formatting for the dates correct? 
+- Is the formatting for the_geom correct? 
+- Are there detections without receivers? If so, we will get more details in the `detections-3b` Nodebook. 
+- Are there receivers without detections? If so, we will get more details in the `detections-3c` Nodebook.
 
 The notebook will indicate the sheet had passed quality control by adding a ✔️**green checkmark** beside each section.
 
@@ -775,7 +792,10 @@ The user will be able to set a threshold for the minimum number of detections to
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -811,7 +831,10 @@ This step will perform the check for missing metadata in `detections_yyyy` and d
 
 First: enter your threshold. Formatted like: `threshold = 100`. Then you may run the cell.
 
-The output will include useful information: - Which receiver is missing detections from `otn_detections_yyyy`? - How many are missing? - What type of detections are missing? Transceiver, animal tags, or test tags. - What are the date-ranges of these missing detections? These dates can be used to determine the period for which we are missing metadata. - Other notes: is this date range before known deployments? After know deployments? Between known deployments?
+The output will include useful information: - Which receiver is missing detections from `otn_detections_yyyy`? 
+- How many are missing? - What type of detections are missing? Transceiver, animal tags, or test tags. 
+- What are the date-ranges of these missing detections? These dates can be used to determine the period for which we are missing metadata. 
+- Other notes: is this date range before known deployments? After know deployments? Between known deployments?
 
 There will be a visualization of the missing metadata for each instance where the number of missing detections is over the threshold.
 
@@ -829,7 +852,10 @@ VR2W-567891
 
 There are also two cells at the end that allow you create reports for researchers in CSV or HTML format.
 
-This new GitLab ticket will require investigation to determine the cause for the missing metadata. The researcher will likely need to be contacted. - Are these "test" detections from on the boat or in the lab and we are not missing real metadata? - Is there a serial number typo in the metadata and it is not missing? - Are the deployment dates for the receiver wrong, and need to be fixed?
+This new GitLab ticket will require investigation to determine the cause for the missing metadata. The researcher will likely need to be contacted.
+- Are these "test" detections from on the boat or in the lab and we are not missing real metadata? 
+- Is there a serial number typo in the metadata and it is not missing? 
+- Are the deployment dates for the receiver wrong, and need to be fixed?
 
 You can continue with data loading and then return to your Missing Metadata ticket for investigation.
 
@@ -847,7 +873,10 @@ This Nodebook will check for missing data files in the database by comparing the
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -864,7 +893,10 @@ Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_
 
 To run the missing VRL check, the Nodebook will require the current schema name. Please edit `schema = 'collectioncode'` to include the relevant project code, in lowercase, between the quotes.
 
-There are also optional fields: - `start_year = YYYY`: With this and `end_year`, you may select a time range (in years) to limit the receivers to only ones that where active at some point during the time range. - `end_year = YYYY`: With this and `start_year`, you may select a time range (in years) to limit the receivers to only ones that where active at some point during the time range. - `skip_events = False`: By changing to True, this will skip the events check and go right to checking if there are detections for each period. Only skip the events check if you know there won't be any events, the detections check takes longer than the event check.
+There are also optional fields: 
+- `start_year = YYYY`: With this and `end_year`, you may select a time range (in years) to limit the receivers to only ones that where active at some point during the time range. 
+- `end_year = YYYY`: With this and `start_year`, you may select a time range (in years) to limit the receivers to only ones that where active at some point during the time range. 
+- `skip_events = False`: By changing to True, this will skip the events check and go right to checking if there are detections for each period. Only skip the events check if you know there won't be any events, the detections check takes longer than the event check.
 
 Once you have edited the values, you can run the cell. You should see the following success message:
 
@@ -908,7 +940,10 @@ Now the Nodebook will begin plotting a Gantt chart, displaying the periods of de
 
 Running the cell will save your configuration options. The next cell creates the chart(s).
 
-The plot will have useful information: - the receiver (x axis) - the date range (y axis) - the state of the data for that date-range \* all detections and events present \* missing events, detections present \* missing some events \* missing ALL events - hovering over a deployment period with give details regarding the date range
+The plot will have useful information: 
+- the receiver (x axis) - the date range (y axis) 
+- the state of the data for that date-range \* all detections and events present \* missing events, detections present \* missing some events \* missing ALL events 
+- hovering over a deployment period with give details regarding the date range
 
 ### Exporting Results
 
@@ -918,7 +953,11 @@ First, you must select which types of records you'd like to export from this lis
 
 Then, the next cell will print the relevant dataframe, with an option below to `Save Dataframe`. Type the intended filename and filetype into the `File or Dataframe Name` box (ex. missing_vrls_collectioncode.csv) and press `Save Dataframe`. The file should now be available in your `ipython-utilities` folder for dissemination. Please track this information in a **new GitLab ticket**.
 
-This new GitLab ticket will require investigation to determine the cause for the missing data. The researcher will likely need to be contacted. - Are these "broken" receivers from which data could not be downloaded? Check the comments for clues. - Is there a typo in the receiver serial number and we are expecting a VRL that doesn't exist? - Are the deployment dates wrong and we are expecting a VRL that doesn't exist? - Can the researcher send us the missing VRL?
+This new GitLab ticket will require investigation to determine the cause for the missing data. The researcher will likely need to be contacted. 
+- Are these "broken" receivers from which data could not be downloaded? Check the comments for clues. 
+- Is there a typo in the receiver serial number and we are expecting a VRL that doesn't exist? 
+- Are the deployment dates wrong and we are expecting a VRL that doesn't exist? 
+- Can the researcher send us the missing VRL?
 
 You can continue with data loading and then return to your Missing Data File ticket for investigation.
 
@@ -971,7 +1010,10 @@ WHERE receiver ILIKE '%123456%'
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -1029,7 +1071,9 @@ In GitLab, this task can be completed at this stage:
 
 ### Verify Download Records
 
-This cell will have useful information: - Are the instrument models formatted correctly? - Are receiver serial numbers formatted correctly? - Are there any other outstanding download records which haven't been loaded?
+This cell will have useful information: - Are the instrument models formatted correctly? 
+- Are receiver serial numbers formatted correctly? 
+- Are there any other outstanding download records which haven't been loaded?
 
 The Nodebook will indicate the table has passed verification by the presence of ✔️**green checkmarks**.
 
@@ -1051,7 +1095,10 @@ There are many cells in this Nodebook that display information but no action is 
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 

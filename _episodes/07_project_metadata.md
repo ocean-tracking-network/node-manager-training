@@ -189,7 +189,16 @@ Note that each of the above options is contained in its own cell in the notebook
 
 Once either option is selected, you can run the cell to complete the quality control checks.
 
-The output will have useful information: - Are there strange characters in the collection code, project title, or abstract? - Were the names and affiliations of each contact successfully parsed? Are there any affiliated institutions which are not found? Are there any contacts which were not found that you expected to be? - Is the project URL formatted correctly? - Are all the species studied found in WoRMS? Are any of them non-accepted taxonomy (entries with accepted taxonomies will have a success message of the format `INFO: Genus species is an accepted taxon, and has Aphia ID XXXXXX.`, followed by a URL)? Which ones have common names that do **not** match the WoRMS records (look at bottom of each species record for success: `OK: Animal name is an acceptable vernacular name for Genus species`)? **NOTE: any mismatches with common name can be fixed at a later stage, make a note in the Ticket for your records** - Is the suggested Bounding Box appropriate based on the abstract? **NOTE:Any issues with the scale of the bounding box can be fixed at a later stage (in Verify the new project details before writing to the DB section), make a note in the Ticket for your records** - Are the start and end dates formatted correctly?
+The output will have useful information: 
+- Are there strange characters in the collection code, project title, or abstract? 
+- Were the names and affiliations of each contact successfully parsed? 
+- Are there any affiliated institutions which are not found? 
+- Are there any contacts which were not found that you expected to be? - Is the project URL formatted correctly? 
+- Are all the species studied found in WoRMS? 
+- Are any of them non-accepted taxonomy (entries with accepted taxonomies will have a success message of the format `INFO: Genus species is an accepted taxon, and has Aphia ID XXXXXX.`, followed by a URL)? 
+Which ones have common names that do **not** match the WoRMS records (look at bottom of each species record for success: `OK: Animal name is an acceptable vernacular name for Genus species`)? **NOTE: any mismatches with common name can be fixed at a later stage, make a note in the Ticket for your records** 
+- Is the suggested Bounding Box appropriate based on the abstract? **NOTE:Any issues with the scale of the bounding box can be fixed at a later stage (in Verify the new project details before writing to the DB section), make a note in the Ticket for your records** 
+- Are the start and end dates formatted correctly?
 
 Generally, most of the error messages arise from the **Contacts** and **Species** sections.
 
@@ -259,7 +268,14 @@ Longitude:
 
 Remember above, where we noted whether the provided institution was new or existed on `obis.institution_codes`? This cell is our opportunity to add any new institutions. If all institutions (for each contact, plus for the project as a whole) exist, then you can skip this cell.
 
-To run the cell, you will need to complete: 1. Institution Code: a short-code for the institution (ex: DAL) 1. Institution Name: the full institution name (ex: Dalhousie University) 1. Institution Website: the institution's website (ex: https://www.dal.ca/). You can confirm the URL is valid with the `Check URL` button. 1. Organization ID: Press the `Search Org ID` button. A list of potential WikiData, GRID, ROR, EDMO and NERC results for the institution will appear. Choose the best match, and paste that URL into the blank Organization ID cell. 1. Institution Country: the country where the institution is headquartered 1. Institution State: the state where the institution is headquartered 1. Institution Sector: one of Unknown, Government/Other Public, University/College/Research Hospital, Private, or Non-profit.
+To run the cell, you will need to complete: 
+1. Institution Code: a short-code for the institution (ex: DAL) 
+2. Institution Name: the full institution name (ex: Dalhousie University) 
+3. Institution Website: the institution's website (ex: https://www.dal.ca/). You can confirm the URL is valid with the `Check URL` button. 
+4. Organization ID: Press the `Search Org ID` button. A list of potential WikiData, GRID, ROR, EDMO and NERC results for the institution will appear. Choose the best match, and paste that URL into the blank Organization ID cell. 
+5. Institution Country: the country where the institution is headquartered 
+6. Institution State: the state where the institution is headquartered 
+7. Institution Sector: one of Unknown, Government/Other Public, University/College/Research Hospital, Private, or Non-profit.
 
 **NOTE: You can search for the employer/affliation in WIKIDATA to get the insititution code (in brackets after name on the wikidata page). 
 
