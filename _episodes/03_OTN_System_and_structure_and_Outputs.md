@@ -32,10 +32,10 @@ Projects can have the type `tracker`, `deployment`, or `data`.
 - Deployment projects only submit data about receivers and their collected data. These projects get tables related to receiver deployments and detections on their receivers. 
 - Data projects are projects that deploy both tags and receivers and will submit data related tags, animals, receivers, and detections and will get all the related tables.
 
-When loading the project metadata using the Create and Update projects.ipynb (shown in subsequent training materials: 07_project_metatdata.md) the data loader will select one of the above. 
+When loading the project metadata using the Create and Update projects.ipynb (shown in subsequent training materials: 07_project_metadata.md) the data loader will select one of the above. 
 
 In addition to the project-specific `schemas`, there are some important common schemas in the Database that Node Managers will interact with. These additional schemas include the `obis`, `erddap`, `geoserver`, `vendor`, and `discovery` schemas. These schemas are found across all Nodes and are used to create important end-products and for processing. 
-- The `obis` schema holds summary data describing each project contained in the Node as well as the aggregated data from those projects. When data goes into a final table of the project schema, it will be inherited into a table in `obis` (generally with a similar name). Of note, 'obis' is a legacy OTN schema name and bears no connection to the Ocean Biodiversity Information System (OBIS), although OTN does share publically available data to OBIS also. 
+- The `obis` schema holds summary data describing each project contained in the Node as well as the aggregated data from those projects. When data goes into a final table of the project schema, it will be inherited into a table in `obis` (generally with a similar name). Of note, 'obis' is a legacy OTN schema name and bears no connection to the Ocean Biodiversity Information System (OBIS), although OTN does share publicly available data to OBIS also. 
 - The `erddap` schema holds aggregated data re-formatted to be used to serve telemetry data via an ERDDAP data portal. 
 - The `geoserver` schema holds aggregated data re-formatted to be used to create geospatial data products published to a GeoServer. 
 - The `vendor` schema holds manufacturer specifications for tags and receivers, used for quality control purposes. 
@@ -128,7 +128,7 @@ flowchart BT
 
 Even though `tag`, `deployment`, and `detections` data all have their own loading tools and processes, their general path through the database is the same. 
 - Their data workflows all begin with a submission of data or metadata files from a researcher. 
-- The Node Manager ensures there is a copy of the file on the Node's document management website. This is typically the Plone members repository but is decided in the creation of the node what this managment website will be. 
+- The Node Manager ensures there is a copy of the file on the Node's document management website. This is typically the Plone members repository but is decided in the creation of the node what this management website will be. 
 - The Node Manager carries out visual quality control to catch any obvious errors. 
 - The data is then processed through the relevant OTN Nodebooks. This process is outlined by the task list associated with the GitLab Ticket made for this data. 
 - The data will first be loaded into the "raw" tables. This is the table that holds the raw data as submitted by the researcher (the naming convention for raw tables is that they always have the prefix `c_` and will have a suffix indicating the date it was loaded, typically `YYYY_MM`). 

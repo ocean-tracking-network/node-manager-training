@@ -71,7 +71,7 @@ The installation steps for the Database Fix Notebooks are similar to the install
    * You then need to get the filepath to the folder in which you wish to keep the Database Fix Notebooks. You can either drag the folder into the `terminal` or `command prompt` app or hit `shift/option` while right clicking and select `copy as path` from the menu.
    * Then paste the filepath in the `terminal` or `command prompt` and hit `enter`
    * In summary, you should type `cd /path/to/desired/folder` before pressing enter.
-1. Create and activate the "dbfixnotebook" python enviornment. The creation process will only need to happen once.
+1. Create and activate the "dbfixnotebook" python environment. The creation process will only need to happen once.
    * In your terminal, run the command `conda create -n dbfixnotebook python=3.9`
    * Activate the dbfixnotebook environment using `conda activate dbfixnotebook`
 1. You are now able to run commands in that folder. Now run: `git clone https://gitlab.oceantrack.org/otn-partner-nodes/database-fix-notebooks.git`. This will get the latest version Database Fix Notebooks from our GitLab
@@ -119,7 +119,7 @@ There are a few helpful explanation notebooks inside this suite of Database Fix 
 
 Some of the Database Fix Notebooks require the user to provide a spreadsheet of the changes as input. This requirement will be specified in the top description of each notebook or the description on `0. Home.ipynb`. The `0. Which notebook should I use` notebook will create an example spreadsheet for the user.
 
-In the notebook if a spreadsheet is needed and input, if there are missing required columns, the notebook will display an error identifiying which columns are missing.
+In the notebook if a spreadsheet is needed and input, if there are missing required columns, the notebook will display an error identifying which columns are missing.
 
 The spreadsheet should be created and added to the created Gitlab work item, either in the description or in a comment.
 
