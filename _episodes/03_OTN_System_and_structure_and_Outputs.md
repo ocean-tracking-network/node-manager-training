@@ -1,6 +1,6 @@
 ---
 title: "OTN System, Structure and Outputs"
-teaching: 25
+teaching: 30
 exercises: 0
 questions:
 - "What does an OTN-style Database look like?"
