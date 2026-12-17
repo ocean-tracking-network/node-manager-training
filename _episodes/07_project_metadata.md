@@ -16,8 +16,6 @@ keypoints:
 
 ## Process workflow
 
-<!-- Check flowchart text 'Create Gitlab Work item' looks good MG to PERSON Y/N -->
-
 The process workflow for project metadata is as follows:
 
 ```{=html}
@@ -497,7 +495,7 @@ Successful output will be of this format:
 >
 > Then you may choose `Add another user` and begin again.
 > 
-> Upon creation of a project or in cases of adding a new person to your project, you are asked to specify their role on the > project. This role relates to the level of authority they have with regards to the repository itself and the data contained therein.
+> Upon creation of a project or in cases of adding a new person to your project, you are asked to specify their role on the project. This role relates to the level of authority they have with regards to the repository itself and the data contained therein.
 > 
 > The actions a person can perform in the data repository are as follows:
 > 
