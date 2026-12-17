@@ -17,20 +17,20 @@ To setup an OTN node, a network first has to create technical space for the data
 
 ## ## Service-level breakdown
 
-#### PostgreSQL 14+ with PostGIS and dblinks
+#### PostgreSQL 18.7 with PostGIS and dblinks
  - Minimum RAM 1GB 
  - Storage 100MB for installation and 200GB - 1 TB for medium to large data projects.
 
 #### Tomcat Services (Optional) 
- - Geoserver 2.28.x+  (for publication of projects, contacts, and receiver locations)
+ - Geoserver 3.1.x+  (for publication of projects, contacts, and receiver locations)
 	 - Minimum RAM required 2GB with 500 MB needed for base installation.  
 	 - Recommended RAM from 4-8 GB.
 	 - Storage is shared between the PostgreSQL database tables.
- - Erddap 2.23.x+  (for publication of all relevant tracking data for published projects)
+ - Erddap 2.31.x+  (for publication of all relevant tracking data for published projects)
 	 - Minimum system specs: 2 GB of ram with 500 GB of storage depending on the amount of data stored.
 	 - Recommend RAM from 4 - 8 GB based on usage requirements.
 
-#### Plone 6.1.x (file management and content management system)
+#### Plone 6.2.x (file management and content management system)
  - Minimum RAM required 2 GB.
  - Recommended RAM is above 2 GB
  - Diskspace needed for installation 600 MB
