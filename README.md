@@ -13,7 +13,7 @@ Attendees should be detail oriented, in-tune with their local telemetry communit
 The website rendering is available here https://ocean-tracking-network.github.io/node-manager-training/index.html
 
 ## General Node Manager Training Agenda
-The next scheduled training is December 2nd - 6th, 2024 in Halifax, NS, at the Steele Ocean Sciences Building (OTN Headquarters). Invitees from new and existing nodes will explore the OTN Node curriculum with the [OTNDC team](https://oceantrackingnetwork.org/staff/). A draft agenda (subject to update or amendment) for the week's proceedings:
+The next scheduled training is January 25th-29th, 2027 in Halifax, NS, at the Steele Ocean Sciences Building (OTN Headquarters). Invitees from new and existing nodes will explore the OTN Node curriculum with the [OTNDC team](https://oceantrackingnetwork.org/staff/). A draft agenda (subject to update or amendment) for the week's proceedings:
 
 ### Day 1
 *Welcome*
@@ -24,19 +24,7 @@ The next scheduled training is December 2nd - 6th, 2024 in Halifax, NS, at the S
     * Data Policies and User Agreements
         * What your user agreement or data policy says you can and can't do w/ other folks' data in your Node
         * The common rules across our Agreements that allow Nodes to interoperate
-* **Lightning Introductions** for attendees:
-    Maximum of **Three (3)** slides describing each Node Manager's background, the community the Node serves, and how you're hosted/funded.
-    
-    * FACT - Danielle Morley (Florida FWC)
-    * ACT - Kim Richie & Beth Bowers (Smithsonian)
-    * PIRAT - Tom TinHan (UH)
-    * PATH - Jon Walter (UC Davis)
-    * MigraMar - Marta Cambra (U Costa Rica)
-    * iTag - Claudia Friess & Hannah Gottesman (UFl + TAMU)
-    * NPACT - Ryan Freedman & Ryan Logan (NOAA)
-    * RAFT - Matt Walker (USGS)
-    * ETN - Claudia Meneses (VLIZ)
-    * ATN - Megan McKinzie (MBARI)
+
 
 *AM Break*
 * **Lightning Introductions cont?**
@@ -111,7 +99,6 @@ The next scheduled training is December 2nd - 6th, 2024 in Halifax, NS, at the S
     * Project-by-project reporting
     * Other
 
-* Evening: Dinner - venue TBD
 
 ### Day 4
 
@@ -130,8 +117,10 @@ The next scheduled training is December 2nd - 6th, 2024 in Halifax, NS, at the S
 
 *PM Break*
 
-* OTN All-Hands meeting
+* COVE Tour and Glider Operations
 
+* Evening: Dinner - venue TBD
+  
 ### Day 5
 * Supplementary Notebooks
     * scientific_name_check
