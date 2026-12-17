@@ -1,10 +1,11 @@
 ---
 title: "17. Important Data Tables"
 teaching: 25
-exercises: 17
+exercises:
 questions:
-- "What information can we find in these tables?"
-- "What are the corresponsing SQL code to access the data?"
+- "What other tables does the OTN Database Node maintain?"
+- "How can we use the information can we find in these tables?"
+- "How do we access the data in these tables?"
 
 
 The OTN database contains some schemas and tables outside of the project-level schema/table structures. These contain useful information, and below is a selection of useful aggregate tables and schemas for your reference.

@@ -18,13 +18,13 @@ keypoints:
 
 ## What is a Node?
 
-OTN partners with regional acoustic telemetry networks around the world to enable detection-matching across our communities. An OTN Node is an exact copy of OTN's acoustic telemetry database structure, which allows for direct cross-referencing between the data holdings of each regional telemetry sharing community. The list of OTN Nodes is available here: https://members.oceantrack.org. Data only needs to be reported to one Node in order for tags/detections to be matched across all.
+OTN partners with regional acoustic telemetry networks around the world to enable detection-matching and maintain a global observing system across the many participating animal telemetry communities. An OTN Node is an exact copy of OTN's acoustic telemetry database structure and the software to populate and maintain it, all of which allows for direct cross-referencing between the data holdings of each regional telemetry sharing community. The list of OTN Nodes is available here: https://members.oceantrack.org/data/discovery/node/ . Data only needs to be reported to one Node in order for tags/detections to be matched across all.
 
 ### How does a Node benefit its users?
 
-OTN and affiliated networks provide automated cross-referencing of your detection data with other tags in the system to help resolve "mystery detections" and provide detection data to taggers in other regions. OTN Data Managers perform extensive quality control on submitted metadata to ensure the most accurate records possible are stored in the database and shared with researchers. OTN's database and Data Portal website are well-suited for archiving datasets for future use and sharing with collaborators. The OTN system and data workflows include pathways to publish datasets with the Ocean Biodiversity Information System, and for sharing via open data portals such as ERDDAP and GeoServer. The data product returned by OTN is directly ingestible by popular acoustic telemetry data analysis packages including `glatos`, `actel`, `remora`, and `resonATe`. In addition to the data curation materials, OTN offers continuous support and workshop materials detailing the use of these packages and tools.
+OTN and affiliated networks provide automated cross-referencing of your detection data with other tags in the system to help resolve "mystery detections" and provide detection data to taggers in other regions. OTN Data Managers perform extensive quality control on submitted metadata to ensure the most accurate records possible are stored in the database and shared with researchers. OTN's database and Data Portal website are well-suited for archiving datasets for future use and sharing with collaborators. The OTN system and data workflows include pathways to publish datasets with the Ocean Biodiversity Information System, and for sharing via open data portals such as ERDDAP and GeoServer. The data product returned by OTN is directly ingestible by popular acoustic telemetry data analysis packages including [glatos](https://ocean-tracking-network.github.io/glatos/), [actel](https://actel.trackyverse.org/), [remora](https://imos-animaltracking.github.io/remora/), and [resonATe](https://github.com/ocean-tracking-network/resonATe), and is compatible with the emerging Trackyverse data structure, the [Animal Tracking Object](https://ato.trackyverse.org/). In addition to the data curation materials, OTN offers continuous support and [workshop materials](https://ocean-tracking-network.github.io/otn-workshop-base/) detailing the use of these packages and tools.
 
-Below is a link to a presentation from current Node Managers, describing the relationship between OTN and its Nodes, the benefits of the Node system as a community outgrows more organic person-to-person sharing, as well as a realistic understanding of the work involved in hosting/maintaining a Node.
+Below is a link to a presentation with contributions from current Node Managers, describing the relationship between OTN and its Nodes, the benefits of the Node system as a community outgrows more organic person-to-person sharing, as well as a realistic understanding of the work involved in hosting/maintaining a Node.
 
 [PowerPoint Link](https://docs.google.com/presentation/d/1ZK58KCS_Zz8qHz5IYrBGYILJ-ZQYfkeo/edit?usp=sharing&ouid=108426455008350886281&rtpof=true&sd=true)
 
@@ -44,11 +44,12 @@ No previous coding or data management experience is required to manage a Node. A
 
 ## Node Training
 
-Each year OTN hosts a training session for Node Managers. This session is not only for new Node Managers, but also a refresher for current Node Managers on our updated tools and processes.
+Every other year, OTN hosts a week-long in-person training session for Node Managers. This session is not only for new Node Managers, but also a refresher for current Node Managers on our updated tools and processes.
 
-This is a hands-on course, participants will be using the tools to practice loading telemetry data with us, usually using a Training Node we have built for this purpose. This means you will need to install all required software and devote full attention for the next several days.
+This is a hands-on course, participants will be using the tools to practice loading telemetry data with us, usually using a Training Node we have built for this purpose. This means you will need to install the latest editions of all required software and give us your full attention over the next several days.
 
 Here are the general topics that will be covered:
+
 - OTN Node structure and database maintenance
 - Data loading workflow: from metadata to detection extracts, and how we track progress in GitLab
 - Practice interfacing with an OTN Node database in DBeaver, using SQL scripts
