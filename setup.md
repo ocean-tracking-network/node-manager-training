@@ -8,30 +8,31 @@ To standardize the verification and quality control process that all contributin
 
 This lesson will give attendees a chance to install all the relevant software, under the supervision of OTN staff.
 
-# Python/Mamba
+# Python
 
 `Python` is a popular general-purpose programming language that can be used for a wide variety of applications. It is the main language used by OTN and our data processing pipeline.
 
 `UV` is an extremely fast, cross-platform python package and project manager, written in Rust.
-`Mamba` is fast, cross-platform python distribution and a package manager. When you install `Mamba (through Miniforge)` you get a `python` interpreter, and many of the core python libraries. Managing your Python installation with Mamba allows you to be able to install and update all the packages needed to run the Nodebooks with one command rather than having to install each one individually. 
+
+`Mamba` is fast, cross-platform python distribution and a package manager. When you install `Mamba (through Miniforge)` you get a **python** interpreter, and many of the core python libraries. Managing your Python installation with Mamba allows you to be able to install and update all the packages needed to run the Nodebooks with one command rather than having to install each one individually. 
 
   **UV Windows** - [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
  - Run the powershell command under the installation title
- ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
- ```
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
 
- **Uv MacOS and Linux** - [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
+ **Uv MacOS/Linux** - [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
  - Run the curl command under listed under the installation menu
 
-using curl
- ```zsh
-curl -LsSf https://astral.sh/uv/install.sh | sh
- ```
- or wget
- ```zsh
-wget -qO- https://astral.sh/uv/install.sh | sh
- ```
+   using curl
+   ```zsh
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+   or wget
+   ```zsh
+   wget -qO- https://astral.sh/uv/install.sh | sh
+   ```
 
   **Miniforge Windows** - [https://conda-forge.org/miniforge/](https://conda-forge.org/miniforge/)
   - Select the option install for Just Me (recommended).
@@ -82,23 +83,22 @@ Then, OTN staff will give you access to the relevant Projects containing the cod
    * In summary, you should type `cd \path\to\desired\folder` before pressing enter.
 3. Create and activate the "**nodebook**" python environment. The creation process will only need to happen once.
    * In your terminal, run the command:
-   ```powershell
-   uv venv --python 3.9 $HOME\envs\nodebook
-   ```
+      ```powershell
+      uv venv --python 3.13 $HOME\envs\nodebook
+      ```
    * Activate the nodebook environment using the command:
-   ```powershell
-   & "$HOME\envs\nodebook\Scripts\activate.ps1"
-   ```
+      ```powershell
+      & "$HOME\envs\nodebook\Scripts\activate.ps1"
+      ```
 4. Run the `git clone` command to get the latest version iPython Utilities from our GitLab:
-```powershell
-git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git
-```
+   ```powershell
+   git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git -b integration
+   ```
 5. Navigate to the newly created ipython-utilities subdirectory by running: `cd ipython-utilities`.
 6. Solve the environment by pulling the required python packages:
-```powershell
-uv pip install --no-build greenlet
-uv pip install -r requirements.txt
-```
+   ```powershell
+   uv sync --active
+   ```
 
 ## Install Nodebooks on Mac/Linux - UV
 1. Determine the parent folder in which you wish to keep the iPython Utilities Nodebooks.
@@ -109,24 +109,22 @@ uv pip install -r requirements.txt
    * In summary, you should type `cd /path/to/desired/folder` before pressing enter.
 3. Create and activate the "**nodebook**" python environment. The creation process will only need to happen once.
    * In your terminal, run the command:
-   ```bash
-   uv venv --python 3.9 ~/envs/nodebook
-   ```
+      ```bash
+      uv venv --python 3.13 ~/envs/nodebook
+      ```
    * Activate the nodebook environment using the command:
-   ```bash
-   source ~/envs/nodebook/bin/activate
-   ```
+      ```bash
+      source ~/envs/nodebook/bin/activate
+      ```
 4. Run the `git clone` command to get the latest version iPython Utilities from our GitLab:
-```bash
-git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git
-```
+   ```bash
+   git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git -b integration
+   ```
 5. Navigate to the newly created ipython-utilities subdirectory by running: `cd ipython-utilities`.
 6. Solve the environment by pulling the required python packages:
-```bash
-echo "psycopg2" > excludes.txt
-uv pip install psycopg2-binary
-uv pip install -r requirements.txt --excludes excludes.txt
-```
+   ```bash
+   uv sync --active
+   ```
 
 
 ## Install Nodebooks - Mamba
@@ -138,12 +136,25 @@ uv pip install -r requirements.txt --excludes excludes.txt
    * Then paste the filepath in the `terminal` or `command prompt` and hit `enter`
    * In summary, you should type `cd /path/to/desired/folder` before pressing enter.
 1. Create and activate the "nodebook" python environment. The creation process will only need to happen once.
-   * In your terminal, run the command `conda create -n nodebook python=3.9`
-   * Activate the nodebook environment using `conda activate nodebook`
-1. You are now able to run commands in that folder. Now run: `git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git`. This will get the latest version iPython Utilities from our GitLab
+   * In your terminal, run the command: 
+      ```bash
+      conda create -n nodebook python=3.13
+      ```
+   * Activate the nodebook environment using: 
+      ```bash
+      conda activate nodebook
+      ```
+1. You are now able to run commands in that folder. Now run:
+   ```bash
+   git clone https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities.git
+   ``` 
+   This will get the latest version iPython Utilities from our GitLab
 1. Navigate to the ipython-utilities subdirectory that was created by running `cd ipython-utilities`.
 1. Switch to the `integration` branch (which contains the most up-to-date code) by running `git checkout integration`.
-1. Now to install all required python packages by running the following: `mamba env update -n nodebook  t -f environment.yml`
+1. Now to install all required python packages by running the following:
+   ```bash
+   mamba env update -n nodebook  t -f environment.yml
+   ```
 
 ## To open and use the OTN Nodebooks:
 - **Conda MAC/WINDOWS/LINUX**: Open your terminal, and navigate to your ipython-utilities directory, using `cd /path/to/ipython-utilities`. Then, run the commands: 
@@ -196,7 +207,7 @@ In order to work efficiently as a Node Manager, the following programs are neces
 
 # Node Training Datasets
 
-We have created test datasets to use for this workshop. Each attendee has their own files, available at this link: [http://129.173.48.161/data/repository/node_training/node-training-files-1](http://129.173.48.161/data/repository/node_training/node-training-files-1)
+We have created test datasets to use for this workshop. Each attendee has their own files, available at this link: [https://members.oceantrack.org/toolbox/node_manager_training_files](https://members.oceantrack.org/toolbox/node_manager_training_files)
 
 
 Please find the folder with your name and download. Save these somewhere safe on your computer, and **UNZIP** all files.
