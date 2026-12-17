@@ -6,7 +6,7 @@ questions:
 - "What other tables does the OTN Database Node maintain?"
 - "How can we use the information can we find in these tables?"
 - "How do we access the data in these tables?"
-
+---
 
 The OTN database contains some schemas and tables outside of the project-level schema/table structures. These contain useful information, and below is a selection of useful aggregate tables and schemas for your reference.
 
