@@ -18,7 +18,7 @@ keypoints:
 
 The process workflow for project metadata is as follows:
 
-```{=html}
+
 <pre class="mermaid">
 flowchart LR
     proj_start(( )) --> get_meta(Receive <br />project metadata <br />from researchers)
@@ -32,7 +32,7 @@ flowchart LR
     otn --> end2(( ))
     style end2 fill:#FF0000,stroke:#FF0000
 </pre>
-```
+
 
 The **first** step when you are contacted by a researcher who wants to register their project with the database is to request Project Metadata. For most Nodes, this is in the form of a plaintext `.txt` file, using the template provided [here](https://members.oceantrack.org/data/data-collection). This file allows the researcher to provide information on the core attributes of the project, including the scientific abstract, associated investigators, geospatial details, temporal and taxonomic range.
 
@@ -42,7 +42,7 @@ Immediately upon receipt of the metadata, you must create a new Gitlab Ticket (a
 
 Here is the Work item checklist, for reference:
 
-```         
+~~~         
 Project Metadata
 - [ ] - NAME add label *'loading records'*
 - [ ] - NAME define type of project  **select one: Data, Deployment, Tracker**
@@ -79,7 +79,7 @@ _If there is **no** embargo request:_
 - [ ] - NAME verify obis.publication_control updates
 
 **project metadata txt file**
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -99,7 +99,7 @@ Often, the `Contacts` section has been improperly formatted. Pay close attention
 
 Below is an example of a properly completed metadata form, for your reference.
 
-```         
+~~~         
 ===FORM START===
 0. Intended/preferred project code, if known? (May be altered by OTNDC)
 format: XXXX (3-6 uppercase letters that do not already have a representation in the OTN DB. Will be assigned if left blank)
@@ -161,7 +161,7 @@ format: Lastname, I., Lastname, I. YYYY. [Title from question 1 or suitable alte
 
 
 ===FORM END===
-```
+~~~
 
 {: .language-example}
 
@@ -260,11 +260,11 @@ Based on the abstract, you can use the `Square Draw Tool` to re-draw the boundin
 
 Once you are happy, you can run the *next* cell in order to save your bounding adjustments. The success output should be formatted like this:
 
-```         
+~~~         
 --- Midpoint ---
 Latitude:
 Longitude:
-```
+~~~
 
 {: .lanaguage-example}
 
@@ -287,9 +287,9 @@ To run the cell, you will need to complete:
 
 Once all values are completed, press `Create Institution` and confirm the following output:
 
-```         
+~~~         
 Institution record 'DAL' created.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -321,10 +321,10 @@ The next cell writes to the database: **STOP** - confirm there is no Push curren
 
 Valid output will be of this format:
 
-```         
+~~~         
 Valid contact:  Fred Whoriskey OTN principalInvestigator fwhoriskey@dal.ca
 Created contact Fred Whoriskey
-```
+~~~
 
 {: .language-example}
 
@@ -394,9 +394,9 @@ The final cell will make the desired changes in the database. Ensure `printSQL =
 
 Successful output will be of this format:
 
-```         
+~~~         
 'Resource record for HFX has been updated.'
-```
+~~~
 
 {: .language-example}
 

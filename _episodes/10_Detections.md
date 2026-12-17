@@ -18,7 +18,7 @@ keypoints:
 
 The process workflow for detection data is as follows:
 
-```{=html}
+
 <pre class="mermaid">
 flowchart LR
     tag_start(( )) --> get_meta(Receive <br />detection data <br />from researchers)
@@ -32,7 +32,7 @@ flowchart LR
     otn --> end2(( ))
     style end2 fill:#FF0000,stroke:#FF0000
 </pre>
-```
+
 
 Once `deployment metadata` has been processed for a project, the related detections may now be processed. Detection data should be reported to the Node as a collection of raw, **unedited** files. These can be in the form of a zipped folder of `.VRLs`, a database from Thelma Biotel or any other raw data product from any manufacturer. The files contain only transmitter numbers and the datetimes at which they were recorded at a specific receiver. The `tag metadata` and `deployment metadata` will provide the associated geographic and biological context to this data.
 
@@ -42,7 +42,7 @@ Immediately upon receipt of the data files, you must create a new GitLab Work it
 
 Here is the Work item checklist, for reference:
 
-```         
+~~~         
 Detections
 - [ ] - NAME add label *'loading records'*
 - [ ] - NAME load raw detections and events `(detections-1` notebook and `events-1` notebook **OR** `convert - Fathom (vdat) Export - VRL to CSV` notebook and `detections-1` notebook) **:fish:(put table names here)**
@@ -73,7 +73,7 @@ Detections
 
 
 **detections files/path:**
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -180,12 +180,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -215,11 +215,11 @@ Should this cell reports errors—such as invalid dates (e.g., dates falling in 
 
 The Nodebook will indicate the success of the table-creation with a message such as this:
 
-```         
+~~~         
 Reading fathom files...
 Loading Files...
 X/X
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -276,7 +276,7 @@ Before attempting to load the event files to a raw table the Nodebook will verif
 
 The Nodebook will indicate the success of the file verification with a message such as this:
 
-```         
+~~~         
 Reading file 'events.csv' as CSV.
 Verifying the file.
 Format: VUE 2.6+
@@ -285,16 +285,16 @@ date_and_time datetime:OK
 Initialization(s): XX
 Data Upload(s): XX
 Reset(s): XX
-```
+~~~
 
 {: .language-plaintext .example}
 
 #### Find Raw Data Table in DB (`schema.c_events_YYYY_MM` & `schema.c_detections_YYYY_MM`)
 
-```         
+~~~         
 - The event table contains some environmental and receiver data for this project at this time, for e.g., temperature, depth, and battery.
 - The detection table contains detection information for this project at this time. Here you can see tags detected by each receiver through different times.
-```
+~~~
 
 ### Database Connection
 
@@ -305,12 +305,12 @@ You will have to edit one section: `engine = get_engine()`
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -320,10 +320,10 @@ The second last cell loads the events file into a raw table. It depends on succe
 
 The Nodebook will indicate the success of the table-creation with the following message:
 
-```         
+~~~         
 File loaded with XXXXX records.
 100%
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -358,12 +358,12 @@ You will have to edit one section: `engine = get_engine()` - Within the open bra
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -373,12 +373,12 @@ You will then verify that the c_events events table you put in exists and then v
 
 The Nodebook will indicate the success of the table verification with a message such as this:
 
-```         
+~~~         
 Checking table name format... OK
 Checking if schema collectioncode exists... OK!
 Checking collectioncode schema for c_events_YYYY_mm table... OK!
 collectioncode.c_events_YYYY_mm table found.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -390,11 +390,11 @@ If nothing fails verification, you can move to the loading cell.
 
 The Nodebook will indicate the success of the processing with a message such as this:
 
-```         
+~~~         
 Checking for the collectioncode.events table... OK!
 Loading events... OK!
 Loaded XX rows into collectioncode.events table.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -419,12 +419,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -439,12 +439,12 @@ To load the to the `detections_yyyy` tables the Nodebook will require informatio
 
 The notebook will indicate success with the following message:
 
-```         
+~~~         
 Checking table name format... OK
 Checking if schema collectioncode exists... OK!
 Checking collectioncode schema for c_detections_yyyy_mm table... OK!
 collectioncode.c_detections_yyyy_mm table found.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -454,22 +454,22 @@ Detections tables are only created on an as-needed basis. These cells will detec
 
 First the Nodebook will gather and print the missing tables. If there are none missing, the Nodebook will report that as well.
 
-```         
+~~~         
 vemco: Match
 You are missing the following tables:
 [collectioncode.detections_YYYY, v2lbeiar.otn_detections_YYYY, v2lbeiar.sensor_match_YYYY]
 Create these tables by passing the missing_tables variable into the create_detection_tables function.
-```
+~~~
 
 {: .language-plaintext .example}
 
 If you proceed in the Nodebook, there is a "creation"\`" cell which will add these tables to the project schema in the database. Success will be indicated with the following message:
 
-```         
+~~~         
 Creating table collectioncode.detections_YYYY... OK
 Creating table collectioncode.otn_detections_YYYY... OK
 Creating table collectioncode.sensor_match_YYYY... OK
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -477,9 +477,9 @@ Creating table collectioncode.sensor_match_YYYY... OK
 
 Before loading detections, a detection sequence is created. The sequence is used to populate the `det_key` column. The `det_key` value is an unique ID for that detection to help ensure there are no duplicates. If a sequence is required, you will see this output:
 
-```         
+~~~         
 creating sequence v2lbeiar.detections_seq... OK
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -501,7 +501,7 @@ If duplicates are found you will see a bar chart showing the number of detection
 
 After all this, the `raw` detection records are ready to be loaded into the `detections_yyyy` tables. The notebook will indicate success with the following message:
 
-```         
+~~~         
 Inserting records from collectioncode.c_detections_YYYY_mm into collectioncode.detections_2018... OK
 Added XXXXX rows.
 Inserting records from collectioncode.c_detections_YYYY_mm into collectioncode.detections_2019... OK
@@ -510,7 +510,7 @@ Inserting records from collectioncode.c_detections_YYYY_mm into collectioncode.d
 Added XXXXX rows.
 Inserting records from collectioncode.c_detections_YYYY_mm into collectioncode.detections_2021... OK
 Added XXXXX rows.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -532,9 +532,9 @@ First, you will need to list **all** of the years that were affected by the prev
 
 The format will look like this:
 
-```         
+~~~         
 `years = ['YYYY','YYYY','YYYY', 'YYYY']`
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -560,12 +560,12 @@ For the last part of this Nodebook you will need to load the to the `sensor_matc
 
 Output will appear like this:
 
-```         
+~~~         
 Inserting records from collectioncode.detections_YYYY INTO sensor_match_YYYY... OK
 Added XXX rows.
 Inserting records from collectioncode.detections_YYYY INTO sensor_match_YYYY... OK
 Added XXX rows.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -591,12 +591,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -612,9 +612,9 @@ The next step is to run `check_time_drifts` which gives a display of the time dr
 
 If everything looks good, you may proceed to the next cell which adds new time drift factors to the time_drift_factors table from the events file. A success message will appear:
 
-```         
+~~~         
 Adding XXX records to collectioncode.time_drift_factors table from collectioncode.events... OK!
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -686,12 +686,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -718,11 +718,11 @@ Once you are clear to continue loading you can run `create_detection_views`. Thi
 
 Output will look like:
 
-```         
+~~~         
 Creating view collectioncode.vw_detections_YYYY... OK
 Creating view collectioncode.vw_sentinel_YYYY... OK
 Creating view collectioncode.vw_detections_YYYY... OK
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -734,12 +734,12 @@ You must select **all** years that were impacted by `detections_yyyy` or `sensor
 
 1.  **unq_otn_yyyy_sentinel_det** error may occur during loading sentinel tags. This error is often caused by overlapping transceivers. Please search for related `overlapping receiver/transceiver` issue in Gitlab. And resolve overlapping by correct `fieldnumber` for transceiver(s) or start/end date. If not existing Gitlab issue, please contact the OTN Data team or assistant.
 
-```         
+~~~         
 ...
 IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "unq_otn_2024_sentinel_det"
 DETAIL:  Key (institutioncode, collectioncode, catalognumber)=(INSTCODE, COLLECTIONCODE, A69-1601-63171-33598303) already exists.
 ...
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -799,12 +799,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -819,9 +819,9 @@ Information regarding the tables we want to check against is required.
 
 Once you have edited these values, you can run the cell. You should see the following success message:
 
-```         
+~~~         
 All tables exist!
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -840,13 +840,13 @@ There will be a visualization of the missing metadata for each instance where th
 
 Any instance with missing detections (greater than the threshold) should be identified, and the results pasted into a **new GitLab Issue**. The format will look like:
 
-```         
+~~~         
 VR2W-123456
     missing XX detections (0 transceiver tags, XX animal tags, 0 test tags) (before deployments) (YYYY-MM-DD HH:MM:SS to YYYY-MM-DD HH:MM:SS)
 
 VR2W-567891
     missing XX detections (0 transceiver tags, XX animal tags, 0 test tags) (before deployments) (YYYY-MM-DD HH:MM:SS to YYYY-MM-DD HH:MM:SS)
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -880,12 +880,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -900,10 +900,10 @@ There are also optional fields:
 
 Once you have edited the values, you can run the cell. You should see the following success message:
 
-```         
+~~~         
 Checking if collectioncode schema exists...
 OK
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -911,23 +911,23 @@ OK
 
 The next cell will begin scanning the project's schema to identify if there are any missing data files. If there are no missing files, you will see this output:
 
-```         
+~~~         
 Checking if all deployment periods have events...
 X/X
 Checking if deployment periods missing events have detections...
 ⭐ All deployment periods had events! Skipping detection check. ⭐
-```
+~~~
 
 {: .language-plaintext .example}
 
 If the Nodebook has detection missing file, you will see this output:
 
-```         
+~~~         
 Checking if all deployment periods have events...
 XXX/XXX
 Checking if deployment periods missing events have detections...
 XX/XX
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -973,12 +973,12 @@ This Nodebook will promote the events records from the intermediate `events` tab
 
 #### Find- Event & Detection Table (`schema.events` & `schema.detections_YYYY`)
 
-```         
+~~~         
 - These are intermediate tables which contain all events in this project across all years and detections in certain years.
 - For example, if a researcher want to know all spatial temperature data for a certain type of receiver in his project schema, they could use the query:
-```
+~~~
 
-``` sql
+~~~ sql
 select
   rcv.otn_array, rcv.station_name, e.datetime as date, e.receiver, e."data", e.description, rcv.rcv_serial_no,
   rcv.deploy_date, rcv.recover_date, rcv.recover_ind, rcv.dep_lat, rcv.dep_long, rcv.the_geom, rcv.catalognumber 
@@ -986,13 +986,13 @@ from schema.events e
 left join schema.rcvr_locations rcv 
 on model.f_end(e.receiver,'-') = model.f_end(rcv.rcv_serial_no) where
   strpos(e.receiver, 'VR4') = 1 and e.description = 'Temperature' 
-```
+~~~
 
-```         
+~~~         
 - As another example, if we want to check how many distinct transmitter are detected by a receiver 123456 in a project schema during 2023-11-10 to 2024-05-29, we could use the query:
-```
+~~~
 
-``` sql
+~~~ sql
 SELECT DISTINCT transmitter
 FROM schema.detections_2023
 WHERE receiver ILIKE '%123456%'
@@ -1004,7 +1004,7 @@ FROM sjrbl.detections_2024
 WHERE receiver ILIKE '%123456%'
   AND datetime > '2023-11-10 00:00:00'
   AND datetime < '2024-05-29 18:30:00'
-```
+~~~
 
 ### Import cells and Database connections
 
@@ -1017,12 +1017,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -1038,9 +1038,9 @@ The next cell will scan the `events` table looking for data download events, and
 
 You should see output like this:
 
-```         
+~~~         
 Found XXX download records to add to the moorings table
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -1057,9 +1057,9 @@ If a Push is ongoing, or if verification has not yet occurred, you **must** wait
 
 If everything is OK, you can run the cell. The Nodebook will indicate success with a message like:
 
-```         
+~~~         
 Added XXX records to the moorings table
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -1102,12 +1102,12 @@ The second cell will set your database connection. You will have to edit one sec
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
-```         
+~~~         
 Auth password:········
 Connection Notes: None
 Database connection established
 Connection Type:postgresql Host:db.for.your.org Database:your_db_name User:your_node_admin Node:Node
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -1147,9 +1147,9 @@ Select the rows using the checkboxes that you want to make updates to, then run 
 
 You should see the following success message, followed by a dataframe:
 
-```         
+~~~         
 XX modifications made to receiver config table.
-```
+~~~
 
 {: .language-plaintext .example}
 
@@ -1161,9 +1161,9 @@ Select the rows using the checkboxes that you want to add to the database, then 
 
 You should see the following success message, followed by a dataframe:
 
-```         
+~~~         
 XX modifications made to receiver config table.
-```
+~~~
 
 {: .language-plaintext .example}
 
