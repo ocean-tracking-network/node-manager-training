@@ -243,7 +243,10 @@ Please edit to include the selected project type, in harmony with the selected f
 
 At this stage, we have parsed all the information that we need in order to register the project in the database. There is now a cell that will print out every saved value for your review.
 
-You are looking for: - Typos - Strange characters - Correct information based on abstract
+You are looking for: 
+- Typos 
+- Strange characters 
+- Correct information based on abstract
 
 If this information is satisfactory, you can proceed.
 
