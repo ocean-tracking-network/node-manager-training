@@ -124,7 +124,7 @@ This will use the `vdat.exe` executable to export from VRL/VDAT to CSV.
 
 Before you begin, you will need to ensure you have access to a Fathom vdat executable. This executable ships with Fathom Connect for Windows computers as `vdat.exe`
 
-- Access the Vemco (Innovasea) website to download `Fathom Connect` - <https://support.fishtracking.innovasea.com/s/downloads>
+- Access the Vemco (Innovasea) website to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads)
 - Agree to the Licence
 - The app will install on your computer, along with the newest version of `vdat.exe`
 - Locate your ProgramFiles on your computer. Locate the `InnovaSea` subfolder, and the `Fathom` folder within.
@@ -138,7 +138,10 @@ This section will be common for most Nodebooks: it is a cell at the top of the n
 
 ### User Input
 
-You will have to edit 3 sections - vdat_path: Within quotation marks, paste the filepath to the fathom executable (`vdat.exe`) - vrl_dir: Within quotation marks, paste the path to a folder containing the VRLs or VDATs you would like to convert. Example: `vrl_dir = r"/path/to/vrl_files/"` - export_path: Within quotation marks, paste the path to the folder to which you would like the CSV exported. Example: `export_path = r"/path/to/csv_export/"`
+You will have to edit 3 sections 
+- vdat_path: Within quotation marks, paste the filepath to the fathom executable (`vdat.exe`) 
+- vrl_dir: Within quotation marks, paste the path to a folder containing the VRLs or VDATs you would like to convert. Example: `vrl_dir = r"/path/to/vrl_files/"` 
+- export_path: Within quotation marks, paste the path to the folder to which you would like the CSV exported. Example: `export_path = r"/path/to/csv_export/"`
 
 Run this cell. There is no output.
 
@@ -176,7 +179,10 @@ Detections-1 loads CSV detections files into a new database table. If detections
 
 As in all Nodebooks, run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -201,7 +207,9 @@ Cell three requires input from you. This information will be used to get the raw
 3.  `schema = 'collectioncode'`
     - Please edit to include the relevant project code, in lowercase, between the quotes.
 
-There are also some optional inputs: - `load_detections`: A true or false value using the table suffix you supplied. - `stacked`: This is for Fathom exports only and refers to how they should be parsed.
+There are also some optional inputs: 
+- `load_detections`: A true or false value using the table suffix you supplied. 
+- `stacked`: This is for Fathom exports only and refers to how they should be parsed.
 
 Once you have added your information, you can run the cell.
 
@@ -235,7 +243,10 @@ Ensure you paste the table name (ex: c_detections_YYYY_mm) into the indicated se
 
 This cell will now complete the Quality Control checks of the raw table. This is to ensure the Nodebook loaded the records correctly from the CSVs.
 
-The output will have useful information: - Are there any duplicates? - Are the serial numbers formatted correctly? - Are the models formatted correctly?
+The output will have useful information: 
+- Are there any duplicates? 
+- Are the serial numbers formatted correctly? 
+- Are the models formatted correctly?
 
 The Nodebook will indicate the sheet had passed quality control by adding a ✔️**green checkmark** beside each section.
 
@@ -354,7 +365,10 @@ This cell requires input from you. This information will be used to get the raw 
 
 ### Database Connection
 
-You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -542,7 +556,12 @@ If left blank, the Nodebook will check all the years, which may take a long time
 
 Run this cell, then you can verify in the next cell.
 
-The output will have useful information: - Were all the detections loaded? - Are the serial numbers formatted correctly? - Are the models formatted correctly? - Are there duplicate detections? - What sensors will need to be loaded?
+The output will have useful information: 
+- Were all the detections loaded? 
+- Are the serial numbers formatted correctly? 
+- Are the models formatted correctly? 
+- Are there duplicate detections? 
+- What sensors will need to be loaded?
 
 The Nodebook will indicate the sheet had passed quality control by adding a ✔️**green checkmark** beside each section.
 
@@ -587,7 +606,10 @@ This Nodebook calculates time drift factors and applies the corrections to the `
 
 As in all Nodebooks run the import cell to get the packages and functions needed throughout the notebook. This cell can be run without any edits.
 
-The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
+The second cell will set your database connection. You will have to edit one section: `engine = get_engine()` 
+- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+- The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_conn_string.kdbx')`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
 
@@ -638,7 +660,9 @@ For example the failure point was at `VR2Tx-480583 – detections_2021`: You wil
 
 - 
 
-  1.  Select `VR2Tx-480583` and all receivers below it, select 2021 and cleck Update button <img src="https://github.com/user-attachments/assets/97886533-2a9a-46cf-ae57-494b3c87af17" alt="image" width="596" height="396"/>
+  1.  Select `VR2Tx-480583` and all receivers below it, select 2021 and cleck Update button 
+  
+  <img src="https://github.com/user-attachments/assets/97886533-2a9a-46cf-ae57-494b3c87af17" alt="image" width="596" height="396"/>
 
 - 
 
@@ -753,7 +777,8 @@ In GitLab, this task can be completed at this stage:
 
 After running your needed cells you will then verify `otn_detections_yyyy` detections.
 
-The output will have useful information: - Are all the sensors loaded to the `sensor_match` tables? Compare the counts between `detections_yyyy` and `sensor_match_yyyy` provided. 
+The output will have useful information: 
+- Are all the sensors loaded to the `sensor_match` tables? Compare the counts between `detections_yyyy` and `sensor_match_yyyy` provided. 
 - Are all the detections loaded from `detections_yyyy` to `otn_detections_yyyy`? Compare the counts provided. If there is a mismatch, we will get more details in the `detections-3b` Nodebook. 
 - Is the formatting for the dates correct? 
 - Is the formatting for the_geom correct? 
@@ -831,7 +856,8 @@ This step will perform the check for missing metadata in `detections_yyyy` and d
 
 First: enter your threshold. Formatted like: `threshold = 100`. Then you may run the cell.
 
-The output will include useful information: - Which receiver is missing detections from `otn_detections_yyyy`? 
+The output will include useful information: 
+- Which receiver is missing detections from `otn_detections_yyyy`? 
 - How many are missing? - What type of detections are missing? Transceiver, animal tags, or test tags. 
 - What are the date-ranges of these missing detections? These dates can be used to determine the period for which we are missing metadata. 
 - Other notes: is this date range before known deployments? After know deployments? Between known deployments?
@@ -942,14 +968,22 @@ Running the cell will save your configuration options. The next cell creates the
 
 The plot will have useful information: 
 - the receiver (x axis) - the date range (y axis) 
-- the state of the data for that date-range \* all detections and events present \* missing events, detections present \* missing some events \* missing ALL events 
+- the state of the data for that date-range 
+- all detections and events present 
+- missing events, detections present 
+- missing some events 
+- missing ALL events 
 - hovering over a deployment period with give details regarding the date range
 
 ### Exporting Results
 
 After investigating the Gantt chart, a `CSV` export can be created to send to the researcher.
 
-First, you must select which types of records you'd like to export from this list: - all detections and events present - missing events, detections present - missing some events (**recommended**) - missing ALL events (**recommended**)
+First, you must select which types of records you'd like to export from this list: 
+- all detections and events present 
+- missing events, detections present 
+- missing some events (**recommended**) 
+- missing ALL events (**recommended**)
 
 Then, the next cell will print the relevant dataframe, with an option below to `Save Dataframe`. Type the intended filename and filetype into the `File or Dataframe Name` box (ex. missing_vrls_collectioncode.csv) and press `Save Dataframe`. The file should now be available in your `ipython-utilities` folder for dissemination. Please track this information in a **new GitLab ticket**.
 
