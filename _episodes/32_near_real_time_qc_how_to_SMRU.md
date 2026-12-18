@@ -55,7 +55,7 @@ Once you have the researcher's username and password, these can be entered in th
 
 - Delayed-mode:
 
-PI submitted .mdb file(s) to OTN 
+PI submitted .mdb file(s) to OTN and the project and satellite tag meta data has been loaded into OTN Node. 
   
 ## How to use the metadata to create a config file
 All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
