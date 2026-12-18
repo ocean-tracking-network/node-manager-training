@@ -53,6 +53,10 @@ Ensure you have the researcher's username and password to access the data on the
 
 Once you have the researcher's username and password, these can be entered in the config file `harvest` block.
 
+- Delayed-mode:
+
+PI submitted .mdb file(s) to OTN 
+  
 ## How to use the metadata to create a config file
 All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
 
