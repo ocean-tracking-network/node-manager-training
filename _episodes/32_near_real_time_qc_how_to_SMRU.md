@@ -63,7 +63,14 @@ Once you have the researcher's username and password, these can be entered in th
 
 3. Launch [`ArgosQC_SMRU_Project` notebook](https://jphub.oceantrack.org/user/satnrt/notebooks/rt-sat-to-obis/ArgosQC_SMRU_Project.ipynb)
 
+    - Run the first cell and fill in Widgets: 
+       - Select **otn** from the program dropdown
+       - Select **Completed: delay mode** radio button
+       - Fill in SMRU campaign ID e.g. `vc03`
+       - For projects already loaded into the OTN node e.g. `sgs`; Otherwise leave it as "unknown".
 
+       
+<img width="574" height="473" alt="image" src="https://github.com/user-attachments/assets/d14d20b9-589c-457b-976c-2e78c6282fe7" />
 
 PI submitted .mdb file(s) to OTN and the project and satellite tag meta data has been loaded into OTN Node. 
   
