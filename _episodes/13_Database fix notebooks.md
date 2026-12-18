@@ -119,7 +119,7 @@ There are a few helpful explanation notebooks inside this suite of Database Fix 
 
 Some of the Database Fix Notebooks require the user to provide a spreadsheet of the changes as input. This requirement will be specified in the top description of each notebook or the description on `0. Home.ipynb`. The `0. Which notebook should I use` notebook will create an example spreadsheet for the user.
 
-In the notebook if a spreadsheet is needed and input, if there are missing required columns, the notebook will display an error identifying which columns are missing.
+If a spreadsheet is needed for a notebook but the provided spreadsheet is missing required columns, the notebook will display an error identifying which columns are missing.
 
 The spreadsheet should be created and added to the created Gitlab work item, either in the description or in a comment.
 

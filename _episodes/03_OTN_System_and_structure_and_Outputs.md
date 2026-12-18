@@ -137,14 +137,14 @@ Even though `tag`, `deployment`, and `detections` data all have their own loadin
 
 ### Automatic Verification - OTN-Bot
 
-OTNDC has started making use of more automatic processes to make loading and verification faster. The created OTN-Bot has a couple of different jobs: auto-verifying at the end of loading, sending Push updates, and others.
+OTNDC has started implementing more automation processes to speed up data loading and verification. To do this, an OTN-Bot has been created to run a few different tasks: auto-verifying at the end of data loading, sending Push updates on slack, and others.
 
-In order to perform auto-verifying, the OTN-Bot checks Gitlab each night, grabs the issues with 'Verify' in the current Push milestone, and automatically runs the verifications. Depending on if it passes or fails, it will follow different sequences:
-- If it passes, it will remove the 'Verify' label, follow the rest of the steps in the ticket (e.g. running matching for detections), and close the ticket
-- If it fails, it will remove the 'Verify' label, comment a message about the verifications run, and will assign it back to the last assignee to re-run the verifications, fix the parts, and then re-add 'Verify'
+In order to perform auto-verification, the OTN-Bot checks Gitlab each night, grabs the tickets labelled 'Verify' in the current Push milestone, and automatically runs verifications on these tickets. Depending on if the verification passes or fails, the OTN-Bot will follow different sequences:
+- If it passes, the Bot will remove the 'Verify' label, follow the rest of the steps in the ticket (e.g. running matching for detections), and close the ticket
+- If it fails, the Bot will remove the 'Verify' label, comment a message about the verifications successes and errors, and will assign it back to the last assignee to re-run the verifications, fix the errors, and then re-add 'Verify'
 
-For this process to work, it is very important to have the issue formatted correctly, e.g. schema as the first word of the title, 'Verify' label in the current milestone, etc.      
-To note as well, the OTN-Bot is **NOT** a human and cannot reply to users. Any discussions should have someone on the OTNDC Team tagged.
+For this process to work, it is very important to have the issue formatted correctly (e.g. schema as the first word of the title, 'Verify' label in the current milestone, etc.)        
+It's also important to note that the OTN-Bot is **NOT** a human and cannot reply to users. Any discussions should occur by tagging someone on the OTNDC Team.
 
 The OTN-Bot also sends Push updates, such as Data Sprint Reports, to the Node Managers in their Slack channels. In a similar vein, it is not human and cannot reply.
 
