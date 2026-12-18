@@ -53,7 +53,17 @@ Ensure you have the researcher's username and password to access the data on the
 
 Once you have the researcher's username and password, these can be entered in the config file `harvest` block.
 
-- Delayed-mode:
+- Delayed-mode: ArgosQC process
+
+1. Create a Gitlab issue using the `QC SMRU Satellite Tag Tracks` template
+
+<img width="380" height="429" alt="image" src="https://github.com/user-attachments/assets/4e1e3ca7-f40d-4cd6-a519-e786ae8938f8" />
+
+2. Contact PI to determine SMRU campaign identifier (CID)
+
+3. Launch [`ArgosQC_SMRU_Project` notebook](https://jphub.oceantrack.org/user/satnrt/notebooks/rt-sat-to-obis/ArgosQC_SMRU_Project.ipynb)
+
+
 
 PI submitted .mdb file(s) to OTN and the project and satellite tag meta data has been loaded into OTN Node. 
   
