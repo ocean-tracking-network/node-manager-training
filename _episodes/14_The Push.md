@@ -11,20 +11,43 @@ objectives:
 - "Understand what a Node Manager's responsibilities are during a Data Push"
 - "Understand the format of Detection Extracts"
 keypoints:
-- "A Data Push is when we verify all the data in the system, fix any issues, and then provide detection matches to researchers"
+- "A Data Push is when we verify all the data in the system, fix any issues, and then provide Detection Matches to researchers"
 - "As Node Managers its your responsibility to get the data into the system so OTN can verify and get it ready to be sent out"
 - "Detection Extracts are the main end product of the Push"
 ---
 
 ## What is a Data Push?
 
-A Data Push is when the OTN data system is re-verified and any new relevant information is sent to researchers. New data stops being brought in so that what's in the system can be reliably verified. This way any issues found can be fixed and the data can be in the best form based on the information available at that moment. Once verification is done, detections are matched across nodes and detection extracts are sent out to researchers. This is also the time when summary schemas like `discovery`, `erddap`, and `geoserver` are updated with the newly verified data.
+A Data Push is when the OTN data system is re-verified and any new relevant information is sent to researchers. New data stops being brought in so that what's in the system can be reliably verified. This way any issues found can be fixed and the data can be in the best form based on the information available at that moment. Once verification is done, detections are matched across Nodes and Detection Extracts are sent out to researchers. This is also the time when summary schemas like `discovery`, `erddap`, and `geoserver` are updated with the newly verified data.
 
-## What is the Push Schedule?
+## What is the Pre-Push Schedule?
 
-Push events happen **three** times a year. They start on the third Thursday of the "push months" which are February, June, and October. 
+Pushes happen **three** times a year. They start on the third Thursday of the "Push months", which are February, June, and October. 
 
-With the increased number of Nodes joining the Pushes, we are announcing the schedule for the next year. Please prepare in advance and mark your calendars. This schedule accounts for OTN closures.
+In order to accommodate the increasing number of Nodes and meet Push deadlines, we have prepared a shared pre-Push timeline for all nodes: 
+
+![The Cycle of the Push](../fig/v2_node-manager-diagram.png) 
+
+There are 3 important deadlines to remember:
+- **Data Submission Deadline**: can be set by each Node but we recommend at least several weeks to process all incoming submissions. OTN uses the 1st of the Push month (Feb, June, Oct).
+	- The date you select should leave you enough time to get all your data passed off for verification before the data loading cut-off date.
+	- This date can change for each Push depending on your availability. For example, if you're going on vacation, you can set your data submission deadline date earlier.
+	- This is the date you tell your collaborators / researchers.
+- **Data Loading Cut-Off Date**: 9:00 AM ADT on the Monday before the 3rd Thursday of the Push months (Feb, June, Oct)
+	- If this falls on a day when OTN is closed, the Data Loading Cut-Off Date will be the following day.
+	- This is the date that's **MOST** important for Node Managers.
+	- Open tickets must meet both of the following criteria by this date:
+		1. Ready for verification (i.e. has 'Verify' label)
+		2. Assigned to OTN Database staff (currently Angela or Ying)
+	- Open tickets which do not meet this criteria will not make it into the Push. This includes tickets that are assigned to OTN Database staff for "loading big files", "database fixes", etc. Only verification tickets count at this stage, the rest have missed the cut-off.
+- **Push Date**: the 3rd Thursday of the Push months (Feb, June, Oct)
+	- This is an internally used metric and does not affect the deadlines of Node Managers
+	- The date we use in the detection extract table (this is often entered when using the DB Fix notebooks, so it's still important to know)
+	- The date the OTN Database team starts the Push tasks, such as matching
+	- No verifications should be happening after this date
+
+With the increased number of Nodes joining the Pushes, we are announcing the schedule for the 2027/2028, which accounts for OTN closures.    
+**Note:** Please prepare in advanced and mark your calendars!
 
 Push schedule through 2028:
 
@@ -37,51 +60,31 @@ Push schedule through 2028:
 |2028|June 12|June 15|
 |2028|October 16|October 19|
 
-## Pre-Push Schedule
+## Data Sprint Reports
 
-In order to accommodate the increasing number of Nodes and meet Push deadlines, we have also prepared a shared pre-Push timeline for all nodes: 
-
-![The Cycle of the Push](../fig/v2_node-manager-diagram.png) 
-
-There are 3 important deadlines to remember:
-- **data submission deadline**: can be set by each node but recommend at least several weeks to process all incoming submissions. OTN uses the 1st of the push month. 
-	- The date you select should leave you enough time to get all your data passed off for verification before the data loading cut-off date.
-	- This date can change for each push depending on your availability! Ex: if you're going on vacation, you can set your data submisison deadline date earlier.
-	- **This is the date you tell your collaborators / researchers.**
-- **data loading cut-off date**: the Monday before the 3rd Thursday of the push month (Feb, June, Oct). Cutoff is at 9:00 AM ADT. If this falls on a day in which OTN is closed, the data loading cutoff will be the following day.
-	- This is the date that's most important for node managers
-	- Tickets must meet both of these criteria by this date:
-		1. Ready for verification
-		2. Assigned to OTN Database staff (currently Angela or Ying)
-	- Tickets which do not meet this criteria will not make it into the push. This includes tickets that are assigned to OTN DAtabase staff for "loading big files" etc. Only verification tickets count at this stage, the rest have missed the cut-off
-- **push date**: the 3rd Thursday of the push month (Feb, June, Oct)
-	- this is an internally used metric - not affecting node managers work
-	- the date we use in the detection extract table (this is often entered when using DB Fix notebooks, so its still important to know)
-	- the date the OTN Database team starts the push tasks (like matching etc.)
-	- no verifications should be happening after this date
-
+In order to help Node Managers keep on track on the Pre-Push schedule, Data Sprint Reports are sent to the node Slack channels on a regular schedule during the non-Push time. These consist of reports of the upcoming deadlines, how many tickets of different types are still open, and a fish pun!
 
 ## Node Manager Roles During a Push
 
-Node Managers have two main jobs during a Push:
-1. The first job is to get the Node's data loaded in time for the cut-off date. Data will be submitted by researchers on a continuous basis, but will likely increase just before a cut-off date. We recommend loading data as it arrives, to prevent a large backlog.
+Node Managers have two main jobs during these times:
+1. The first job is to get the Node's data loaded in time for the Data Loading Cut-Off Date. Data will be submitted by researchers on a continuous basis, but will likely increase just before a cut-off date. We recommend loading data as it arrives, to prevent a large backlog. We also recommend loading the hard tickets first.
 1. The second job for Node Managers is to create and send out Detection Extracts when they are ready to be made. This will be done using the `detections - create detection extracts` Nodebook.
 
-Once the cut-off date has passed Node Managers are "off duty"! When it's time for Detection Extracts to be created and disseminated that task will be assigned to the Node Managers, but this does **not** signify the end of the Push. There are several more "behind the scenes" steps required.
+Once the Data Loading Cut-Off Date has passed, Node Managers are "off duty"! When it's time for Detection Extracts to be created and disseminated, a ticket will be assigned to the Node Managers, but this does **not** signify the end of the Push. There are several more "behind the scenes" steps being performed by the OTN Database team.
 
-During this period, node managers can work on tasks that don't require changing database values. This might include updates to project repositories (Plone, etc.), issues that require emails to contributors, or initial inspection of files that weren't loaded in this push. Initial verification steps in loading notebooks _can_ be run during this stage, as long as you don't load past the "raw" tables (marked in notebooks by a stop sign).
+During this "off duty" period, Node Managers can work on tasks that don't require changing the database values. This might include updates to project repositories (Plone, etc.), issues that require emails to contributors, or initial inspection of files that weren't loaded in this push. Initial verification steps in loading notebooks _can_ be run during this stage, as long as you don't load past the "raw" tables (marked in notebooks by a stop sign).
 
-Please refrain from interacting with the Node Database until OTN staff have announced the Push has ended and data may be loaded again. 
+Please refrain from interacting with the Node Database until OTN staff have announced the Push has ended and data may be loaded again.
 
-We have created an OTNDC Bot that announces updates through OTN's node Slack channels, and will announce each node's Push status. This means all node managers will be notified when the Push begins and ends in a clear manner. This Bot also sends status reports about Gitlab tickets during non-Push time, to help Node Managers track and stay on top of their ticket queue.
+We have created an OTNDC Bot that announces updates through OTN's node Slack channels, and will announce each node's Push status. This means all Node Managers will be notified when the Push begins and ends in a clear manner. This Bot also sends status reports about Gitlab tickets during non-Push time, to help Node Managers track and stay on top of their ticket queue, as discussed above.
 
 ## Push Reports
 
-Once a push is completed, statistics are gathered about the overall push as well as metrics about each node. This process creates a snapshot of what each node looked like at the time of that push. The statistics tracked include metrics such as the number of tickets in the push, the number of projects a node is managing, the total number of detections, and the size of the database.
+Once a Push is completed, statistics are gathered about the overall push as well as metrics about each Node. This process creates a snapshot of what each Node looked like at the time of that Push. The statistics tracked include metrics such as the number of tickets in the push, the number of projects a Node is managing, the total number of detections, and the size of the database.
 
-Using this data, a push report is generated for each node. These reports provide a summary of the push, including graphs and figures that illustrate how each node is growing over time. In addition to sharing these reports, we try to schedule a check-in meeting with nodes. These meetings are not only a chance for OTN to get information to the nodes but also for you to relay any information to us.
+Using this data, a push report is generated for each Node. These reports provide a summary of the push, including graphs and figures that illustrate how each node is growing over time. In addition to sharing these reports, we try to schedule a check-in meeting with nodes. These meetings are not only a chance for OTN to get information to the nodes but also for you to relay any information to us.
 
-We want node managers to gain as much value as possible from the check-in meetings and reports, so we welcome feedback on the format, content, or any additional details you’d like to see included. Our goal is to ensure every node has the insights they need to succeed.
+We want Node Managers to gain as much value as possible from the check-in meetings and reports, so we welcome feedback on the format, content, or any additional details you’d like to see included. Our goal is to ensure every Node has the insights they need to succeed.
 
 If you have feedback or specific requests, we’re happy to address them during your check-in. Additionally, if something comes to mind outside of these meetings, please don’t hesitate to reach out to the OTNDC team. We’re always available to discuss and scope your needs with you further.
 
@@ -103,16 +106,15 @@ Detection Extract files are formatted for direct ingestion by analysis packages 
 # Detections - Create Detection Extracts Nodebook
 
 During the Push process, any new detection matches that are made are noted in the `obis.detection_extracts_list` table of your Node. These entries will have several pieces of useful information:
-- `detection_extract`: this contains the project code, year, and type of extract that needs to be created.
-    * ex: `ABC,2022,t` will suggest that project ABC needs the extract `matched to animals 2022` (tracker format) created.
+- `detection_extract`: this contains the project code, year, and type of extract that needs to be created
+    * for example, `ABC,2022,t` will suggest that project ABC needs the extract `matched to animals 2022` (tracker format) created
 - `git_issue_link`: the ticket in which these detection matches were impacted
 - `push_date`: the date of the Push when this extract will have to be made
 
 Using these fields, the `detections-create detection extracts` Nodebook can determine which extracts need to be created for each push.
-<!-- Do we still need this? MG to PERSON Y/N -->
 **As of December 2024, please ensure you are on the `main` branch of ipython utilities before running this Nodebook**
 
-To switch branches in Git, please follow the instructions on this page [https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/wikis/updating-notebooks-after-bugfixes-and-new-features#changing-branches-of-ipython-utilities](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/wikis/updating-notebooks-after-bugfixes-and-new-features#changing-branches-of-ipython-utilities)
+To switch branches in Git, please follow the instructions on the Wiki page '[Changing branches of ipython-utilities](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/wikis/updating-notebooks-after-bugfixes-and-new-features#changing-branches-of-ipython-utilities)'
 
 ### Imports cell
 
@@ -126,7 +128,8 @@ There are **no** values here which need to be edited.
 	* Within the quotes, please paste a filepath to the folder in which you'd like to save all the Detection Extracts.
 1. `engine = get_engine()`
 	* Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials.
-	* On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking.
+		* On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key.
+		On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking.
 	* The path should look like `engine = get_engine(‘C:/Users/username/Desktop/Auth files/database_conn_string.kdbx’)`.
 
 Once you have added your information, you can run the cell. Successful login is indicated with the following output:
@@ -147,7 +150,7 @@ Testing dblink connections:
 ~~~
 {: .language-bash}
 
-You may note that there are multiple DB links required here: this is so that you will be able to include detection matches from all the Nodes. If your `.kdbx` file doesn't include any of your DB link accounts, reach out to OTN to help set it up for you. 
+You may note that there are multiple DB links required here: this is so that you will be able to include detection matches from all the Nodes. If your `.kdbx` file doesn't include any of your DB link accounts, reach out to OTNDC to help set it up for you. 
 
 ### Detection Extract Selection
 
@@ -162,7 +165,7 @@ Once you have a list of the Detection Extracts to create, you can move on. The n
 
 ### Create Detection Extracts
 
-This cell will begin creating the identified detection extracts, one by one. You will be able to see a summary of the matched projects for each extract. Please wait for them all to complete - indicated by a $${\color{green}green}$$ checkmark and a summary of the time it took to complete the extract.
+This cell will begin creating the identified detection extracts, one by one. You will be able to see a summary of the matched projects for each extract. Please wait for them all to complete - indicated by a <span style="color: green;">green</span> checkmark and a summary of the time it took to complete the extract.
 
 **The following section is relevant to Nodes who use Plone as their document management system**
 
@@ -180,12 +183,12 @@ This cell will begin creating the identified detection extracts, one by one. You
 >
 > Now the Nodebook will upload all the Detection Extracts into their relevant folders on Plone.
 >
-> Please wait for them all to complete - indicated by a $${\color{green}green}$$ checkmark and a summary of the time it took to complete the extract.
+> Please wait for them all to complete - indicated by a <span style="color: green;">green</span> checkmark and a summary of the time it took to complete the extract.
 >
 
 ### Emailing Researchers - Using Contacts Table
 
-This section of the notebook relies on the `obis.detection_extracts_list` table, the current Push date, and the project and contact relations currently in each Node to create a single email per contact advising on all the updated data files from the current data push for their projects. This step should be done once all detection extracts are created and posted to the project repositories. This step should only be completed once, as repeating it may result in unecessary emails being sent to researchers
+This section of the notebook relies on the `obis.detection_extracts_list` table, the current Push date, and the project and contact relations currently in each Node to create a single email per contact advising on all the updated data files from the current data push for their projects. This step should be done once all detection extracts are created and posted to the project repositories. This step should only be completed once, as repeating it may result in unnecessary emails being sent to researchers
 
 The first step of this section is to connect to the node database, if this has not already been done in the Nodebook.
 
@@ -199,7 +202,7 @@ The following cell is for gathering the contacts for those projects on the extra
 
 You will then be able to print out your current email template. If necessary, you can edit the template by changing the `det_extracts_emailSpecial_perPI.j2 ` template, or the one specific to your node, in the `templates` subfolder of `ipython-utilities`, and changing the filepath to be `email_template = 'templates/det_extracts_emailSpecial_perPI.j2'`, then re-running.
 
-Next you need to supply a `.auth` file for an email account. The format will be like this: `email_auth_path = r'C:/path/to/email.auth'`. Success will be indicated with this message:
+Next you need to supply a `.auth` file for an email account. The format will be like: `email_auth_path = r'C:/path/to/email.auth'`. Success will be indicated with this message:
 ~~~
 Email auth is set:
  user= otndc@dal.ca

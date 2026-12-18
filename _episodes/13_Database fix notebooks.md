@@ -12,7 +12,7 @@ keypoints:
 
 ## General Description
 
-During the process of loading data it is possible to uncover errors with previously-loaded datasets. OTN is constantly improving our QA/QC tools, which means we are identifying and correcting more and more historical errors.
+During the process of loading data, it is possible to uncover errors with previously-loaded datasets. OTN is constantly improving our QA/QC tools, which means we are identifying and correcting more and more historical errors.
 
 Generally, there a few ways Node Managers will identify errors:
 - By using the Verification cells in the Nodebooks
@@ -71,7 +71,7 @@ The installation steps for the Database Fix Notebooks are similar to the install
    * You then need to get the filepath to the folder in which you wish to keep the Database Fix Notebooks. You can either drag the folder into the `terminal` or `command prompt` app or hit `shift/option` while right clicking and select `copy as path` from the menu.
    * Then paste the filepath in the `terminal` or `command prompt` and hit `enter`
    * In summary, you should type `cd /path/to/desired/folder` before pressing enter.
-1. Create and activate the "dbfixnotebook" python enviornment. The creation process will only need to happen once.
+1. Create and activate the "dbfixnotebook" python environment. The creation process will only need to happen once.
    * In your terminal, run the command `conda create -n dbfixnotebook python=3.9`
    * Activate the dbfixnotebook environment using `conda activate dbfixnotebook`
 1. You are now able to run commands in that folder. Now run: `git clone https://gitlab.oceantrack.org/otn-partner-nodes/database-fix-notebooks.git`. This will get the latest version Database Fix Notebooks from our GitLab
@@ -84,16 +84,14 @@ The installation steps for the Database Fix Notebooks are similar to the install
    * `jupyter notebook --config="nb_config.py" "0. Home.ipynb"` to open the Nodebooks in a browser window.
 - **DO NOT CLOSE** your terminal/CMD instance that opens! This will need to remain open in the background in order for the Nodebooks to be operational.
 
-Some troubleshooting tips can be found in the `ipython Nodebooks` installation instructions: [https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/wikis/New-Install-of-Ipython-Utilities](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/wikis/New-Install-of-Ipython-Utilities)
-
 ## Gitlab KDBX integration
-An exciting feature of the Database Fix Notebooks is that if you add a Gitlab token to your kdbx file, the notebook will automatically comment the output from the notebook directly into the specified Gitlab issue. Otherwise, you will have to copy and paste the displayed results manualyl into the comments (as directed by the notebook).
+An exciting feature of the Database Fix Notebooks is that if you add a Gitlab token to your kdbx file, the notebook will automatically comment the output from the notebook directly into the specified Gitlab issue. Otherwise, you will have to copy and paste the displayed results manually into the comments (as directed by the notebook).
 
 To integrate the Gitlab token into your kdbx file, please use the instructions found at the bottom of the [AUTH - Create and Update](https://gitlab.oceantrack.org/otn-partner-nodes/ipython-utilities/-/blob/main/AUTH%20-%20Create%20and%20Update.ipynb) notebook in ipython-utilities.
 
 ## Work item Creation
 
-The **first** step when you have confirmed an incorrect dataqbase value is to create a new Gitlab work item with the `DB Fix` work item checklist template.
+The **first** step when you have confirmed an incorrect database value is to create a new Gitlab work item with the `DB Fix` work item checklist template.
 
 Here is the Work item checklist, for reference:
 
@@ -109,28 +107,26 @@ Here is the Work item checklist, for reference:
 ## Task list
 - [ ] NAME label issue `DB Fix`
 - [ ] NAME create a CSV of changes 
-- [ ] NAME assign to @diniangela to make the change
-- [ ] Angela make database change
+- [ ] NAME make database change
 ~~~
 {: .language-plaintext .example}
 
 There are a few helpful explanation notebooks inside this suite of Database Fix tools. You should always start by accessing both of these in order to identify next steps.
 - [0. Home](https://gitlab.oceantrack.org/otn-partner-nodes/database-fix-notebooks/-/blob/main/0.%20Home.ipynb): This notebook will provide a brief explanation of what each notebook does, as well as helpful hints to show what is needed to run the notebook.
-- [0. Which notebook should I use](https://gitlab.oceantrack.org/otn-partner-nodes/database-fix-notebooks/-/blob/main/0.%20Which%20notebook%20should%20I%20use.ipynb): This notebook has a form which will help node managers determine which Database Fix Notebook is appropriate for their change. It shows a list of the types of metadata we offer (project, tag, deployment, and detection) and, based on the selection, shows a list of columns from the raw metadata sheets. Based on the raw metadata column selection, it will display a result of which notebook to use.
+- [0. Which notebook should I use](https://gitlab.oceantrack.org/otn-partner-nodes/database-fix-notebooks/-/blob/main/0.%20Which%20notebook%20should%20I%20use.ipynb): This notebook has a form which will help Node Managers determine which Database Fix Notebook is appropriate for their change. It shows a list of the types of metadata we offer (project, tag, deployment, and detection) and, based on the selection, shows a list of columns from the raw metadata sheets. Based on the raw metadata column selection, it will display a result of which notebook to use and create an example spreadsheet if needed.
 
 ## Spreadsheet Creation
 
-Some of the Database Fix Notebooks require the user to provide a spreadsheet of the changes as input. This requirement will be specified in the top description of each notebook, or the description on `0. Home.ipynb`. 
+Some of the Database Fix Notebooks require the user to provide a spreadsheet of the changes as input. This requirement will be specified in the top description of each notebook or the description on `0. Home.ipynb`. The `0. Which notebook should I use` notebook will create an example spreadsheet for the user.
 
-The required columns will be shown in the description as well. Once input, if there are missing required columns, the notebook will display an error identifiying which columns are missing. 
+If a spreadsheet is needed for a notebook but the provided spreadsheet is missing required columns, the notebook will display an error identifying which columns are missing.
 
 The spreadsheet should be created and added to the created Gitlab work item, either in the description or in a comment.
 
 ## Examples
 Once you know which notebook to use and have created the spreadsheet (if needed), you can open the correct Database Fix Notebook. This notebook will consist of a single cell to run.
 
-The notebooks have similar formats so four examples will be demonstrated below.
-
+The notebooks have similar formats so three examples will be demonstrated below.
 
 
 ### Example 1: Changing a receiver serial
@@ -142,22 +138,26 @@ The next step would be to figure out which notebook to use to make this change. 
 
 ![Example 1 Which notebook](../fig/nmt_dbfix_ex1_fig1.png)
 
-You can then click the link to go to the `Change receiver serials` notebook. In this notebook, there is a description telling you that the spreadsheet should have the columns 'receiver_catalognumber' and 'correct_serial' so you create the following spreadsheet:
+A field and button will also be shown to create a template spreadsheet that can filled in with the correct fields:
+
+![Example 1b Which notebook](../fig/nmt_dbfix_ex1_fig2.png)
+
+The created spreadsheet will be filled out with values such as:
 
 receiver_catalognumber | correct_serial
 -|-
 CODE-87654321-2020-03-10 | 12345678
 CODE-87654321-2024-09-09 | 12345678
 
-Once this spreadsheet has been created, you can run the single cell in the notebook, which will prompt you for your authorization with a 'Select File' button:
+You can then click on the link to go to the `Change receiver serials` notebook. You can run the single cell in the notebook, which will prompt you for your authorization with a 'Select File' button:
 
-![Example 1 Select File](../fig/nmt_dbfix_ex1_fig2.png)
+![Example 1 Select File](../fig/nmt_dbfix_ex1_fig3.png)
 
 which will open your file explorer to select the file containing your authorization. 
 
 Once you press the 'Next' button after selecting the authorization file and enter your password for kdbx, text fields will appear for you to fill in with relevant information:
 
-![Example 1 User Input](../fig/nmt_dbfix_ex1_fig3.png)
+![Example 1 User Input](../fig/nmt_dbfix_ex1_fig4.png)
 
 Once you press 'Next' after filling in the relevant information, the backend code will perform verifications on the changes to make sure, e.g. that no resulting overlapping receivers occur after the change. If this is the case, the change will not occur and an error message will be displayed showing why the change was not made. 
 
@@ -181,13 +181,13 @@ The next step would be to figure out which notebook to use to make this change. 
 
 ![Example 2 Which notebook](../fig/nmt_dbfix_ex2_fig1.png)
 
-You can then click the link to go to the `Change tag dates` notebook. In this notebook, there is a description telling you that the spreadsheet should have the columns 'tag_catalognumber', 'correct_start_date', and 'correct_end_date' so you create the following spreadsheet:
+You can then save the template spreadsheet and fill it out with the correct columns, such as:
 
 tag_catalognumber | correct_start_date | correct_end_date
 -|-|-
 A69-1303-12345 | 2024-01-01 13:00:00 | 2024-09-09 10:00:00
 
-Once this spreadsheet has been created, you can run the single cell in the notebook, which will prompt you for your authorization with a 'Select File' button:
+ After, click the link to go to the `Change tag dates` notebook. In this notebook, you can run the single cell in the notebook, which will prompt you for your authorization with a 'Select File' button:
 
 ![Example 2 Select File](../fig/nmt_dbfix_ex2_fig2.png)
 
@@ -242,73 +242,6 @@ Once 'Update' is pressed, the notebook will display a success message describing
 If you have a gitlab token authorization associated with your kdbx, as mentioned above, the notebook will automatically comment the updates and success message in the created Gitlab ticket. Otherwise, it will tell you to copy and paste the update list and success message.
 
 
-
-
-### Example 4: Fixing duplicate downloads
-Let's say for the fourth example, you are verifying event data and an error pops up from ipython-utilites saying that there are duplicate downloads and the instructions direct you to the 'fix duplicate downloads' Database Fix Notebook.
-
-The first step would be to create a Gitlab issue with the collection code and linking the detections Gitlab issue that you were working on when this error popped up.
-
-After this, you would open up the 'Fix duplicate downloads' notebook in database-fix-notebooks, notice there's no spreadsheet needed, and run the single cell.
-
-This prompts you for your engine with a 'Select File' button:
-
-![Example 4 Select File](../fig/nmt_dbfix_ex4_fig1.png)
-
-Once you click this, your file explorer opens up and you can search for your kdbx (with the Gitlab token). Once you have selected this, the dialog box closes and a 'Next' button appears. Pressing next will make text fields appear for you to fill in with the relevant information. Once you press 'Next' after filling in the relevant information, you will be shown information about the duplicate downloads, some guidelines, and the option to select which download(s) to delete.
-
-This will appear in two formats: a selectable table and a drop-down.
-
-The selectable table will appear when there are less than ten duplicate download groups:
-
-![Example 4 Selectable Table](../fig/nmt_dbfix_ex4_fig2.png)
-
-The drop-down will appear if there are ten or more duplicate download groups:
-
-![Example 4 Dropdown](../fig/nmt_dbfix_ex4_fig3.png)
-
-The logic of both options will work the same but differ in the way to select the download(s) to delete. For the selectable table, you can click or Control-click on the rows on the actual table. For the drop-down, you can click or Control-click on the catalognumber(s) in the drop-down. 
-
-⭐ **IMPORTANT** ⭐ Make sure the catalognumber(s) in the drop-down you select matches the catalognumber(s) in the table.
-
-For each duplicate download group, you can check which download(s) are incorrect and should be deleted. You can do this using the guidance in the instructions in the notebook. 
-- If the downloads are matched to different receivers, the correct download matching is the one with the closest download date to its receiver's end date and the other rows should be deleted. 
-- If they are matched to the same receiver, the correct download is the one with the most accurate catalognumber. This could be of the format `{receiver_catalognumber}-{download_date}`. The other rows should be deleted. 
-
-In the displayed table, there is a '***' in the 'recommended' column which shows which rows the notebook recommends to delete but sometimes it can be inaccurate so we recommend human eyes on it to double check that it is the one(s) you intend to delete.
-
-For example, if the download table shows:
-
-download_catalognumber | download_date | receiver_catalognumber | receiver_startdate | receiver_enddate | recommended
--|-|-|-|-|-
-CODE-VR2W-123456-2019_06_13T16:2020-06-13 13:10:00 | 2020-06-13 13:10:00 | CODE-VR2W-123456-2019_06_13T16 | 2019-06-13 16:30:00 | 2020-06-12 13:15:00 | 
-CODE-VR2W-123456-2020_06_12T13:2020-06-13 13:10:00 | 2020-06-13 13:10:00 | CODE-VR2W-123456-2020_06_12T13 | 2020-06-12 13:20:00 | 2021-07-21 15:20:00 | ***
-
-The correct download to delete would be the second row, because in the first one, the download date (2020-06-13 13:10:00) is closer to the receiver end date (2020-06-12 13:15:00) than the receiver end date in the second row (2021-07-21 15:20:00). Therefore, the download catalognumber `CODE-VR2W-123456-2020_06_12T13:2020-06-13 13:10:00` should be selected as the one to delete.
-
-If the download table shows:
-
-download_catalognumber | download_date | receiver_catalognumber | receiver_startdate | receiver_enddate | recommended
--|-|-|-|-|-
-Station-123456-download | 2024-09-09 10:10:00 | CODE-VR2W-123456-2019_06_13T16 | 2019-06-13 16:30:00 | 2020-06-12 13:15:00 | ***
-CODE-VR2W-123456-2019_06_13T16:2024-09-09 10:10:00 | 2024-09-09 10:10:00 | CODE-VR2W-123456-2019_06_13T16 | 2019-06-13 16:30:00 | 2020-06-12 13:15:00 | 
-
-The first row should be deleted since the downloads are matched to the same receiver deployment but the download catalognumber is not in the expected format (`{receiver_catalognumber}-{download_date}`).
-
-Once the proper downloads to delete are selected by the user, the notebook will display the updates it will be doing and display an 'Update' button for you to press once you have verified that the notebook is making the correct changes.
-
-⭐ **IMPORTANT** ⭐ Please double check the update steps to ensure the notebook is performing accurately.
-
-![Example 4 Update Steps](../fig/nmt_dbfix_ex4_fig4.png)
-
-Once 'Update' is pressed, the notebook will display a success message describing the successful change.
-
-![Example 4 Success Message](../fig/nmt_dbfix_ex4_fig5.png)
-
-
-
-
-
 ## General Information - Cross-Node Executions
 
 If your .kdbx file includes a GitLab Access Token, as mentioned above, the Nodebook will automatically comment all updates and success messages in the created Gitlab ticket. Otherwise, you must copy and paste this information into the Issue manually.
@@ -321,7 +254,7 @@ A text box to enter a super-user authorization to automatically run the SQL on t
 
 ![Example Node Authorization - Blank](../fig/nmt_dbfix_genex_nodeauth_blank_redacted.png)
 
-If you have a super-user authorization for the other Node (ie; you are the Data Manager for multiple Nodes, or are OTN staff):
+If you have a super-user authorization for the other Node (ie; you are the Node Manager for multiple Nodes, or are OTNDC staff):
 1. You may enter the filepath of the super-user authorization in the above text box and will receive a success message, which will run the SQL on the other Node.
 2. Please remove the 'Cross-node executions' label from the Work item once completed
 
