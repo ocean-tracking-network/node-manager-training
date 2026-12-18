@@ -199,7 +199,7 @@ The output will have useful information:
 - Are there any contacts which were not found that you expected to be? - Is the project URL formatted correctly? 
 - Are all the species studied found in WoRMS? 
 - Are any of them non-accepted taxonomy (entries with accepted taxonomies will have a success message of the format `INFO: Genus species is an accepted taxon, and has Aphia ID XXXXXX.`, followed by a URL)? 
-Which ones have common names that do **not** match the WoRMS records (look at bottom of each species record for success: `OK: Animal name is an acceptable vernacular name for Genus species`)? **NOTE: any mismatches with common name can be fixed at a later stage, make a note in the Ticket for your records** 
+- Which ones have common names that do **not** match the WoRMS records (look at bottom of each species record for success: `OK: Animal name is an acceptable vernacular name for Genus species`)? **NOTE: any mismatches with common name can be fixed at a later stage, make a note in the Ticket for your records** 
 - Is the suggested Bounding Box appropriate based on the abstract? **NOTE:Any issues with the scale of the bounding box can be fixed at a later stage (in Verify the new project details before writing to the DB section), make a note in the Ticket for your records** 
 - Are the start and end dates formatted correctly?
 
@@ -225,7 +225,9 @@ There are some fields which need to be set up by the Data Manager, rather than t
 
 To save and parse your inputted values **DO NOT** re-run the cell - this will clear all your input. Instead, the next cell is the one which needs to be run to parse the information.
 
-Verify the output from the parser cell, looking for several things: 1. Are all the fields marked with a green `OK`? 1. Is the following feedback included in the institution code section: `Found institution record for XXX in your database:` followed by a small, embedded table?
+Verify the output from the parser cell, looking for several things: 
+1. Are all the fields marked with a green `OK`? 
+2. Is the following feedback included in the institution code section: `Found institution record for XXX in your database:` followed by a small, embedded table?
 
 If anything is wrong, please begin again from the Manual Field input cell.
 
@@ -342,7 +344,9 @@ The first cell imports the required function.
 
 The second cell, when run, will create an editable input form for each animal.
 
-You should review to confirm the following: 1. the scientific name matches an accepted WoRMS taxon. There should be a URL provided and no error messages. 1. the common name is acceptable. If it is not, you can choose a value from the dropdown menu (taken directly from WoRMS' `vernacular` list) **OR** you can enter a custom value to match the common name provided by the researcher.
+You should review to confirm the following: 
+1. the scientific name matches an accepted WoRMS taxon. There should be a URL provided and no error messages. 
+2. the common name is acceptable. If it is not, you can choose a value from the dropdown menu (taken directly from WoRMS' `vernacular` list) **OR** you can enter a custom value to match the common name provided by the researcher.
 
 Once you are sure that both the scientific and common names are correct, based on the information provided by both the project and the notebook, you may click the `Submit values to database` button for each animal record you'd like to insert.
 
@@ -410,7 +414,10 @@ Successful output will be of this format:
 >
 > This section will be common for most Nodebooks: it is a cell at the top of the notebook where you will import any required packages and functions to use throughout the notebook. It must be run first, every time.
 >
-> You will have to edit one section: `engine = get_engine()` - Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. - The path should look like `engine = get_engine(‘C:/Users/username/Desktop/Auth files/database_connection.kdbx’)`.
+> You will have to edit one section: `engine = get_engine()` 
+>- Within the open brackets you need to open quotations and paste the path to your database `.kdbx` file which contains your login credentials. 
+>- On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
+>- The path should look like `engine = get_engine(‘C:/Users/username/Desktop/Auth files/database_connection.kdbx’)`.
 >
 > ### Plone Login
 >
@@ -475,7 +482,10 @@ Successful output will be of this format:
 >
 > ### Create Project Repository
 >
-> To create the project folder you must first enter the relevant Node information: - otnunit: `node = None` - safnode, migramar, nepunit:`node = "node"` - lowercase with quotation marks, fill in the value based on the path in Plone. - all other nodes (not hosted by OTN): `node = None`
+> To create the project folder you must first enter the relevant Node information: 
+>- otnunit: `node = None` 
+>- safnode, migramar, nepunit:`node = "node"` - lowercase with quotation marks, fill in the value based on the path in Plone. 
+>- all other nodes (not hosted by OTN): `node = None`
 >
 > Running this cell will print out an example of the URL, for your confirmation. Ensure the `collectioncode` and `Node` are correct.
 >
@@ -504,7 +514,9 @@ Successful output will be of this format:
 >
 > Using the final cell in the `Plone repository folder creation` section, you will be provided with an editable search-bar.
 >
-> Type in the Plone username of each contact (new and existing). Search results will appear: 1. Select the User who you would like to add 1. Choose their permissions 1. Click "Change repo permissions" to add them to the folder.
+> Type in the Plone username of each contact (new and existing). Search results will appear: 
+>1. Select the User who you would like to add 
+>2. Choose their permissions 1. Click "Change repo permissions" to add them to the folder.
 >
 > Review for the following success message:
 >
