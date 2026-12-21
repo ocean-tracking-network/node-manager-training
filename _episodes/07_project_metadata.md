@@ -90,10 +90,10 @@ Once the researcher provides the completed file, the Data Manager should complet
 Please make sure of the following:
 
 1.  Is the PI-provided collection code unique/appropriate? Do you need to create one yourself? Existing schemas/collection codes can be seen and checked for prexistence in the database.
-2.  Are there typos in the title or abstract?
-3.  Are the contacts formatted correctly?
-4.  Are the species formatted correctly?
-5.  Does the location make sense based on the abstract, and is it formatted correctly (one per line)?
+1.  Are there typos in the title or abstract?
+1.  Are the contacts formatted correctly?
+1.  Are the species formatted correctly?
+1.  Does the location make sense based on the abstract, and is it formatted correctly (one per line)?
 
 Often, the `Contacts` section has been improperly formatted. Pay close attention here.
 
@@ -173,7 +173,7 @@ Each step in the Work item checklist will be discussed here, along with other im
 
 This section will be common for most Nodebooks: it is a cell at the top of the notebook where you will import any required packages and functions to use throughout the notebook. It must be run first, every time.
 
-You will have to edit one section: `engine = get_engine()` 
+You will have to edit one section: `engine = get_engine('/path/to/authfile.kdbx')` 
 - Within the open brackets you need to paste the path to your database `.kdbx` file which contains your login credentials. Ensure that the path is enclosed in quotation marks. 
 - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
 - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_connection.kdbx')`.
@@ -186,7 +186,7 @@ Note: For verifiying new projects skip to the verification section.
 This cell is where you input the information contained in the Project Metadata `.txt` file. There are two ways to do this:
 
 1.  You can paste in the filepath to the saved `.txt`. You should ensure the formatting follows this example: `project_template_path = r'/path/to/project_metadata.txt'`
-2.  You can paste the entire contents of the file, from `===FORM START=== to ===FORM END===` inclusive, into the provided triple quotation marks.
+1.  You can paste the entire contents of the file, from `===FORM START=== to ===FORM END===` inclusive, into the provided triple quotation marks.
 
 Note that each of the above options is contained in its own cell in the notebook, and **you only need to do one of the two.**
 
@@ -212,22 +212,22 @@ If any information does not parse correctly, you should fix it in the source fil
 There are some fields which need to be set up by the Data Manager, rather than the researcher. These are in the next cell.
 
 1.  Collaboration Type: make an assessment based on the abstract, are they deploying only tags (`Tracker` project), only receivers (`Deployment` project) or both tags and receivers (`Data` project)?
-2.  Ocean: choose the most appropriate ocean region based on the abstract.
-3.  Shortname: usually a summarised version of the project title, which will be used as the name of the Data Portal folder. ex: `OTN Blue Sharks`.
-4.  Longname: use the Title provided by the researcher, or something else, which is in "scientific-paper" style. ex: `Understanding the movements of Blue sharks through Nova Scotia waters, using acoustic telemetry.`
-5.  Series Code: this will generally be the name of your node. Compare to values found in the database `obis.otn_resources` if you’re unsure.
-6.  Institution Code: The main institution responsible for maintaining the project. Compare to values found in the database `obis.institution_codes` and `obis.otn_resources` if you’re unsure. **If this is a new Institution, please make a note in the Ticket, so you can add it later on**
-7.  Country: based upon the abstract. Multiple countries can be listed as such: `CANADA, USA, EGYPT` etc.
-8.  State: based upon the abstract. Multiple states can be listed as such: `NOVA SCOTIA, NEWFOUNDLAND` etc.
-9. Local Area: based upon the abstract. Location information. ex: `Halifax`
-10. Locality: based upon the abstract. Finest-scale of location. ex: `Shubenacadie River`
-11. Status: is the project completed, ongoing or something else?
+1.  Ocean: choose the most appropriate ocean region based on the abstract.
+1.  Shortname: usually a summarised version of the project title, which will be used as the name of the Data Portal folder. ex: `OTN Blue Sharks`.
+1.  Longname: use the Title provided by the researcher, or something else, which is in "scientific-paper" style. ex: `Understanding the movements of Blue sharks through Nova Scotia waters, using acoustic telemetry.`
+1.  Series Code: this will generally be the name of your node. Compare to values found in the database `obis.otn_resources` if you’re unsure.
+1.  Institution Code: The main institution responsible for maintaining the project. Compare to values found in the database `obis.institution_codes` and `obis.otn_resources` if you’re unsure. **If this is a new Institution, please make a note in the Ticket, so you can add it later on**
+1.  Country: based upon the abstract. Multiple countries can be listed as such: `CANADA, USA, EGYPT` etc.
+1.  State: based upon the abstract. Multiple states can be listed as such: `NOVA SCOTIA, NEWFOUNDLAND` etc.
+1. Local Area: based upon the abstract. Location information. ex: `Halifax`
+1. Locality: based upon the abstract. Finest-scale of location. ex: `Shubenacadie River`
+1. Status: is the project completed, ongoing or something else?
 
 To save and parse your inputted values **DO NOT** re-run the cell - this will clear all your input. Instead, the next cell is the one which needs to be run to parse the information.
 
 Verify the output from the parser cell, looking for several things: 
 1. Are all the fields marked with a green `OK`? 
-2. Is the following feedback included in the institution code section: `Found institution record for XXX in your database:` followed by a small, embedded table?
+1. Is the following feedback included in the institution code section: `Found institution record for XXX in your database:` followed by a small, embedded table?
 
 If anything is wrong, please begin again from the Manual Field input cell.
 
@@ -268,7 +268,7 @@ Latitude:
 Longitude:
 ~~~
 
-{: .lanaguage-example}
+{: .language-example}
 
 ### Create New Institution
 
@@ -278,12 +278,12 @@ Remember above, where we noted whether the provided institution was new or exist
 
 To run the cell, you will need to complete: 
 1. Institution Code: a short-code for the institution (ex: DAL) 
-2. Institution Name: the full institution name (ex: Dalhousie University) 
-3. Institution Website: the institution's website (ex: https://www.dal.ca/). You can confirm the URL is valid with the `Check URL` button. 
-4. Organization ID: Press the `Search Org ID` button. A list of potential WikiData, GRID, ROR, EDMO and NERC results for the institution will appear. Choose the best match, and paste that URL into the blank Organization ID cell. 
-5. Institution Country: the country where the institution is headquartered 
-6. Institution State: the state where the institution is headquartered 
-7. Institution Sector: one of Unknown, Government/Other Public, University/College/Research Hospital, Private, or Non-profit.
+1. Institution Name: the full institution name (ex: Dalhousie University) 
+1. Institution Website: the institution's website (ex: https://www.dal.ca/). You can confirm the URL is valid with the `Check URL` button. 
+1. Organization ID: Press the `Search Org ID` button. A list of potential WikiData, GRID, ROR, EDMO and NERC results for the institution will appear. Choose the best match, and paste that URL into the blank Organization ID cell. 
+1. Institution Country: the country where the institution is headquartered 
+1. Institution State: the state where the institution is headquartered 
+1. Institution Sector: one of Unknown, Government/Other Public, University/College/Research Hospital, Private, or Non-profit.
 
 **NOTE: You can search for the employer/affliation in WIKIDATA to get the insititution code (in brackets after name on the wikidata page). 
 
@@ -346,7 +346,7 @@ The second cell, when run, will create an editable input form for each animal.
 
 You should review to confirm the following: 
 1. the scientific name matches an accepted WoRMS taxon. There should be a URL provided and no error messages. 
-2. the common name is acceptable. If it is not, you can choose a value from the dropdown menu (taken directly from WoRMS' `vernacular` list) **OR** you can enter a custom value to match the common name provided by the researcher.
+1. the common name is acceptable. If it is not, you can choose a value from the dropdown menu (taken directly from WoRMS' `vernacular` list) **OR** you can enter a custom value to match the common name provided by the researcher.
 
 Once you are sure that both the scientific and common names are correct, based on the information provided by both the project and the notebook, you may click the `Submit values to database` button for each animal record you'd like to insert.
 
