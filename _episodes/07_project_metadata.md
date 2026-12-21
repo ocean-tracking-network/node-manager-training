@@ -39,6 +39,8 @@ The **first** step when you are contacted by a researcher who wants to register 
 ## Project metadata Gitlab ticket formatting
 
 Immediately upon receipt of the metadata, you must create a new Gitlab Ticket (aka Work Item). Please use the `Project Metadata` work item checklist template found in the drop down menu under the 'Description'.
+- Make sure to title tickets properly `Schema, "project metadata", yyyy-mm`
+- Make sure to set the milestone to the current push
 
 Here is the Work item checklist, for reference:
 
@@ -83,7 +85,7 @@ _If there is **no** embargo request:_
 
 {: .language-plaintext .example}
 
-### Visual Inspection of Project Metadata
+### Visual Inspection
 
 Once the researcher provides the completed file, the Data Manager should complete a visual check for formatting and accuracy.
 
@@ -165,7 +167,7 @@ format: Lastname, I., Lastname, I. YYYY. [Title from question 1 or suitable alte
 
 {: .language-example}
 
-## Project metadata quality control process using Create and Update Projects Nodebook
+## Quality Control - Create and Update Projects Nodebook
 
 Each step in the Work item checklist will be discussed here, along with other important notes required to use the Nodebooks.
 
@@ -173,7 +175,7 @@ Each step in the Work item checklist will be discussed here, along with other im
 
 This section will be common for most Nodebooks: it is a cell at the top of the notebook where you will import any required packages and functions to use throughout the notebook. It must be run first, every time.
 
-You will have to edit one section: `engine = get_engine('/path/to/authfile.kdbx')` 
+You will have to edit one section: `engine = get_engine()` 
 - Within the open brackets you need to paste the path to your database `.kdbx` file which contains your login credentials. Ensure that the path is enclosed in quotation marks. 
 - On MacOS computers, you can usually find and copy the path to your database `.kdbx` file by right-clicking on the file and holding down the "option" key. On Windows, we recommend using the installed software Path Copy Copy, so you can copy a unix-style path by right-clicking. 
 - The path should look like `engine = get_engine('C:/Users/username/Desktop/Auth files/database_connection.kdbx')`.
@@ -323,7 +325,7 @@ The next cell writes to the database: **STOP** - confirm there is no Push curren
 
 Valid output will be of this format:
 
-~~~         
+~~~
 Valid contact:  Fred Whoriskey OTN principalInvestigator fwhoriskey@dal.ca
 Created contact Fred Whoriskey
 ~~~
@@ -483,9 +485,9 @@ Successful output will be of this format:
 > ### Create Project Repository
 >
 > To create the project folder you must first enter the relevant Node information: 
->- otnunit: `node = None` 
->- safnode, migramar, nepunit:`node = "node"` - lowercase with quotation marks, fill in the value based on the path in Plone. 
->- all other nodes (not hosted by OTN): `node = None`
+> - otnunit: `node = None` 
+> - safnode, migramar, nepunit:`node = "node"` - lowercase with quotation marks, fill in the value based on the path in Plone. 
+> - all other nodes (not hosted by OTN): `node = None`
 >
 > Running this cell will print out an example of the URL, for your confirmation. Ensure the `collectioncode` and `Node` are correct.
 >
@@ -515,8 +517,9 @@ Successful output will be of this format:
 > Using the final cell in the `Plone repository folder creation` section, you will be provided with an editable search-bar.
 >
 > Type in the Plone username of each contact (new and existing). Search results will appear: 
->1. Select the User who you would like to add 
->2. Choose their permissions 1. Click "Change repo permissions" to add them to the folder.
+> 1. Select the User who you would like to add 
+> 2. Choose their permissions 
+> 3. Click "Change repo permissions" to add them to the folder.
 >
 > Review for the following success message:
 >
