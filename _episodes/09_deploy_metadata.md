@@ -19,7 +19,6 @@ The process workflow for deployment metadata is as follows:
 flowchart LR
     tag_start(( )) --> get_meta(Receive <br />deployment metadata <br />from researchers)
     style tag_start fill:#00FF00,stroke:#00FF00,stroke-width:4px
-    <!-- check fig, is work item inclusion okay MG to PERSON Y/N -->
     get_meta --> gitlab(Create <br />Gitlab <br />Work item)
     gitlab --> inspect(Visually <br />inspect)
 inspect --> nodebook(Process and verify <br />with nodebooks)
