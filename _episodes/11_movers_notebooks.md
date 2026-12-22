@@ -15,7 +15,7 @@ keypoints:
 - "`mission metadata`, `telemetry data` and `detection data` should be submitted prior to the Moving platform data loading process."
 ---
 
-In most cases, loading Moving Platform (or just 'Movers') data is much the same as loading any other metadata. It is complicated, however, by the need for two additional files: a metadata file representing the platforms' mission metadata, and a telemetry file representing its position through space and time. Although you will need both of these files, we are able to fill some gaps regarding the telemetry. If you have both of those, though, the loading process will otherwise be very familiar. 
+In most cases, loading Moving Platform (or just 'Movers') data is much the same as loading any other metadata. There are differences between the processes, but they are very front-loaded, and principally are to do with two additional files: a metadata file representing the platforms' mission metadata, and a telemetry file representing its position through space and time. Although you will need both of these files, we are able to fill some gaps regarding the telemetry. The first steps of movers data loading are to verify, process, and in some cases create or fix these files. Once those steps are done, the loading process will otherwise be very familiar. 
 
 Here is the Work item checklist in the OTN Gitlab `Moving Platforms` template, for reference:
 
@@ -188,46 +188,53 @@ There is a cell here that constructs the names of the telemetry files according 
 
 7. Once the telemetry table has been created, run the cell under the 'Join Tables' heading. This creates a unified `moving_platform_mission_telemetry` table, which contains both datasets and links them together. This is important for future loading steps.
 
-8. Finally, run the `Verify Joined Table` step to ensure that the table has been properly created. 
-
-9. Check off the step and record the `moving_platform_mission_telemetry` name in the Gitlab ticket.
+8. Check off the step and record the `moving_platform_mission_telemetry` name in the Gitlab ticket.
 
 `- [ ] - NAME combine mission metadata with telemetry (movers-2 notebook) **(:fish: table name: moving_platform_mission_telemetry_yyyy)**`
 
+9. Finally, run the `Verify Joined Table` step to ensure that the table has been properly created. 
+
+10. Check off the 'verify joined table' step in the Gitlab Ticket.
+
+`- [ ] - NAME verify joined table (movers-2 notebook)`
 
 After this, much of the loading process is the same as in the rest of our [Detection Loading process](https://ocean-tracking-network.github.io/node-manager-training/10_Detections/index.html). As in that process, you will load the raw detections and events through `detections-1`, `events-1`, and `events-2`. We recommend using the detection loading lesson as reference for these steps. When you have completed `events-2` and loaded the detection data up to that point, you will need to start on `movers-3`, so we will pick up from there.
 
 # Loading Detections for Moving Platforms
 
-Now that we have 
+Now that we have mission data, telemetry data, and raw detection/event data, we can begin to upload the raw detections and promote them to detections_yyyy_movers tables. **Please note** that the following steps only apply to detections from moving platforms. If you have detections from stationary receivers in the same project, they will need to be loaded separately through the rest of the normal detection project. 
 
-- With the telemetry and mission table, we can now upload the raw detections and promote them to the detections_yyyy_movers tables. 
-- This Nodebook is analogous to `detections - 2 - c_table into detections_yyyy` and `detections - 2b - timedrift calculations`. The difference is it handles `_movers` tables. 
-1. Run `movers - 3 - Load Detections` Nodebook till `Load raw dets into detections_yyyy_movers` cell to populate `detections_yyyy_movers` tables and load raw detections into them.
+Fortunately, the process is very similar to the rest of the detection loading steps. We'll start with the user input in movers-3.
 
 ### User Input
-Cell three requires input from you. This information will be used to get the raw detections CSV and to be able to create a new raw table in the database.
 
-1. `table_suffix`: e.g. `2024_03` - should be the same as in the `movers - 1 - Load Mission Metadata` Nodebook.
-	* Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar.
-     
-1. `schema`:  'collectioncode'
-    * Please edit to include the relevant project code, in lowercase, between the quotes.
+1. `schema`: The project collectioncode. Include the relevant project code, in lowercase, between the quotes.
+      
+1. `table_suffix`: Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar, to indicate the most-recently downloaded instrument, e.g. `2024_03`. 
 
 ![image](https://github.com/ocean-tracking-network/node-manager-training/assets/68606079/9e5f8bc8-d0f6-4ab8-91fa-8d932a3ca78d)
 
-2. Run the `Load raw dets into detections_yyyy_movers` cell and note the output.
+
+2. Run the cell labeled 'Load Detections'. Note that detection tables loaded this way will be given the suffix '\_movers' to distinguish them from other, non-movers detections.
 
 3. Check off the step and record affected years (which detections_yyyy_movers tables were updated) in the Gitlab ticket.
 
-`- [ ] - NAME load to detections_yyyy_movers (`movers-2` notebook) **(:fish: put affected years here)**`
+`- [ ] - NAME load to detections_yyyy_movers (if detections available) (movers-3 notebook) **(:fish: put number of detections here)**`
+`- [ ] - NAME delete self detections (if detections available) (movers-3 notebook) **(:fish: add number of detections removed here)**`
+
+Deleting self detections happens as part of the loading step.
 
 - Note: if no detections were promoted into detections_yyyy_movers please assign the ticket to OTN for trouble shooting.
-  
-4. Run the next six cells to load timedrift factors, adjustment detection datetime to detections_yyyy_movers and verify the timedrift corrections. Check off the steps in the Gitlab ticket.
-   
-`- [ ] - NAME timedrift correction for affected detection (`movers-3` notebook)`
 
+4. You will now need to take a short detour into `movers-3b`, the link to which is at the bottom of the notebook. movers-3b is analogous to detections-3b, and the process is much the same- supply your schema and table suffix, and run the cells to generate the appropriate Gantt charts to inspect which detections are not associated with a valid telemetry period.
+
+5. If all of the Gantt charts look correct, you may check off the appropriate step in the checklist and return to `movers-3`.
+
+`- [ ] - NAME compare detections to telemetry (if detections available) (movers-3b notebook)`
+  
+4. Run the next six cells in `movers-3` to load timedrift factors, adjustment detection datetime to detections_yyyy_movers and verify the timedrift corrections. Check off the steps in the Gitlab ticket.
+   
+`- [ ] - NAME timedrift correction for affected detection (movers-3 notebook)`
 `- [ ] - NAME verify timedrift corrections (movers-3 notebook)`
 
 5. Run the next two cells to verify the detections_yyyy_movers tables. Check off the step in the Gitlab ticket.
@@ -236,55 +243,45 @@ Cell three requires input from you. This information will be used to get the raw
 
 5. Run the last cell to create and load sensor match tables for movers. Check off the step and record affected years in the Gitlab ticket.
 
-`- [ ] - NAME load to sensor match (`movers-3` notebook) **(:fish: put affected years here)**`
+`- [ ] - NAME load to sensor match (movers-3 notebook) **(:fish: put affected years here)**`
 
-# Loading OTN Detections
+With the telemetry loading done, you may now proceed to `movers-4`. 
+
+# Loading the OTN Detection Tables
+
+As with the last few steps, this is a very similar process to normal detection loading. Even though different processes are happening behind the scenes, the user-facing side should be very familiar.
 
 ### User Input
-Cell three requires input from you. This information will be used to get the raw detections CSV and to be able to create a new raw table in the database.
+1. `schema`: The project collectioncode. Include the relevant project code, in lowercase, between the quotes.
+      
+1. `table_suffix`: Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar, to indicate the most-recently downloaded instrument, e.g. `2024_03`. 
 
-1. `table_suffix`: e.g. `2024_03` - should be the same as in the `movers - 1 - Load Mission Metadata` notebook.
-	* Within the quotes, please add your custom table suffix. We recommend using `year_month` or similar.
-     
-1. `schema`:  'collectioncode'
-    * Please edit to include the relevant project code, in lowercase, between the quotes.
+Once again, you do not need to (and should not) edit the cell containing the derived table names. 
 
-1. `years`:  e.g. `[2022, 2023]`
-	* Enter the affected years from `movers - 3 - Load Detections`
+1. Run the cells under the **Create Telemetry Tables** heading.
 
-![image](https://github.com/ocean-tracking-network/node-manager-training/assets/68606079/ca5360c7-b9fd-44a9-9c4f-84d5f194f63f)
+2. Check off the appropriate tasks in the Gitlab ticket:
 
-
-1. Run the `create_moving_platforms_full_telemetry` cell to load to the formatted telemetry table. Check off the step and record the affected years in the Gitlab ticket.
-   
 `- [ ] - NAME load formatted telemetry tables (movers-4 notebook) **(:fish: put affected years here)**`
+`- [ ] - NAME load moving_platform_as_receiver table (movers-4 notebook)`
 
+3. Continue to run the cells to create the database view and load the detections. 
 
-2. Run the `create_reduced_telemetry_tables` cell to load the reduced telemetry tables. Check off the step and record the affected years in the Gitlab ticket.
-   
-`- [ ] - NAME load reduced telemetry tables (movers-4 notebook) **(:fish: put affected years here)**`
+4. Check off the appropriate tasks in the Gitlab ticket:
 
+`- [ ] - NAME load into vw_detections_yyyy_movers (if detections available) (movers-4 notebook) **(:fish: put affected years here)**`
+`- [ ] - NAME load view detections into otn_detections_yyyy (if detections available) (movers-4 notebook) **(:fish: put affected years here)**`
 
-3. Run the `create_platform_as_receiver_tables` cell to load the "glider as receiver" tables. Check off the step and record the affected years in the Gitlab ticket.
-   
-`- [ ] - NAME load glider as receiver tables (movers-4 notebook) **(:fish: put affected years here)**`
+5. Continue to run the cells to verify the created tables.
 
-4. Run the `create_detections_view` and `load_view_into_otn_dets` cells to load view detections into otn_detections_yyyy tables. Check off the step and record the affected years in the Gitlab ticket.
+6. If verification passes, check off the appropriate task and continue:
 
-`- [ ] - NAME load into vw_detections_yyyy_movers (`movers-4` notebook) **(:fish: put affected years here)**`
+`- [ ] - NAME verify otn_detections_yyyy (if detections available) (movers-4 notebook)`
 
-`- [ ] - NAME load view detections into otn_detections_yyyy (movers-4 notebook) **(:fish: put affected years here)**`
-- Note: if no detections were promoted into detections_yyyy_movers please assign the ticket to OTN for trouble shooting.
+7. Finally, run the cell to load the appropriate records to the schema's `moorings` table.
 
-5. Run the `verify_otn_detections` cell to verify the `otn_detections_yyyy` tables. Check off the step in the Gitlab ticket.
-
-`- [ ] - NAME verify otn_detections_yyyy (movers-4 notebook)`
-
-6. Run the `load_platforms_to_moorings` cell to verify the `moorings` tables. Check off the step in the Gitlab ticket.
+8. Check off the appropriate task in the Gitlab ticket: 
 
 `- [ ] - NAME create mission and receiver records in moorings (movers-4 notebook)`
 
-# movers - 3b - Compare detections to telemetry
-
-# movers - 4 - Load OTN Detections
-
+You have now finished all of the movers-specific parts of the data loading. As in the task checklist, you may now pick up as in the normal detection loading process, beginning with `detections-3b` and `-3c` to inspect for missing data as normal, and then moving on to `events-3` and `events-4` to process the remaining events data. Then you may label the ticket with 'Verify' and pass it off to an OTN analyst for final verification as with any other ticket. 
