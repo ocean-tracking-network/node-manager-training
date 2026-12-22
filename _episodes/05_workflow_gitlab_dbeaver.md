@@ -16,7 +16,7 @@ keypoints:
 - "Data submissions and QC processes should be trackable and archived"
 - "OTN is always here to help with any step of the process"
 ---
-<!-- Broadly updated: Issues to Tickets text with exceptions made when user directed actions are noted MG to PERSON Y/N -->
+
 Data Managers receive data from a researcher and then begin the process of QA/QC and data matching:
 
 1. Records are received and a GitLab Ticket is created.
@@ -29,9 +29,9 @@ flowchart LR
     style data_start fill:#00FF00,stroke:#00FF00,stroke-width:4px
     get_data --> gitlab(Create Gitlab work item </br>with template)
     gitlab --> viz{Visually inspect, </br>does metadata have errors?}
-    viz --yes--> req(Request corrected data </br>from researchers)
+    viz --yes --> req(Request corrected data </br>from researchers)
     req --> run_checklist
-    viz --no--> run_checklist(Run data through checklist)
+    viz --no --> run_checklist(Run data through checklist)
     run_checklist --> otn_part(Pass to OTN for </br>final verification)
     otn_part --> end2(( ))
     style end2 fill:#FF0000,stroke:#FF0000
@@ -61,36 +61,38 @@ It is **not** recommended to use a personal email account for this, since all th
 
 # Documenting data submission
 
-*NOTE: GitLab Work items are often referred to as "tickets" and "issue(s)", gitlab now uses work items and issues interchangably to refer to tickets. Work items is the prominent language used on the Gitlab website. Here we will generally use the term tickets with the exception of cases where we direct the user on using gitlab features.*
-
 Using one of the suggested means above, a user has submitted data and metadata to the Node Manager. Now what?
 
-OTN uses GitLab Tickets with templates of task-lists to ensure we NEVER forget a step in data loading, and that no file is ever lost/forgotten in an inbox. A ticket (a general name) functions as a live tracker of actions related to a piece of data or query/request. In gitlab a 'Work Item' is a ticket. When a new work item is created, there will be a number of drop down menus and text boxes that can be used to classify and organise the ticket for tracking. This makes the ticket searchable within gitlab via use of labeling or text etc, these tickets can then be found again and updated as required until the required action is resolved. 
+OTN uses GitLab Tickets with templates of task-lists to ensure we NEVER forget a step in data loading, and that no file is ever lost/forgotten in an inbox. A ticket (a general name) functions as a live tracker of actions related to a piece of data or query/request.  When a new work item is created, there will be a number of drop down menus and text boxes that can be used to classify and organise the ticket for tracking. This makes the ticket searchable within gitlab via use of labeling or text etc, these tickets can then be found again and updated as required until the required action is resolved. 
 
-Immediately upon receipt of a data file, you are advised to login to [OTN's GitLab](https://gitlab.oceantrack.org). You will have a project for your Node named <YOURNODE-DAQ>. This is where you will navigate to. You may want to bookmark this webpage!
+Immediately upon receipt of a data file, you are advised to login to [OTN's GitLab](https://gitlab.oceantrack.org). You will have a project for your Node named `"YOURNODE-DAQ"`. This is where you will navigate to. You may want to bookmark this webpage!
 
 Once on the GitLab project page, you should navigate to the **Work items** menu option, on the left side. Think of your GitLab tickets as your running "TODO List"! You will want to create a new Ticket for each piece of data that is submitted.
 
-
+*NOTE: GitLab Work items are often referred to as "tickets" and "issue(s)", gitlab now uses work items and issues interchangably to refer to tickets. Work items is the prominent language used on the Gitlab website. Here we will generally use the term tickets with the exception of cases where we direct the user on using gitlab features.*
 
 ### Creating GitLab tickets
 
 By choosing the **New item** button in the top-right of your screen, you will be taken to a new, blank, ticket form. You will need to fill out the following fields:
 
-- Title: Write the project name/code, the type of data submitted, and the submission date, this makes the ticket searchable in the future (eg: `HFX tag metadata 2022-02`)
+- Title: Write the project name/code, the type of data submitted, and the submission date (eg: `HFX tag metadata 2022-02`). This formatting makes the ticket searchable in the future, and is necessary for our automated QC scripts.
 - Type: Should be type `Issue`.
 - Description: 
-    * There are pre-made *Templates* to choose from here, using the drop down menu. Ensure you choose the relevant checklist for the type of data that was submitted (eg: `Tag_metadata`,'Receiver_metadata','Detections'). This will populate the large description field! 
+    * There are pre-made *Templates* to choose from here, using the drop down menu. Ensure you choose the relevant checklist for the type of data that was submitted (eg: `Tag_metadata`,`Receiver_metadata`,`Detections`). This will populate the large description field! 
     * Ensure you include the link to the submitted data file OR use the `Attach a file` option to attach a copy of the submitted data file to the ticket.
-- Assignee: Assign to yourself if this is a task for you, or to anyone else to whom you want to delegate.
+- Assignee: Assign to yourself if this is a task for you, or to anyone else to whom you want to delegate. Can be left blank.
 - Milestone: These are the upcoming Data Push dates. You should choose the nearest future PUSH date as the Milestone for this ticket.
-- Labels: This is for your reference - choose a label that will help you remember what stage of processing this ticket is in. Some common examples include `Ready to Load`,'Loading records',`Needs QC`, `Waiting for Metadata`, `Waiting for VRLs`, `Request PI Clarification` etc. You can create new labels at any time to help sort your tickets. Addionally, there are now labels for 'Project metadata','receiver metadata', 'Tagging metadata' 'Detection data','Gliders/Movers'. It is standard practice in OTN to label the different data types being ticketed for searchability in Gitlab, labels tend to provide the best user-determined filtering system in Gitlab.
+- Labels: This is for your reference, and the automated QC - multiple labels can be attached to the issue. First attach the label for the type of records(eg: `Tag_metadata`,`Receiver_metadata`,`Detections`,`Gliders/Movers`), later you can choose a label describing what stage of processing this ticket is in. Some common examples include `Ready to Load`,`Loading records',`Needs QC`, `Waiting for Metadata`, `Waiting for VRLs`, `Request PI Clarification` etc. New labels can be created, however existing labels should not be removed. Labels tend to provide the best user-determined filtering system in Gitlab.
 
 With the above information supplied, you can click the **Create Issue** button.
+
+![Create issue](../fig/create_gitlab_issue.png)
 
 ### Using GitLab to track progress
 
 As you approach the deadline for data-loading, before a data PUSH, you should begin to work on your Items which fall under that Milestone. When you open an item, you will be able to see the remaining tasks to properly load/process that data along with the name of the OTN Nodebook you should use to complete each task.
+
+![Push milestone](../fig/gitlab_milestone.png)
 
 Keep GitLab open in your browser as you work through the relevant Nodebooks. You should check off the tasks as you complete them, and insert any comments you have into the bottom of the ticket. Comments can include error messages from the Nodebook, questions you have for the researcher, any re-formatting required, etc. At any time you can change the Labels on the item, to help you remember the item's status at a glance.
 
@@ -98,19 +100,19 @@ Once you are done for the day, you'll be able to come back and see exactly where
 
 You can tag anyone from the OTN Data Team in your GitLab ticket (using the `@NAME` syntax). We will be notified via email to come and check out the ticket and answer any questions that have been commented.
 
-Once you have completed all the tasks in the template, you can edit the `Assignee` value in the top-right corner, and assign to someone from OTN's Database team (currently, Angela or Yinghuan). They will complete the final verification of the data, and close the item when completed. At this time, you can change the item Label to `Verify`, or something similar, to help visually "mark it off" your item list on the main page.
+Once you have completed all the tasks in the template,  you can change the item Label to `Verify` and edit the `Assignee` value in the top-right corner, and assign to OTN-Bot. The OTN-Bot will complete the final verification of the data, and close the item when completed. 
 
 ## GitLab practice
 
 At this time we will take a moment to practice making GitLab Work Items, and explore other pages on our GitLab like, `Milestones`, `Repository`, `Snippets`, and `Wiki`.
-- Milestones can be found under the Plan heading in the left-hand side of the Gitlab page when within your Node-DAQ gitlab section. Reviewing this page can give insight into the progression of ticket processing from unstarted, ongoing to completed. 
-- Repository is found under the Code heading in the left-hand side of the Gitlab page also. This page shows the files associated in the Gitlab such as templates (click .gitlab folder in upper left unter Files heading, then issue_templates). 
--Snippets is found under the same Code heading, this a good place to store copy and pasteable email templates for repeated queries to researchers or responses for frequently asked questions. You can also store bits of code here and there such as SQL queries for the Node database for common database searches
-- Wiki is a place to store things like how-to-do's or process guides that may not have a template associated yet such as data policy agrrement tracking.  
+- `Milestones` can be found under the `Plan` heading in the left-hand side of the Gitlab page when within your Node-DAQ gitlab section. Reviewing this page can give insight into the progression of ticket processing from unstarted, ongoing to completed. 
+- `Repository` is found under the `Code` heading in the left-hand side of the Gitlab page also. This page shows the files associated in the Gitlab such as templates (click .gitlab folder in upper left unter Files heading, then issue_templates). 
+-`Snippets` is found under the same `Code` heading, this a good place to store copy and pasteable email templates for repeated queries to researchers or responses for frequently asked questions. You can also store bits of code here and there such as SQL queries for the Node database for common database searches
+- `Wiki` is a place to store things like how-to-do's or process guides that may not have a template associated yet such as data policy agreement tracking.  
 
 ## Database access
 
-As part of the OTN workflow, it may be prudent to use a database client like DBeaver to view the contents of your Node's database directly and make sure the data has been loaded as expected.
+As part of the OTN workflow, it is often necessary to use a database client like DBeaver to view the contents of your Node's database directly and make sure the data has been loaded as expected.
 
 DBeaver is an open-source application for interacting directly with databases. There are lots of built-in tools for query writing and data exploration. We will assume that workshop attendees are novices in using this application. [https://dbeaver.io/](https://dbeaver.io/) (free and open access - **recommended**)
 
