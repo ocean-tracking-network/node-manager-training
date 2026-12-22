@@ -100,7 +100,7 @@ Once you are done for the day, you'll be able to come back and see exactly where
 
 You can tag anyone from the OTN Data Team in your GitLab ticket (using the `@NAME` syntax). We will be notified via email to come and check out the ticket and answer any questions that have been commented.
 
-Once you have completed all the tasks in the template,  you can change the item Label to `Verify` and edit the `Assignee` value in the top-right corner, and assign to OTN-Bot. The OTN-Bot will complete the final verification of the data, and close the item when completed. 
+Once you have completed all the tasks in the template,  you must change the item Label to `Verify`, edit the `Assignee` value in the top-right corner, and assign to OTN-Bot. The OTN-Bot will complete the final verification of the data, and close the item when completed. 
 
 ## GitLab practice
 
