@@ -21,7 +21,7 @@ flowchart LR
     style tag_start fill:#00FF00,stroke:#00FF00,stroke-width:4px
     get_meta --> gitlab(Create <br />Gitlab <br />Work item)
     gitlab --> inspect(Visually <br />inspect)
-inspect --> nodebook(Process and verify <br />with nodebooks)
+    inspect --> nodebook(Process and verify <br />with nodebooks)
     nodebook --> plone(Add metadata <br />to repository folder)
     plone --> otn(Pass to <br />OTN)
     otn --> end2(( ))
