@@ -208,12 +208,12 @@ To setup a new `config` file, the node manager must first create a new JSON file
 
 ### `harvest` block - Wildlive Computers tags
 1.  Ensure they have access to the WC Portal and its API by first registering for a WC Portal account: 
-![](../fig/wc_portal_create_account.png){width=400}
+<img src="../fig/wc_portal_create_account.png" width="400"/>
 
 2.  Login to the WC Portal account (a) select "Account Settings" (b), select "Web Services Security" (c.1) & add an access and secret key pair (c.2) to securely download data via the WC Portal API:
-  a.  ![](../fig/wc_portal_login.png){width=400}
-  b.  ![](../fig/wc_portal_account_settings.png){width=400}
-  c.  ![](../fig/wc_portal_security_keypair.png){width=400}
+  a.  <img src="../fig/wc_portal_login.png" width="400"/>
+  b.  <img src="../fig/wc_portal_account_settings.png" width="400"/>
+  c.  <img src="../fig/wc_portal_security_keypair.png" width="400"/>
 
 Steps 1 and 2 only need to be done once.
 
@@ -229,15 +229,15 @@ Steps 1 and 2 only need to be done once.
     
     Where the `a.key` and `s.key` values are obtained from the WC Portal (step 3c, above). Executing this function with R returns a data.frame of all data owners' (collaborators) ID's and email addresses who have set up data sharing with the node manager:
     
-    ![](../fig/wc_owner.ids.png){width=300}
+    <img src="../fig/wc_owner.ids.png" width="300"/>
     
     Choose the appropriate `owner.id` and copy it into the ArgosQC config file. Only one `owner.id` can be used per config file:
     
-    ![](../fig/wc_config_owner.id.png){width=400}
+    <img src="../fig/wc_config_owner.id.png" width="400"/>
     
 6.  Copy and paste the WC access and secret keys that were generated in step 3 into `harvest:wc.akey` and `harvest:wc.skey`, respectively:
 
-    ![](../fig/wc_config_akey_skey.png){width=400}
+    <img src="../fig/wc_config_akey_skey.png" width="400"/>
     
 7.  Get the WC dataset UUID's from the Portal to populate the `harvest:tag.list` file, using the ArgosQC function `wc_get_uuids`:
     ```
@@ -246,7 +246,7 @@ Steps 1 and 2 only need to be done once.
     
     Where `a.key` and `s.key` are the node manager's keys, and `owner.id` is a single id obtained from step 6. Executing this function in R returns a data.frame of all the owner's datasets on the WC Portal; one per record:
     
-    ![](../fig/wc_dataset_uuids.png){width=800}
+    <img src="../fig/wc_dataset_uuids.png" width="800"/>
     
     The key variables in this data.frame are:
       - `id` - the dataset uuid
@@ -257,11 +257,11 @@ Steps 1 and 2 only need to be done once.
     
 8.  To conduct a QC workflow on a subset of the listed tag datasets, copy their corresponding `id`s into a CSV file with a single variable names `uuid`:
     
-    ![](../fig/wc_tag.list.png){width=200}
+    <img src="../fig/wc_tag.list.png" width="200"/>
     
     Move this CSV file into the QC working directory and copy the file name into `harvest:tag.list`:
     
-    ![](../fig/wc_config_tag.list.png){width=400}
+    <img src="../fig/wc_config_tag.list.png" width="400"/>
     
     This approach is required, for example, when the owner's tags have been deployed on multiple species. In this case, separate QC workflows need to be run for each species. The WC Portal typically does not contain information on the species tags were deployed on, so the node manager will require some minimum deployment metadata from the tag owner to identify which tags (e.g., by tag serial number &/or deployment date) were deployed on which species. If all the owner's tags were deployed on a single species in a common geographic locations then they can likely be QC'd in a single workflow. To conduct a QC workflow on all the owner's tag datasets, `harvest:tag.list` should be set to `null`.
 
@@ -277,26 +277,26 @@ First, obtain the deployment metadata from the researcher, along with their SMRU
 5. Set `dropIDs` to `null` initially. If some SMRU tags fail to become active, then they can be removed from the QC process by listing the SMRU Ref ID in a .CSV file. Supply the filename here. 
 6. Set the `p2mdbtools` directory path on your machine so it points to the locally installed mdbtools software (required to access data within the SMRU .mdb files)
 
-    ![](../fig/smru_config_harvest.png){width=400}
+    <img src="../fig/smru_config_harvest.png" width="400"/>
 
 
 ### `model` block - all tags   
 10. The `model` section of the config file provides parameters and information to conduct the QC, including: fitting the state-space model (SSM) to the tag location data; rerouting locations off of land; interpolating SSM locations to the times of each record in the various tag data files. A good starting place for parameter values is provided in the example config file:
 
-    ![](../fig/wc_config_model_params.png){width=400}
+    <img src="../fig/wc_config_model_params.png" width="400"/>
 
     See the `Configuring ArgosQC` section (above) for an explanation of the typical parameter values. Generally, the config parameters only need to be set once per species but arriving at reasonable parameter values usually requires at least one QC test run. The node manager should examine the QC-generated map of SSM-estimated locations & diagnostic plots to ensure the QC results are reasonable before operationalizing the workflow. Below are some examples of the maps & diagnostic plots with varying `time.step` parameter values.
 
-    ![](../fig/wc_qc_map12.png){width=400} ![](../fig/wc_qc_map6.png){width=400} 
-    ![](../fig/wc_qc_map3.png){width=400} ![](../fig/wc_qc_map1.png){width=400}
+    <img src="../fig/wc_qc_map12.png" width="400"/> <img src="../fig/wc_qc_map6.png" width="400"/>
+    <img src="../fig/wc_qc_map3.png" width="400"/> <img src="../fig/wc_qc_map1.png" width="400"/>
     
     Notice how the 12-h `time.step` results in jagged tracks that lack the movement detail of the tracks QC'd at shorter `time.step`'s. This is an indication that the 12-h `time.step` is a bit too coarse given the temporal resolution of the Argos locations. Conversely, the 1-h `time.step` results in some very obviously straight lines along which the SSM-estimated locations fall. This is an indication that the `time.step` is too fine relative to the frequency of the data and the SSM is interpolating too much between the Argos locations. If you look carefully, you can also see a hint of these straightlines in the 3-h `time.step` tracks, suggesting that the 6-h `time.step` may be the better choice for these data. In practice, either the 3- or the 6-h `time.step` will work almost equally for the NRT QC of these data. If a lot of tags (e.g., > 20) are being processed in one QC workflow then it will be a bit more efficient to choose the 6-h `time.step`.
     
     A check of the model fit diagnostic plots (just latitudes for the 2 grey seal tracks shown below) indicdates the model is fitting the Argos data reasonably well because the SSM-estimated latitudes (red points) generally smooth through the Argos latitudes (blue points). Bad fits would be characterized with numerous red points outside of the blue points (ie. above or below) - this case would suggest a slightly coarser `time.step` may be needed. Note, these diagnostic model fit plots do usually not change with differing `time.step`'s.
-    ![](../fig/wc_qc_lat_ssmfit.png)
+    <img src="../fig/wc_qc_lat_ssmfit.png/>
     
     A final note on re-routing locations off of land. The example config file has the rerouting parameter `model:reroute` set to `true`, but a significant number of the seals' locations occur on Sable Island because the seals return to land periodically during the tag deployments (see above maps - Sable Island is roughly at the map centre where there is a large concentration of locations). A model run with re-routing turned on results in some re-routing artefacts (denoted by red arrows):
-    ![](../fig/wc_qc_map_reroute.png){width=600}
+    <img src="../fig/wc_qc_map_reroute.png" width="600"/>
     
     For this reason, `model:reroute` was set to `false` and we accept that some small portion of locations may erroneously fall on land. A better solution for this issue would be to generate a custom land polygon shapefile of the Nova Scotia mainland without a polygon for Sable Island. The is custom shapefile could then be added to the config file by providing the filename and path to the `model:barrier` parameter and setting `model:reroute` back to `true`. Other re-routing config parameters - `dist`, `buffer`, `centroids` - need not be changed from the provided defaults.
     
