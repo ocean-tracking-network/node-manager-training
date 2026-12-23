@@ -12,24 +12,25 @@ questions:
 - "What are the mandatory import files for ArgosQC?"
 - "What are the output files and how to interpreate ArgosQC results and diagnoses?"
 - "What are the signs, and how do you fine-tune model parameters?"
----
-
-
-#### below topics can be on a separate lesson.
-
-- "How do I get access to collaborating researchers' NRT data?"
-- "How to match satellite tags to metadata in my Node"
-- "Satellite data providers, programs, PTTs and UUIDs"
-
-
-
 objectives:
 - "Understand how to collect, process and quality-control near-real-time animal location data"
 - "Understand the differences between the major satellite tags models and vendors"
 - "Understand the purpose of ArgosQC in the data pipeline, and what its configuration parameters can do"
-
 keypoints:
 - "using ArgosQC to collect and process satellite position data in near-real-time"
+---
+
+
+<!-- #### below topics can be on a separate lesson.
+
+- "How do I get access to collaborating researchers' NRT data?"
+- "How to match satellite tags to metadata in my Node"
+- "Satellite data providers, programs, PTTs and UUIDs" -->
+
+
+
+
+
 ---
 
 ArgosQC for near-real-time data is an essential automated process that uses state-space models (calling the underneath aniMotum R package) to filter noisy Argos satellite location data from vendors like SMRU and Wildlife Computers. Its effectiveness relies on configuring species-specific movement parameters and interpreting diagnostic outputs to produce reliable animal movement tracks for ecological research.
