@@ -120,50 +120,80 @@ The JSON file for NRT QC of Wildlife Computers (WC) tags looks like this:
 
 In the `setup` block the parameters are: 
 
-- `program` - The National Observing Program overseeing the data QC (here it's `otn`)
-- `data.dir` - writing downloaded data (or accessing previously downloaded data)
-- `meta.file` - gives path & deployment metadata CSV filename (if exists, otherwise `null`)
-- `maps.dir` - gives the path to write the map of QC'd tracks
-- `diag.dir` - gives the path to write the QC diagnostic plots (fits of SSM-estimated longitudes and latitudes overlaid on the raw Argos data)
-- `output.dir` - gives the path to write QC output CSV files
-- `return.R` - a logical indicating whether the intermediate results of the QC should be written to the R console as a list of R objects. This is only useful for troubleshooting or Delayed-Mode QC's and should always be set to `false` for NRT QC workflows.
+- `program` 
+    - The National Observing Program overseeing the data QC (here it's `otn`)
+- `data.dir` 
+    - writing downloaded data (or accessing previously downloaded data)
+- `meta.file` 
+    - gives path & deployment metadata CSV filename (if exists, otherwise `null`)
+- `maps.dir` 
+    - gives the path to write the map of QC'd tracks
+- `diag.dir` 
+    - gives the path to write the QC diagnostic plots (fits of SSM-estimated longitudes and latitudes overlaid on the raw Argos data)
+- `output.dir` 
+    - gives the path to write QC output CSV files
+- `return.R` 
+    - a logical indicating whether the intermediate results of the QC should be written to the R console as a list of R objects. This is only useful for troubleshooting or Delayed-Mode QC's and should always be set to `false` for NRT QC workflows.
 
 In the `harvest` block the parameters are:
 
-- `download` - a logical indicating whether the tag data files are to be downloaded from the WC Portal. If false, then the workflow looks for existing tag data in the `data.dir`.
-- `owner.id` - an alphanumeric ID identifying the tag owner in the WC Data Portal (see next section for details on how to obtain). 
-- `wc.akey` - an alphanumeric access key set up by the node manager for accessing the WC Portal API (see next section for details on how to obtain). 
-- `wc.skey` - an alphanumeric secret key set up by the node manager for accessing the WC Portal API (see next section for details on how to obtain). 
-- `tag.list` - a CSV file listing the WC tags to be included in the QC workflow. By default, ArgoQC downloads all the tag datasets associated with the specified WC `owner.id`. The `tag.list` parameter provides a means to filter out tags listed on the Portal that are not to be included in the NRT QC. There are a variety of reasons why some tag datasets should not be included in a NRT QC workflow. For example, the tags are listed but have not yet been deployed; they have recently been deployed but not transmitted enough data; they were QC'd previously and are no longer actively transmitting data; or they are proving to be problematic - for a variety of reasons, e.g., faulty sensor(s) - during the QC workflow. Typically, tags need to transmit data for a minimum of 4-5 days before the NRT QC will be viable as too few location data will result in SSM convergence failures. The `tag.list` file has a single column with name `uuid`, where the `uuid` values are the UUID's assigned by WC to each tag dataset:
+- `download` 
+    - a logical indicating whether the tag data files are to be downloaded from the WC Portal. If false, then the workflow looks for existing tag data in the `data.dir`.
+- `owner.id` 
+    - an alphanumeric ID identifying the tag owner in the WC Data Portal (see next section for details on how to obtain). 
+- `wc.akey` 
+    - an alphanumeric access key set up by the node manager for accessing the WC Portal API (see next section for details on how to obtain). 
+- `wc.skey` 
+    - an alphanumeric secret key set up by the node manager for accessing the WC Portal API (see next section for details on how to obtain). 
+- `tag.list` 
+    - a CSV file listing the WC tags to be included in the QC workflow. By default, ArgoQC downloads all the tag datasets associated with the specified WC `owner.id`. The `tag.list` parameter provides a means to filter out tags listed on the Portal that are not to be included in the NRT QC. There are a variety of reasons why some tag datasets should not be included in a NRT QC workflow. For example, the tags are listed but have not yet been deployed; they have recently been deployed but not transmitted enough data; they were QC'd previously and are no longer actively transmitting data; or they are proving to be problematic - for a variety of reasons, e.g., faulty sensor(s) - during the QC workflow. Typically, tags need to transmit data for a minimum of 4-5 days before the NRT QC will be viable as too few location data will result in SSM convergence failures. The `tag.list` file has a single column with name `uuid`, where the `uuid` values are the UUID's assigned by WC to each tag dataset:
   
 <img src="../fig/wc_tag.list.png" width="200" alt="UUID values"/>
   
   (see next section for details on how to obtain the UUID's from the WC Portal).
   
-- `dropIDs` - is redundant and can be left set to `null` for all workflows.
+- `dropIDs` 
+    - is redundant and can be left set to `null` for all workflows.
 
 In the `model` block the parameters are:
 
-- `model` - the state-space model to be used to QC the location data. Can be either `rw` (a random walk model) or `crw` (a correlated random walk model). The `rw` model is the safest choice for most NRT QC workflows. The `crw` model can yield more accurate location estimates but only with high quality Argos data (i.e., observed locations at a consistent frequency of at least 5-10 locations/day with no prolonged, > ~2 days, data gaps).
-- `vmax` - the maximum expected sustanined travel rate (in m/s) of the animals. For seals, turtles, penguins, whales, sharks and other large fish a reasonable value is  3-5 m/s, for flying sea birds it should set higher (e.g., 10 - 15 m/s).
-- `time.step` - the regular time interval (in decimal hours) that the SSM estimates locations. Typically, this should fall in the range of 3 - 6 hours, but depends on the frequency of Argos locations. Shorter time.steps will generally increase processing time, longer will result in QC'd tracks that are too coarse to capture essential movement details (this can be assessed on a test QC run by viewing the QC-generated maps & diagnostic plots).
-- `proj` - An optional proj4string (with units in km) giving the projection that should be used for the Argos data when fitting the SSM - the QC'd data will also have this projection. If left `null` then ArgosQC guesses at the most appropriate projection based on the geographic region of the majority of the Argos locations. Typically, a projection only needs to be specified when the Argos locations in a polar region, e.g., beyond +/- 50$^\circ$ latitude. In these cases, a polar stereographic projection is usually optimal.
-- `reroute` - A logical indicating whether locations on land are to be rerouted off of land. This is usually warranted for most marine animals, however may be problematic for tagged animals (i.e., some seals & penguins) that frequently haulout on land for prolonged periods in the middle of tag deployments, and for seabirds that frequently fly over or return to land.
-- `dist` - the distance (in km) to buffer around SSM locations when rerouting off of land. Larger buffer distances include more coastline, which can improve rerouting in some circumstances but will increase processing time considerably. This shouldn't usually need to be changed from 20 km.
-- `barrier` - an optional ESRI shapefile for the land barrier used in rerouting. In rare cases where animal movements are highly localised and constrained to nearshore regions, a higher resolution land polygon dataset for the specific region may be more suitable than the default global land polygon dataset.
-- `buffer` - the distance (in km) to move rerouted locations away from the closest land. 
-- `centroids` - a logical indicating whether Delaunay triangle centroids are to be included in the rerouting algorithm. Including can result in more plausible rerouting solutions but can also increase processing time.
-- `cut` - A logical indicating whether SSM-estimated tracks should be cut in regions where there are long periods with no Argos data. Sufficiently long data gaps will result in long straight-line interpolations by the SSM `rw` model and unrealistic loopeding artefacts by the SSM `crw` model. Typically, this is not used in NRT QC workflows.
-- `min.gap` - the minimum length of data gap (in hours) to consider for cutting out SSM-estimated locations. Ignored if `cut` is set to `false`.
-- `QCmode` - set to `nrt` for NRT QC workflows.
-- `pred.int` - the prediction interval (in hours) to use when interpolating SSM-estimated locations to tag-transmitted behavioural & physical observation records. This must be both less than or equal to the `time.step` value and also be a multiple of the `time.step` value (e.g., `time.step` = 3, `pred.int` could be 3, 6, 9 or 12 h). 
+- `model` 
+    - the state-space model to be used to QC the location data. Can be either `rw` (a random walk model) or `crw` (a correlated random walk model). The `rw` model is the safest choice for most NRT QC workflows. The `crw` model can yield more accurate location estimates but only with high quality Argos data (i.e., observed locations at a consistent frequency of at least 5-10 locations/day with no prolonged, > ~2 days, data gaps).
+- `vmax` 
+    - the maximum expected sustanined travel rate (in m/s) of the animals. For seals, turtles, penguins, whales, sharks and other large fish a reasonable value is  3-5 m/s, for flying sea birds it should set higher (e.g., 10 - 15 m/s).
+- `time.step` 
+    - the regular time interval (in decimal hours) that the SSM estimates locations. Typically, this should fall in the range of 3 - 6 hours, but depends on the frequency of Argos locations. Shorter time.steps will generally increase processing time, longer will result in QC'd tracks that are too coarse to capture essential movement details (this can be assessed on a test QC run by viewing the QC-generated maps & diagnostic plots).
+- `proj` 
+    - An optional proj4string (with units in km) giving the projection that should be used for the Argos data when fitting the SSM - the QC'd data will also have this projection. If left `null` then ArgosQC guesses at the most appropriate projection based on the geographic region of the majority of the Argos locations. Typically, a projection only needs to be specified when the Argos locations in a polar region, e.g., beyond +/- 50$^\circ$ latitude. In these cases, a polar stereographic projection is usually optimal.
+- `reroute` 
+    - A logical indicating whether locations on land are to be rerouted off of land. This is usually warranted for most marine animals, however may be problematic for tagged animals (i.e., some seals & penguins) that frequently haulout on land for prolonged periods in the middle of tag deployments, and for seabirds that frequently fly over or return to land.
+- `dist` 
+    - the distance (in km) to buffer around SSM locations when rerouting off of land. Larger buffer distances include more coastline, which can improve rerouting in some circumstances but will increase processing time considerably. This shouldn't usually need to be changed from 20 km.
+- `barrier` 
+    - an optional ESRI shapefile for the land barrier used in rerouting. In rare cases where animal movements are highly localised and constrained to nearshore regions, a higher resolution land polygon dataset for the specific region may be more suitable than the default global land polygon dataset.
+- `buffer` 
+    - the distance (in km) to move rerouted locations away from the closest land. 
+- `centroids` 
+    - a logical indicating whether Delaunay triangle centroids are to be included in the rerouting algorithm. Including can result in more plausible rerouting solutions but can also increase processing time.
+- `cut` 
+    - A logical indicating whether SSM-estimated tracks should be cut in regions where there are long periods with no Argos data. Sufficiently long data gaps will result in long straight-line interpolations by the SSM `rw` model and unrealistic loopeding artefacts by the SSM `crw` model. Typically, this is not used in NRT QC workflows.
+- `min.gap` 
+    - the minimum length of data gap (in hours) to consider for cutting out SSM-estimated locations. Ignored if `cut` is set to `false`.
+- `QCmode` 
+    - set to `nrt` for NRT QC workflows.
+- `pred.int` 
+    - the prediction interval (in hours) to use when interpolating SSM-estimated locations to tag-transmitted behavioural & physical observation records. This must be both less than or equal to the `time.step` value and also be a multiple of the `time.step` value (e.g., `time.step` = 3, `pred.int` could be 3, 6, 9 or 12 h). 
 
 In the `meta` block the parameters are:
 
-- `common_name` - the common name of the tagged species
-- `species_name` - the Latin name of the tagged species
-- `release_site` - the locality name closest to where the tag was deployed (e.g., "Sable Island")
-- `state_country` - the country or state (e.g., "Canada" or "French Overseas Territory")
+- `common_name` 
+    - the common name of the tagged species
+- `species_name` 
+    - the Latin name of the tagged species
+- `release_site` 
+    - the locality name closest to where the tag was deployed (e.g., "Sable Island")
+- `state_country` 
+    - the country or state (e.g., "Canada" or "French Overseas Territory")
 
 The `meta` block is only required when no metadata file is supplied in the `setup` block. In this case, ArgosQC obtains available tag deployment metadata from the tag manufacturer, restructures it, and appends the attributes listed in the `meta` block.
 
