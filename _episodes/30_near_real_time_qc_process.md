@@ -212,9 +212,9 @@ To setup a new `config` file, the node manager must first create a new JSON file
 
 2.  Login to the WC Portal account (a) select "Account Settings" (b), select "Web Services Security" (c.1) & add an access and secret key pair (c.2) to securely download data via the WC Portal API:
 
-  -(a)  <img src="../fig/wc_portal_login.png" width="400"/>
-  -(b) <img src="../fig/wc_portal_account_settings.png" width="400"/>
-  -(c) <img src="../fig/wc_portal_security_keypair.png" width="400"/>
+  - (a)  <img src="../fig/wc_portal_login.png" width="400"/>
+  - (b) <img src="../fig/wc_portal_account_settings.png" width="400"/>
+  - (c) <img src="../fig/wc_portal_security_keypair.png" width="400"/>
 
 Steps 1 and 2 only need to be done once.
 
@@ -335,10 +335,10 @@ https://github.com/ianjonsen/ArgosQC
 As an open-source tool under active development, user feedback is essential for improving ArgosQC. If you encounter problems or have ideas for new features, you are encouraged to contribute through the following channels:
 
 Report Bugs via GitHub Issues: If you find a bug (e.g., a workflow error, data parsing problem, or unexpected crash), please submit a report through the repository's Issues tab. When reporting, include:
-    - A clear and descriptive title.
-    - A step-by-step description of how to reproduce the issue.
-    - Your session information (output of sessionInfo() in R) and the version of ArgosQC you are using.
-    - Any relevant error messages or log outputs.
+- A clear and descriptive title.
+- A step-by-step description of how to reproduce the issue.
+- Your session information (output of sessionInfo() in R) and the version of ArgosQC you are using.
+- Any relevant error messages or log outputs.
 
 Suggest Enhancements: For new feature requests or ideas to improve existing workflows (like support for additional tag vendors or new diagnostic plots), you can also use the Issues tab. Please tag your issue with an `"enhancement"` label if possible, and clearly explain the proposed feature and its potential use case.
 
