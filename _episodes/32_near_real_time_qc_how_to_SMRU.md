@@ -59,20 +59,35 @@ Once you have the researcher's username and password, these can be entered in th
 
 <img width="380" height="429" alt="image" src="https://github.com/user-attachments/assets/4e1e3ca7-f40d-4cd6-a519-e786ae8938f8" />
 
-2. Contact PI to determine SMRU campaign identifier (CID)
+2. Contact PI to determine SMRU campaign identifier (CID). PI submitted .mdb file(s) to OTN
 
 3. Launch [`ArgosQC_SMRU_Project` notebook](https://jphub.oceantrack.org/user/satnrt/notebooks/rt-sat-to-obis/ArgosQC_SMRU_Project.ipynb)
 
     - Run the first cell and fill in Widgets: 
        - Select **otn** from the program dropdown
        - Select **Completed: delay mode** radio button
-       - Fill in SMRU campaign ID e.g. `vc03`
-       - For projects already loaded into the OTN node e.g. `sgs`; Otherwise leave it as "unknown".
+       - Fill in SMRU campaign ID e.g. `vc08`
+       - For projects already loaded into the OTN node e.g. `vmlppws`; Otherwise leave it as "unknown".
 
        
-<img width="574" height="473" alt="image" src="https://github.com/user-attachments/assets/d14d20b9-589c-457b-976c-2e78c6282fe7" />
+<img width="514" height="404" alt="image" src="https://github.com/user-attachments/assets/a1301c97-6cc5-4635-9814-7dae591cab85" />
 
-PI submitted .mdb file(s) to OTN and the project and satellite tag meta data has been loaded into OTN Node. 
+
+  - Run the second cell to upload `cid`.mdb file to designated location
+  
+  - Run the third cell to extract the `deployments` table:
+      - Observe each deployment and determine if any tag(s) should be excluded
+   
+    
+<img width="1007" height="451" alt="image" src="https://github.com/user-attachments/assets/b41f4ae7-dcbd-4e38-b74f-2285a701878c" />
+
+  - Run the forth cell to match tag_ref to OTN satellite tag catalognumber
+       - Supply your auth file (.kdbx)
+       - Observe satellite tag(s) in OTN Node for specified collectioncode (e.g. `vmlppws`)
+       - Go through the list of deployments (from .mdb), `Save` possible matching tag(s) and related animal(s) by PTT and BODY with tag catalognumber from OTN Node.
+<img width="1112" height="666" alt="image" src="https://github.com/user-attachments/assets/019e0db8-bd00-4cad-901b-f4e91ff21dbc" />
+
+
   
 ## How to use the metadata to create a config file
 All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
