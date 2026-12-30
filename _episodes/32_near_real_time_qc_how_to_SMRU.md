@@ -105,8 +105,18 @@ Once you have the researcher's username and password, these can be entered in th
   <img width="956" height="754" alt="image" src="https://github.com/user-attachments/assets/61fb9076-659a-4ba8-b3d3-80584f508648" />
 
   - Run the seventh cell to manually run ArgosQC on the .mdb dataset (will take 10 to 30 minutes depends on number of tags and deployment duration).
-  - Run the eighth cell to obtain `ssmoutputs_<cid>_nrt.csv` for evaluation
+  - Run the eighth cell show QCed summary report for evaluation
   
+  <img width="938" height="683" alt="image" src="https://github.com/user-attachments/assets/7521693c-c52d-4512-9209-cf67e443b62f" />
+
+  - Run the nineth cell to obtain `ssmoutputs_<cid>_nrt.csv` and attach to the Gitlab ticket.
+
+  - Run the last cell to upload QCed tracks to OTNSAT Database. And copy the information into the Gitlab ticket.
+
+🐟 ~ Paste into issue: loaded "ssmoutputs_vc08_nrt.csv" into satdelay.otn_vc08.
+    
+<img width="1068" height="403" alt="image" src="https://github.com/user-attachments/assets/b05163f2-acf7-47d2-a381-4372791ef745" />
+
 ## How to use the metadata to create a config file
 All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
 
