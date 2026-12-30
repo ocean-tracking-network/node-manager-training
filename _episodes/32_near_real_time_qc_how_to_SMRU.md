@@ -87,7 +87,25 @@ Once you have the researcher's username and password, these can be entered in th
        - Go through the list of deployments (from .mdb), `Save` possible matching tag(s) and related animal(s) by PTT and BODY with tag catalognumber from OTN Node.
 <img width="1112" height="666" alt="image" src="https://github.com/user-attachments/assets/019e0db8-bd00-4cad-901b-f4e91ff21dbc" />
 
+      - User can Remove (unmatch) previously matched pair(s)
+      
+      <img width="1008" height="338" alt="image" src="https://github.com/user-attachments/assets/0c2a4822-b55f-499a-86e5-34e0b62e80dd" />
 
+  - Run the fifth cell to exclude tag_refs which are not part of the project (if any)
+  
+  - Fill in below information and run the sixth cell
+  ```
+  common_name = 'common_name'
+  species = 'species'
+  release_site = 'release_site'
+  state_country = 'state_country'
+```
+  - Parse the output `smru_qc config file` path to the Gitlab ticket.
+
+  <img width="956" height="754" alt="image" src="https://github.com/user-attachments/assets/61fb9076-659a-4ba8-b3d3-80584f508648" />
+
+  - Run the seventh cell to manually run ArgosQC on the .mdb dataset (will take 10 to 30 minutes depends on number of tags and deployment duration).
+  - Run the eighth cell to obtain `ssmoutputs_<cid>_nrt.csv` for evaluation
   
 ## How to use the metadata to create a config file
 All details for constructing `ArgosQC` config files are in this [Jupyter notebook](https://github.com/ocean-tracking-network/rt-sat-to-obis/blob/add_conda_env/ArgosQC_SMRU_Project.ipynb)
